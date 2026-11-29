@@ -5,7 +5,9 @@ import { sendMetaEvent } from '../lib/meta-capi.js';
 
 // Forms whose sign-ups also join the email marketing list, tagged with the
 // source. The form itself tells people they will get the newsletter.
-const NEWSLETTER_SOURCES = ['consulting'];
+// prompter_waitlist joins tagged prompter_waitlist, so the Prompter launch email
+// can go to that tag alone (the form says we only email about Prompter).
+const NEWSLETTER_SOURCES = ['consulting', 'prompter_waitlist'];
 
 // Where the visitor came from (ad tags, click IDs, landing page, referrer),
 // sent by the browser from src/lib/attribution.js. Saved in the lead's notes
