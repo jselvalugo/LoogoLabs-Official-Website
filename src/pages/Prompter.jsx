@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  ArrowRight, Check, ShieldCheck, Clock, Crown, Eye, Lightning, HandTap, ClosedCaptioning,
-  CalendarCheck, CloudArrowUp, Translate, InstagramLogo, ShareNetwork, Copy, Envelope, AppleLogo, Lock,
+  ArrowRight, Check, Crown, HandTap, ClosedCaptioning,
+  CalendarCheck, CloudArrowUp, Translate, InstagramLogo, ShareNetwork, Copy, Envelope, Lock,
 } from '@phosphor-icons/react';
 import { fireCustom } from '../components/funnel/ScrollFunnel';
 import { getSessionId } from '../lib/sessionTracker';
@@ -81,7 +81,11 @@ function refFromUrl() {
   return r.replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
 }
 
-function WaitlistForm({ compact = false, onDone }) {
+// variant: 'full' (heading + creator types), 'hero' (creator types, no heading),
+// 'compact' (name and email only).
+function WaitlistForm({ variant = 'full', onDone }) {
+  const compact = variant === 'compact';
+  const hero = variant === 'hero';
   const [name, setName] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [types, setTypes] = React.useState([]);
@@ -115,8 +119,8 @@ function WaitlistForm({ compact = false, onDone }) {
   }
 
   return (
-    <form className={`pf-form${compact ? ' pf-form--compact' : ''}`} onSubmit={submit} noValidate>
-      {!compact && (
+    <form className={`pf-form pf-form--${variant}`} onSubmit={submit} noValidate>
+      {!compact && !hero && (
         <>
           <p className="pf-eyebrow"><Crown size={14} weight="fill" aria-hidden="true" /> Legacy spots open at launch</p>
           <h2>Reserve your Legacy spot</h2>
@@ -182,45 +186,46 @@ function ThankYou({ name }) {
   );
 }
 
-function Signup({ compact }) {
+function Signup({ variant }) {
   const [done, setDone] = React.useState(null);
-  return done ? <ThankYou name={done.name} /> : <WaitlistForm compact={compact} onDone={setDone} />;
+  return done ? <ThankYou name={done.name} /> : <WaitlistForm variant={variant} onDone={setDone} />;
 }
 
 // ── Funnel content ─────────────────────────────────────────────────────────
 
-const PAINS = [
-  ['“I forgot my line. Again.”', 'Take seven. The energy is gone, and so is your afternoon.'],
-  ['“My eyes keep drifting to my notes.”', 'Your audience sees it instantly. You look unsure, even when you are not.'],
-  ['“I sound like I’m reading.”', 'Stiff delivery kills watch time before the hook even lands.'],
+const HERO_SCRIPT = [
+  'Okay, real talk.',
+  'Most people scroll past you',
+  'in the first two seconds.',
+  'Not because your idea is bad,',
+  'but because your eyes',
+  'keep leaving the lens.',
+  'So here’s the fix.',
+  'Read your script right here,',
+  'under the camera,',
+  'and talk like you mean it.',
 ];
 
-const VALUE = [
-  { icon: Eye, title: 'Eye contact, every take', body: 'Your script scrolls right under the front camera, so you read while looking your audience in the eye.' },
-  { icon: ShieldCheck, title: 'Built by a working creator team', body: 'Designed by Loogo Labs, who film client content every week and got tired of paying for clunky teleprompters.' },
-  { icon: Lightning, title: 'Record in under a minute', body: 'Paste your script, tap Record, and a countdown starts the camera and the words together.' },
-  { icon: HandTap, title: 'One tap to control it all', body: 'Tap to pause, drag to find your place, double-tap to restart. Speed and size are one slider away.' },
+const CREATOR_KINDS = ['Reels', 'TikTok', 'YouTube', 'Shorts', 'Podcasts', 'UGC', 'Coaches', 'Course creators', 'Real estate agents', 'Small business owners', 'Educators', 'Bilingual creators'];
+
+const TAKES = [
+  ['Take 1', 'Forgot the line halfway through.'],
+  ['Take 3', 'Eyes kept drifting to my notes.'],
+  ['Take 5', 'Sounded like I was reading.'],
+  ['Take 7', 'Nailed the words. Lost the energy.'],
 ];
 
-const STACK = [
-  [Eye, 'Teleprompter under the lens', 'Front-camera recording with the script right where your eyes should be. Mirror mode, size and speed controls.'],
-  [ClosedCaptioning, 'Auto captions in your style', 'Made on your iPhone in seconds and burned into the video. Your audio never leaves your phone.'],
-  [CalendarCheck, '30-Day Posting Challenge', 'A new content idea every day, streaks and an optional daily reminder to keep you posting.'],
-  [CloudArrowUp, 'Private iCloud backup', 'Sign in with Apple and your scripts come back on any iPhone. Only you can see them.'],
-  [Translate, 'English and Español', 'Switch the whole app between languages anytime. Built for bilingual creators.'],
-  [Crown, 'Legacy gold look', 'Legacy members get an exclusive golden app icon and gold theme that no one else can unlock later.'],
-];
+const DEMO_DEFAULT = 'Stop scrolling for a second. If you film yourself and keep forgetting what to say, this is for you. Paste your script, hit record, and keep your eyes on the lens the whole time.';
 
-const PLANS = [
-  { name: 'Legacy', price: OFFER.legacyPrice, per: '/month', note: `Only for creators who join in ${OFFER.legacyWindow}`, perks: ['Everything in Prompter', 'Golden app icon and gold look', 'Keep $4.99 for as long as you stay subscribed'], featured: true },
-  { name: '12 months', price: OFFER.yearPrice, per: '/year', note: 'One payment for the full year', perks: ['Everything in Prompter'] },
-  { name: 'Pay once, keep it forever', price: OFFER.lifetimePrice, per: 'one time', note: 'No subscription, ever', perks: ['Everything in Prompter', 'Every future update'] },
+const PLANS_OTHER = [
+  { name: '12 months', price: OFFER.yearPrice, per: '/year', note: 'One payment for the full year.' },
+  { name: 'Pay once, keep it forever', price: OFFER.lifetimePrice, per: 'one time', note: 'No subscription, ever. Every future update.' },
 ];
 
 const STEPS = [
-  ['Save your spot', 'Join the waitlist today. No payment, no app to install yet.'],
-  ['Get the launch email', 'The day it goes live, you get the App Store link before anyone else.'],
-  ['Try 3 prompts, then choose', `Record your first ${OFFER.startingPrompts} sessions before you pay anything. Love it? Lock in Legacy.`],
+  ['Save your spot', 'Name and email. No payment, nothing to install.'],
+  ['Get the launch email', 'The App Store link lands in your inbox before anyone else gets it.'],
+  [`Record ${OFFER.startingPrompts} prompts, then choose`, 'Film real takes first. If it makes filming easier, lock in Legacy.'],
 ];
 
 const FAQ = [
@@ -232,6 +237,86 @@ const FAQ = [
   ['Can I cancel?', 'Yes. Subscriptions are handled by Apple, so you can cancel anytime from your Apple ID settings in two taps.'],
   ['Is my content private?', 'Yes. Scripts and videos stay on your iPhone, captions are made on the device, and backups go to your own private iCloud. We can’t see any of it.'],
 ];
+
+function useRecTimer() {
+  const [s, setS] = React.useState(7);
+  React.useEffect(() => {
+    const id = setInterval(() => setS((v) => (v >= 59 ? 0 : v + 1)), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return `00:00:${String(s).padStart(2, '0')}`;
+}
+
+// The hero visual: what the creator sees while recording.
+function Viewfinder() {
+  const time = useRecTimer();
+  return (
+    <div className="pf-vf" aria-hidden="true">
+      <div className="pf-vf__phone">
+        <div className="pf-vf__island"><span /></div>
+        <div className="pf-vf__top"><span className="pf-vf__rec"><i />REC</span><span className="pf-vf__time">{time}</span></div>
+        <div className="pf-vf__script">
+          <div className="pf-vf__roll">
+            {[...HERO_SCRIPT, ...HERO_SCRIPT].map((l, i) => <p key={i}>{l}</p>)}
+          </div>
+          <div className="pf-vf__band" />
+        </div>
+        <div className="pf-vf__face">
+          <span className="pf-vf__corner pf-vf__corner--tl" /><span className="pf-vf__corner pf-vf__corner--tr" />
+          <span className="pf-vf__corner pf-vf__corner--bl" /><span className="pf-vf__corner pf-vf__corner--br" />
+          <span className="pf-vf__caption">talk like you <b>mean it</b></span>
+        </div>
+        <div className="pf-vf__controls"><span className="pf-vf__speed">Speed 1.2×</span><span className="pf-vf__btn"><i /></span><span className="pf-vf__speed">Aa</span></div>
+      </div>
+      <div className="pf-sticker pf-sticker--take"><Check size={14} weight="bold" /> Take 1. Keeper.</div>
+      <div className="pf-sticker pf-sticker--gold"><Crown size={14} weight="fill" /> Legacy {OFFER.legacyPrice}/mo</div>
+    </div>
+  );
+}
+
+// Visitors type their own hook and watch it scroll, like the real app.
+function TryIt({ onCta }) {
+  const [text, setText] = React.useState(DEMO_DEFAULT);
+  const [speed, setSpeed] = React.useState(3);
+  const [mirror, setMirror] = React.useState(false);
+  const [paused, setPaused] = React.useState(false);
+  const tracked = React.useRef(false);
+  const words = Math.max(8, text.trim().split(/\s+/).length);
+  const duration = Math.max(6, (words * 1.5) / speed + 2);
+
+  const edit = (v) => {
+    setText(v.slice(0, 600));
+    if (!tracked.current) { tracked.current = true; fireCustom('PrompterDemoTry', { funnel: SOURCE }); }
+  };
+
+  return (
+    <div className="pf-try">
+      <div className="pf-try__panel">
+        <label className="pf-try__label" htmlFor="pf-try-text">Paste your hook or script</label>
+        <textarea id="pf-try-text" value={text} onChange={(e) => edit(e.target.value)} rows={5} />
+        <div className="pf-try__row">
+          <label className="pf-try__slider">Speed
+            <input type="range" min="1" max="5" step="1" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+          </label>
+          <button type="button" className={`pf-chip${mirror ? ' is-on' : ''}`} aria-pressed={mirror} onClick={() => setMirror((m) => !m)}>Mirror</button>
+          <button type="button" className="pf-chip" onClick={() => setPaused((p) => !p)}>{paused ? 'Play' : 'Pause'}</button>
+        </div>
+        <p className="pf-try__hint">Tap the screen to pause, the same way it works in the app.</p>
+        <button type="button" className="pf-btn" onClick={onCta}>I want this on my iPhone <ArrowRight size={18} weight="bold" /></button>
+      </div>
+      <button type="button" className="pf-try__screen" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Resume demo' : 'Pause demo'}>
+        <span className="pf-try__cam" />
+        <div className={`pf-try__view${mirror ? ' is-mirror' : ''}`}>
+          <p key={`${text}-${speed}`} className="pf-try__roll" style={{ animationDuration: `${duration}s`, animationPlayState: paused ? 'paused' : 'running' }}>{text || 'Type something above…'}</p>
+        </div>
+        <span className="pf-try__band" />
+        {paused && <span className="pf-try__paused">Paused</span>}
+      </button>
+    </div>
+  );
+}
+
+const CHALLENGE_DONE = 18;
 
 export function PrompterWaitlist() {
   const formRef = React.useRef(null);
@@ -247,126 +332,186 @@ export function PrompterWaitlist() {
 
   const toForm = () => {
     fireCustom('FunnelScrollToForm', { funnel: SOURCE });
-    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   return (
-    <main className="pf">
+    <main className="pf pf-wl">
       <PrNav onCta={toForm} />
 
       <section className="pf-hero">
         <div className="pf-hero__copy">
-          <p className="pf-eyebrow"><AppleLogo size={14} weight="fill" aria-hidden="true" /> Coming soon to iPhone</p>
-          <h1>Never forget your lines <span className="pf-grad">again.</span></h1>
-          <p className="pf-lede">Prompter for <Creators /> scrolls your script right under your iPhone’s camera, so you look your audience in the eye, sound like yourself and nail it in one take.</p>
-          <ul className="pf-checks">
-            <li><Check size={18} weight="bold" aria-hidden="true" />Read while looking into the lens</li>
-            <li><Check size={18} weight="bold" aria-hidden="true" />Auto captions made on your phone</li>
-            <li><Check size={18} weight="bold" aria-hidden="true" />{OFFER.startingPrompts} prompts included before you pay</li>
+          <p className="pf-kicker"><span className="pf-dot" /> Coming soon to iPhone · Legacy spots open now</p>
+          <h1>Never forget your lines <em>again.</em></h1>
+          <p className="pf-lede">Prompter for <Creators /> scrolls your script right under your iPhone’s camera. Your eyes stay on the lens, you sound like yourself, and you get it in one take.</p>
+          <div className="pf-hero__form" id="waitlist" ref={formRef}><Signup variant="hero" /></div>
+          <ul className="pf-assure">
+            <li><Check size={15} weight="bold" aria-hidden="true" />{OFFER.startingPrompts} prompts before you pay</li>
+            <li><Check size={15} weight="bold" aria-hidden="true" />{OFFER.legacyPrice}/mo for early creators, half the regular price</li>
+            <li><Check size={15} weight="bold" aria-hidden="true" />English and Español</li>
           </ul>
-          <p className="pf-urgency"><Clock size={18} weight="bold" aria-hidden="true" /><span><strong>Legacy pricing is {OFFER.legacyPrice}/month</strong>, half the regular price, locked in for as long as you stay subscribed, and only for creators who join in {OFFER.legacyWindow}.</span></p>
         </div>
-        <div className="pf-hero__side">
-          <div className="pf-hero__form" id="waitlist" ref={formRef}><Signup /></div>
-        </div>
+        <Viewfinder />
       </section>
 
-      <section className="pf-section" aria-labelledby="pf-pain">
-        <p className="pf-eyebrow">Sound familiar?</p>
-        <h2 id="pf-pain">Filming yourself shouldn’t take <span className="pf-grad">twelve takes.</span></h2>
-        <div className="pf-pains">
-          {PAINS.map(([q, a]) => <div key={q} className="pf-card"><p className="pf-pain__q">{q}</p><p>{a}</p></div>)}
-        </div>
-        <p className="pf-turn">Imagine hitting record and getting it right the first time: confident, natural, in control. That’s the whole point of <Brand />.</p>
-      </section>
-
-      <section className="pf-section pf-section--alt" aria-labelledby="pf-value">
-        <p className="pf-eyebrow">Why it works</p>
-        <h2 id="pf-value">Say it like you mean it.</h2>
-        <div className="pf-show">
-            <div className="pf-phone" aria-hidden="true">
-              <div className="pf-phone__cam"><span /></div>
-              <div className="pf-phone__script">
-                <p className="is-past">Hey creators,</p>
-                <p className="is-now">here’s the one thing nobody tells you about filming</p>
-                <p>yourself: your audience can tell</p>
-                <p>when you look away.</p>
-              </div>
-              <div className="pf-phone__rec"><span /></div>
-            </div>
-          <div className="pf-value">
-          {VALUE.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="pf-card"><Icon size={28} weight="duotone" aria-hidden="true" /><strong>{title}</strong><p>{body}</p></div>
-          ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pf-section" aria-labelledby="pf-stack">
-        <p className="pf-eyebrow">Everything you get</p>
-        <h2 id="pf-stack">A full creator studio <span className="pf-grad">in your pocket.</span></h2>
-        <div className="pf-stack">
-          {STACK.map(([Icon, t, d]) => (
-            <div key={t} className="pf-stack__row">
-              <Icon size={26} weight="duotone" aria-hidden="true" />
-              <div><strong>{t}</strong><span>{d}</span></div>
-              <span className="pf-tag">Included</span>
-            </div>
+      <div className="pf-marquee" aria-label="Made for every kind of creator">
+        <div className="pf-marquee__track">
+          {[0, 1].map((k) => (
+            <span key={k} aria-hidden={k === 1}>
+              {CREATOR_KINDS.map((c) => <React.Fragment key={c}><b>{c}</b><i>●</i></React.Fragment>)}
+            </span>
           ))}
         </div>
-      </section>
+      </div>
 
-      <section className="pf-section pf-section--alt" aria-labelledby="pf-plans">
-        <p className="pf-eyebrow">Launch pricing</p>
-        <h2 id="pf-plans">Lock in Legacy before <span className="pf-grad">it’s gone.</span></h2>
-        <p className="pf-sub">Every plan unlocks unlimited prompts. Legacy members keep {OFFER.legacyPrice} a month for as long as they stay subscribed, and Legacy closes for good after {OFFER.legacyWindow}.</p>
-        <div className="pf-plans">
-          {PLANS.map((p) => (
-            <div key={p.name} className={`pf-plan${p.featured ? ' pf-plan--legacy' : ''}`}>
-              {p.featured && <span className="pf-plan__badge"><Crown size={13} weight="fill" /> Waitlist favorite</span>}
-              <strong className="pf-plan__name">{p.name}</strong>
-              <div className="pf-plan__price"><span>{p.price}</span><small>{p.per}</small></div>
-              <p className="pf-plan__note">{p.note}</p>
-              <ul>{p.perks.map((k) => <li key={k}><Check size={15} weight="bold" aria-hidden="true" />{k}</li>)}</ul>
-            </div>
+      <section className="pf-block pf-reel" aria-labelledby="pf-pain">
+        <div className="pf-block__head">
+          <h2 id="pf-pain">You know this camera roll.</h2>
+          <p className="pf-sub">Seven takes of the same 30 seconds. The idea was good. Getting it out of your head and onto camera is the hard part.</p>
+        </div>
+        <ol className="pf-takes">
+          {TAKES.map(([n, d]) => (
+            <li key={n} className="pf-take">
+              <span className="pf-take__n">{n}</span>
+              <p>{d}</p>
+              <span className="pf-take__cut">Cut</span>
+            </li>
           ))}
-        </div>
-        <button type="button" className="pf-btn pf-btn--center" onClick={toForm}>Save my Legacy spot <ArrowRight size={18} weight="bold" /></button>
-      </section>
-
-      <section className="pf-section" aria-labelledby="pf-risk">
-        <div className="pf-promise">
-          <ShieldCheck size={56} weight="duotone" aria-hidden="true" />
-          <div>
-            <h2 id="pf-risk">Zero risk to try it.</h2>
-            <p>Joining the waitlist costs nothing. Once it’s live, you record {OFFER.startingPrompts} real sessions before you pay a cent. Subscribe only if it makes filming easier, and cancel anytime from your Apple ID in two taps.</p>
-          </div>
-        </div>
-        <ol className="pf-steps">
-          {STEPS.map(([t, d], i) => <li key={t}><span>{String(i + 1).padStart(2, '0')}</span><strong>{t}</strong><p>{d}</p></li>)}
+          <li className="pf-take pf-take--keeper">
+            <span className="pf-take__n">Take 1, with Prompter</span>
+            <p>Eyes on the lens. Sounded like me. Posted it.</p>
+            <span className="pf-take__cut"><Check size={13} weight="bold" /> Keeper</span>
+          </li>
         </ol>
       </section>
 
-      <section className="pf-section pf-section--alt" aria-labelledby="pf-faq">
-        <h2 id="pf-faq">Quick answers</h2>
-        <dl className="pf-faq">
+      <section className="pf-block" aria-labelledby="pf-try">
+        <div className="pf-block__head pf-block__head--split">
+          <h2 id="pf-try">Try it with your own words.</h2>
+          <p className="pf-sub">This is how reading feels in Prompter. The line you’re on sits right under the camera, so on video it looks like you’re talking to one person.</p>
+        </div>
+        <TryIt onCta={toForm} />
+      </section>
+
+      <section className="pf-block" aria-labelledby="pf-studio">
+        <div className="pf-block__head">
+          <h2 id="pf-studio">The rest of your filming day, handled.</h2>
+          <p className="pf-sub">Every plan includes all of it.</p>
+        </div>
+        <div className="pf-bento">
+          <article className="pf-tile pf-tile--captions">
+            <div className="pf-capdemo" aria-hidden="true">
+              <span className="pf-cap pf-cap--a">nobody tells you <b>this</b></span>
+              <span className="pf-cap pf-cap--b">NOBODY TELLS YOU</span>
+              <span className="pf-cap pf-cap--c">nobody tells you this</span>
+            </div>
+            <h3><ClosedCaptioning size={22} weight="duotone" aria-hidden="true" /> Captions in your style</h3>
+            <p>Made on your iPhone in seconds and burned into the video. Pick a look once and every video matches. Your audio never leaves your phone.</p>
+          </article>
+          <article className="pf-tile pf-tile--challenge">
+            <div className="pf-dots" aria-hidden="true">
+              {Array.from({ length: 30 }, (_, i) => <span key={i} className={i < CHALLENGE_DONE ? 'is-done' : i === CHALLENGE_DONE ? 'is-today' : ''} />)}
+            </div>
+            <h3><CalendarCheck size={22} weight="duotone" aria-hidden="true" /> 30-Day Posting Challenge</h3>
+            <p>A new content idea every day, a streak to protect, and an optional reminder.</p>
+          </article>
+          <article className="pf-tile pf-tile--lang">
+            <div className="pf-lang" aria-hidden="true"><span className="is-on">English</span><span>Español</span></div>
+            <h3><Translate size={22} weight="duotone" aria-hidden="true" /> Bilingual, all the way</h3>
+            <p>Switch the whole app between English and Spanish anytime.</p>
+          </article>
+          <article className="pf-tile pf-tile--cloud">
+            <h3><CloudArrowUp size={22} weight="duotone" aria-hidden="true" /> Private iCloud backup</h3>
+            <p>Sign in with Apple and your scripts follow you to any iPhone. Only you can see them.</p>
+          </article>
+          <article className="pf-tile pf-tile--control">
+            <h3><HandTap size={22} weight="duotone" aria-hidden="true" /> One-tap control</h3>
+            <p>Tap to pause, drag to find your place, double-tap to restart. Mirror mode for rigs.</p>
+          </article>
+          <article className="pf-tile pf-tile--gold">
+            <img src="/prompter/icon-gold-512.png" alt="The golden Legacy app icon" width="88" height="88" loading="lazy" />
+            <div>
+              <h3>The Legacy gold look</h3>
+              <p>A golden app icon and gold theme for early creators. It can’t be unlocked later.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="pf-block pf-note" aria-labelledby="pf-note">
+        <p className="pf-note__label" id="pf-note">Why we built it</p>
+        <blockquote>
+          <p>We film client videos every week at Loogo Labs. The teleprompter apps we paid for fought us on every take: tiny text, eyes off the lens, settings buried three screens deep. So we built the one we wanted to use ourselves, and we use it every week.</p>
+          <footer><strong>David Selva</strong><span>Founder, Loogo Labs LLC</span></footer>
+        </blockquote>
+      </section>
+
+      <section className="pf-block" aria-labelledby="pf-plans">
+        <div className="pf-block__head pf-block__head--split">
+          <h2 id="pf-plans">Early creators pay half. For as long as they stay.</h2>
+          <p className="pf-sub">Legacy is only for creators who join in {OFFER.legacyWindow}. After that it closes for good, and the regular monthly price is {OFFER.regularPrice}.</p>
+        </div>
+        <div className="pf-pricing">
+          <div className="pf-ticket">
+            <div className="pf-ticket__main">
+              <span className="pf-ticket__label"><Crown size={14} weight="fill" aria-hidden="true" /> Legacy</span>
+              <div className="pf-ticket__price"><strong>{OFFER.legacyPrice}</strong><span>/month</span><s>{OFFER.regularPrice}</s></div>
+              <ul>
+                <li><Check size={15} weight="bold" aria-hidden="true" />Everything in Prompter, unlimited prompts</li>
+                <li><Check size={15} weight="bold" aria-hidden="true" />Keep {OFFER.legacyPrice} for as long as you stay subscribed</li>
+                <li><Check size={15} weight="bold" aria-hidden="true" />Golden app icon and gold look</li>
+              </ul>
+            </div>
+            <div className="pf-ticket__stub">
+              <span>Admit one</span>
+              <strong>Early creator</strong>
+              <button type="button" className="pf-btn pf-btn--gold" onClick={toForm}>Save my spot</button>
+            </div>
+          </div>
+          <div className="pf-others">
+            {PLANS_OTHER.map((p) => (
+              <div key={p.name} className="pf-other">
+                <span>{p.name}</span>
+                <strong>{p.price} <small>{p.per}</small></strong>
+                <p>{p.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pf-block pf-risk" aria-labelledby="pf-risk">
+        <div>
+          <h2 id="pf-risk">Nothing to lose by joining.</h2>
+          <p className="pf-sub">Joining costs nothing. Once it’s live you record {OFFER.startingPrompts} real sessions before you pay, and Apple lets you cancel anytime in two taps.</p>
+        </div>
+        <ol className="pf-steps">
+          {STEPS.map(([t, d], i) => <li key={t}><span>{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></li>)}
+        </ol>
+      </section>
+
+      <section className="pf-block pf-faqwrap" aria-labelledby="pf-faq">
+        <div className="pf-faqwrap__side">
+          <h2 id="pf-faq">Quick answers</h2>
+          <p className="pf-sub">Something else? Visit <a href="/prompter/support">Prompter support</a> or email <a href={`mailto:${SUPPORT_EMAIL}?subject=Prompter%20for%20Creators`}>{SUPPORT_EMAIL}</a>.</p>
+        </div>
+        <dl className="pf-qa">
           {FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}
         </dl>
-        <p className="pf-sub">More questions? Visit <a href="/prompter/support">Prompter support</a> or email <a href={`mailto:${SUPPORT_EMAIL}?subject=Prompter%20for%20Creators`}>{SUPPORT_EMAIL}</a>.</p>
       </section>
 
       <section className="pf-final">
-        <img src="/prompter/icon-gold-512.png" alt="Prompter for Creators Legacy golden app icon" width="128" height="128" loading="lazy" />
-        <h2>Your next video, <span className="pf-grad">in one take.</span></h2>
-        <p>Join the waitlist, get the launch link first and lock in {OFFER.legacyPrice} a month with the Legacy gold look.</p>
-        <div className="pf-final__form"><Signup compact /></div>
+        <img src="/prompter/icon-gold-512.png" alt="Prompter for Creators Legacy golden app icon" width="112" height="112" loading="lazy" />
+        <h2>Your next video, in one take.</h2>
+        <p>Get the launch link first and lock in {OFFER.legacyPrice} a month with the Legacy gold look.</p>
+        <div className="pf-final__form"><Signup variant="compact" /></div>
       </section>
 
       <PrFooter />
 
       <div className={`pf-sticky${formInView ? '' : ' is-shown'}`} aria-hidden={formInView}>
-        <div><strong>Legacy {OFFER.legacyPrice}/mo</strong><span>Waitlist only · closes after launch window</span></div>
-        <button type="button" className="pf-btn pf-btn--sm" onClick={toForm} tabIndex={formInView ? -1 : 0}>Join now</button>
+        <div><strong>Legacy {OFFER.legacyPrice}/mo</strong><span>Early creators only</span></div>
+        <button type="button" className="pf-btn pf-btn--sm" onClick={toForm} tabIndex={formInView ? -1 : 0}>Save my spot</button>
       </div>
     </main>
   );
