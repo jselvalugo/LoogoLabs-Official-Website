@@ -212,7 +212,7 @@ const STACK = [
 ];
 
 const PLANS = [
-  { name: 'Legacy', price: OFFER.legacyPrice, per: '/month', note: `Only for creators who join in ${OFFER.legacyWindow}`, perks: ['Everything in Prompter', 'Golden app icon and gold look', 'Half the regular monthly price'], featured: true },
+  { name: 'Legacy', price: OFFER.legacyPrice, per: '/month', note: `Only for creators who join in ${OFFER.legacyWindow}`, perks: ['Everything in Prompter', 'Golden app icon and gold look', 'Keep $4.99 for as long as you stay subscribed'], featured: true },
   { name: 'Monthly', price: OFFER.regularPrice, per: '/month', note: 'Regular price after the Legacy window closes', perks: ['Everything in Prompter'] },
   { name: '12 months', price: OFFER.yearPrice, per: '/year', note: 'One payment for the full year', perks: ['Everything in Prompter'] },
   { name: 'Pay once, keep it forever', price: OFFER.lifetimePrice, per: 'one time', note: 'No subscription, ever', perks: ['Everything in Prompter', 'Every future update'] },
@@ -226,7 +226,7 @@ const STEPS = [
 
 const FAQ = [
   ['When does Prompter for Creators launch?', 'It’s in final testing on iPhone now. Waitlist members get the App Store link the day it’s approved.'],
-  ['What exactly is Legacy?', `Our launch plan for early creators: ${OFFER.legacyPrice} a month instead of ${OFFER.regularPrice}, plus a golden app icon and gold look inside the app. It’s only offered during ${OFFER.legacyWindow}. After that, it’s gone for good.`],
+  ['What exactly is Legacy?', `Our launch plan for early creators: ${OFFER.legacyPrice} a month instead of ${OFFER.regularPrice}, plus a golden app icon and gold look inside the app. You keep that price for as long as you stay subscribed. It’s only offered during ${OFFER.legacyWindow}. After that, it’s gone for good.`],
   ['Do I have to pay to join the waitlist?', `No. Joining costs nothing, and the app includes ${OFFER.startingPrompts} prompts so you can record real takes before you choose a plan.`],
   ['What’s a prompt?', 'One recording session: opening the recorder and pressing record. Retakes in the same session don’t use another prompt.'],
   ['Which iPhones does it work on?', 'Any iPhone running iOS 17 or later.'],
@@ -265,7 +265,7 @@ export function PrompterWaitlist() {
             <li><Check size={18} weight="bold" aria-hidden="true" />Auto captions made on your phone</li>
             <li><Check size={18} weight="bold" aria-hidden="true" />{OFFER.startingPrompts} prompts included before you pay</li>
           </ul>
-          <p className="pf-urgency"><Clock size={18} weight="bold" aria-hidden="true" /><span><strong>Legacy pricing is {OFFER.legacyPrice}/month</strong>, half the regular price, and only for creators who join in {OFFER.legacyWindow}.</span></p>
+          <p className="pf-urgency"><Clock size={18} weight="bold" aria-hidden="true" /><span><strong>Legacy pricing is {OFFER.legacyPrice}/month</strong>, half the regular price, locked in for as long as you stay subscribed, and only for creators who join in {OFFER.legacyWindow}.</span></p>
         </div>
         <div className="pf-hero__side">
           <div className="pf-hero__form" id="waitlist" ref={formRef}><Signup /></div>
@@ -320,7 +320,7 @@ export function PrompterWaitlist() {
       <section className="pf-section pf-section--alt" aria-labelledby="pf-plans">
         <p className="pf-eyebrow">Launch pricing</p>
         <h2 id="pf-plans">Lock in Legacy before <span className="pf-grad">it’s gone.</span></h2>
-        <p className="pf-sub">Every plan unlocks unlimited prompts. Legacy is the lowest monthly price Prompter will ever offer, and it closes for good after {OFFER.legacyWindow}.</p>
+        <p className="pf-sub">Every plan unlocks unlimited prompts. Legacy members keep {OFFER.legacyPrice} a month for as long as they stay subscribed, and Legacy closes for good after {OFFER.legacyWindow}.</p>
         <div className="pf-plans">
           {PLANS.map((p) => (
             <div key={p.name} className={`pf-plan${p.featured ? ' pf-plan--legacy' : ''}`}>
@@ -382,7 +382,7 @@ const HELP = [
   ['How do captions work?', <>After a take, tap <strong>Captions</strong>. Prompter listens to your take on your iPhone, then you pick a style, font and colors (your look is saved for every video), fix any word, and tap <strong>Add Captions to Video</strong>.</>],
   ['What is the 30-Day Challenge?', <>Post at least once a day for 30 days. Open the <strong>Challenge</strong> tab, tap <strong>Start the Challenge</strong>, and check in each day you post. You get a new content idea every day and an optional daily reminder.</>],
   ['What is a prompt?', <>Prompter includes {OFFER.startingPrompts} prompts. A prompt is one recording session: opening the recorder and pressing record. Retakes in the same session don’t use another prompt. Any plan unlocks unlimited prompts.</>],
-  ['What is Prompter Legacy?', <>Our launch plan at {OFFER.legacyPrice} a month, offered only during {OFFER.legacyWindow}. Legacy members also get a golden app icon and gold look. Other plans: {OFFER.regularPrice} a month, {OFFER.yearPrice} a year, or {OFFER.lifetimePrice} once to keep it forever.</>],
+  ['What is Prompter Legacy?', <>Our launch plan at {OFFER.legacyPrice} a month, offered only during {OFFER.legacyWindow}. Legacy members keep that price for as long as they stay subscribed, and get a golden app icon and gold look. Other plans: {OFFER.regularPrice} a month, {OFFER.yearPrice} a year, or {OFFER.lifetimePrice} once to keep it forever.</>],
   ['How do I restore my purchase?', <>Open Prompter, tap the gear icon, then tap <strong>Restore Purchases</strong>. Use the same Apple ID you subscribed or bought with.</>],
   ['How do I cancel my subscription?', <>Open the iPhone <strong>Settings</strong> app, tap your name, then <strong>Subscriptions</strong>, choose Prompter and tap <strong>Cancel Subscription</strong>. You keep access until the end of the period you paid for.</>],
   ['Can I use Prompter in Spanish?', <>Yes. Open Settings (gear icon) and choose <strong>Español</strong> under Language. The whole app switches right away. You can also pick it on the first screen.</>],
