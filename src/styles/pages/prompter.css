@@ -118,7 +118,7 @@
 .pf-stack__row span { color: var(--pf-muted); font-size: 15px; }
 .pf-tag { padding: 4px 10px; border-radius: 999px; background: rgba(250, 180, 70, 0.12); color: var(--pf-amber-light) !important; font: 700 12px var(--pf-font) !important; letter-spacing: 0.04em; text-transform: uppercase; }
 
-.pf-plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; align-items: stretch; }
+.pf-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; align-items: stretch; }
 .pf-plan { position: relative; display: grid; gap: 10px; align-content: start; padding: 26px 22px; border-radius: 20px; background: var(--pf-card); border: 1px solid var(--pf-line); }
 .pf-plan__name { font-size: 17px; font-weight: 800; }
 .pf-plan__price { display: flex; align-items: baseline; gap: 6px; }
@@ -181,7 +181,7 @@
 .pf-faq--doc { grid-template-columns: 1fr; }
 
 @media (max-width: 1000px) {
-  .pf-plans { grid-template-columns: 1fr 1fr; }
+  .pf-plans { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
   .pf-show { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {

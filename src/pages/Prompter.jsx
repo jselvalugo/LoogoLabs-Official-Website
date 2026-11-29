@@ -213,7 +213,6 @@ const STACK = [
 
 const PLANS = [
   { name: 'Legacy', price: OFFER.legacyPrice, per: '/month', note: `Only for creators who join in ${OFFER.legacyWindow}`, perks: ['Everything in Prompter', 'Golden app icon and gold look', 'Keep $4.99 for as long as you stay subscribed'], featured: true },
-  { name: 'Monthly', price: OFFER.regularPrice, per: '/month', note: 'Regular price after the Legacy window closes', perks: ['Everything in Prompter'] },
   { name: '12 months', price: OFFER.yearPrice, per: '/year', note: 'One payment for the full year', perks: ['Everything in Prompter'] },
   { name: 'Pay once, keep it forever', price: OFFER.lifetimePrice, per: 'one time', note: 'No subscription, ever', perks: ['Everything in Prompter', 'Every future update'] },
 ];
@@ -382,7 +381,7 @@ const HELP = [
   ['How do captions work?', <>After a take, tap <strong>Captions</strong>. Prompter listens to your take on your iPhone, then you pick a style, font and colors (your look is saved for every video), fix any word, and tap <strong>Add Captions to Video</strong>.</>],
   ['What is the 30-Day Challenge?', <>Post at least once a day for 30 days. Open the <strong>Challenge</strong> tab, tap <strong>Start the Challenge</strong>, and check in each day you post. You get a new content idea every day and an optional daily reminder.</>],
   ['What is a prompt?', <>Prompter includes {OFFER.startingPrompts} prompts. A prompt is one recording session: opening the recorder and pressing record. Retakes in the same session don’t use another prompt. Any plan unlocks unlimited prompts.</>],
-  ['What is Prompter Legacy?', <>Our launch plan at {OFFER.legacyPrice} a month, offered only during {OFFER.legacyWindow}. Legacy members keep that price for as long as they stay subscribed, and get a golden app icon and gold look. Other plans: {OFFER.regularPrice} a month, {OFFER.yearPrice} a year, or {OFFER.lifetimePrice} once to keep it forever.</>],
+  ['What is Prompter Legacy?', <>Our launch plan at {OFFER.legacyPrice} a month, offered only during {OFFER.legacyWindow}. Legacy members keep that price for as long as they stay subscribed, and get a golden app icon and gold look. Other plans: {OFFER.yearPrice} a year, or {OFFER.lifetimePrice} once to keep it forever.</>],
   ['How do I restore my purchase?', <>Open Prompter, tap the gear icon, then tap <strong>Restore Purchases</strong>. Use the same Apple ID you subscribed or bought with.</>],
   ['How do I cancel my subscription?', <>Open the iPhone <strong>Settings</strong> app, tap your name, then <strong>Subscriptions</strong>, choose Prompter and tap <strong>Cancel Subscription</strong>. You keep access until the end of the period you paid for.</>],
   ['Can I use Prompter in Spanish?', <>Yes. Open Settings (gear icon) and choose <strong>Español</strong> under Language. The whole app switches right away. You can also pick it on the first screen.</>],
