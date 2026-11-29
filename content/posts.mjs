@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `ad-account-auto-applied-changes-holidays`,
+    title: `Your Ad Account Keeps Editing Itself While You're Away`,
+    excerpt: `The ad account you leave running over the holidays may not be the one you come back to, and the change history is the only place that admits what happened.`,
+    tags: `AI for Paid Ads, Automated Suggestions, Small Business Owners`,
+    content: `The ad account you check every Monday in November will probably go three weeks without a visit in December, and it doesn't sit still while you're gone. If a setting near its suggestions page was ever switched on, the account can act on its own suggestions: a bigger budget here, wider keyword matching there. Nobody gets an alarm. The ads keep running, leads keep arriving at some rate, and the changes pile up in a history log nobody opens.
+
+When I go through accounts with owners in January, this is often the first surprise. They didn't change anything over the holidays, and neither did their team. The account did.
+
+## The changes sound reasonable one at a time
+
+Raise the daily budget, because the money runs out before the day does. Let your keywords match a wider range of searches. Add headlines the platform wrote from your website. Hand bidding over to an approach that sets prices for you. Remove keywords it decided overlap.
+
+Each of those is a decision about your money or about who sees your ads. Applied automatically, they're decisions nobody made. And because they tend to land one or two at a time, spread over weeks, there's never a single morning when the account obviously broke.
+
+The suggestions come from automation that's trying to get more of what it can measure: clicks, and whatever the account counts as a conversion. It doesn't know you close on the 24th. It doesn't know your best jobs come from three towns, or that the extra searches it wants to match are mostly people looking for a part they can fit themselves.
+
+## Why December makes it worse
+
+December is the month owners check the account least and the month its numbers say the least about the rest of the year. Searches for most local services rise or fall around the holidays, and suggestions are built from recent results, so the odd weeks feed straight into what the account wants to change.
+
+Here's what a small one costs. Say it lifts a $40 daily budget to $55 on December 10, and you notice on January 5. That's 26 days at an extra $15, or $390 you never approved, spent in the weeks your phone is quietest.
+
+The bigger cost shows up in January. You sit down to set the first quarter's budget and compare December to November, but you're comparing two different accounts that share a name. If cost per lead went up, was it the season, the wider matching that switched on mid-month, or the new headlines? You can't tell, and anyone you ask is guessing.
+
+## Twenty minutes before you log off for the year
+
+You do this once, before the holidays start.
+
+- Find the auto-apply setting. The ad platforms I work in each have one, usually tucked near the suggestions page, though the name moves around.
+- Before touching anything, write down which suggestion types are switched on. That list tells you what may already have changed.
+- Turn off everything that touches budget, bidding, keywords or match type. Leave the rest off too unless you can say in one sentence what each one does.
+- Open the change history and scroll back to November 1. Anything you don't recognize came from a teammate or from the account. Note each one with its date.
+- Screenshot today's budgets, bid settings and keyword list, so January has something to compare against.
+
+## Where an AI assistant earns its keep here
+
+The change history is long and dull, which is exactly the kind of reading a general AI assistant does well. Export it, paste it in, and ask it to sort every entry into three piles: changes to what you spend, changes to who sees the ads, and changes to what the ads say, each with its date. An hour of squinting becomes a page you can read with your coffee.
+
+What it can't tell you is which changes were good. It doesn't know which leads turned into paid jobs. Ask it whether a change helped and you'll get a confident answer built from the same click and conversion numbers that drove the suggestion in the first place.
+
+That judgment stays with you. Line each change up against the jobs you actually booked in the two weeks after it, and decide whether to keep it. If you can't tell, undo it and let it earn its way back in a month you're watching.
+
+## Find the box this week
+
+This week, before any holiday plans take over, open your ad account and find the auto-apply setting. Write down every suggestion type that's switched on, then turn off the ones that touch budget, bidding or keywords. If the list was empty, you've lost nothing. If it wasn't, scroll the change history back to November and read what the account has already decided for you.`,
+  },
+  {
     slug: `holiday-hours-ai-assistants-repeat`,
     title: `The Holiday Hours on Your Door Never Reach an AI Answer`,
     excerpt: `A sign taped to your door only reaches people who have already made the trip, while the customer asking an assistant from their couch gets whatever your listing still says.`,
