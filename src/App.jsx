@@ -21,6 +21,10 @@ import './styles/pages/november-offer.css';
 import './styles/pages/december-offer.css';
 import './styles/pages/revenue-leak.css';
 import './styles/pages/customers.css';
+import './styles/pages/prompter.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/yellowtail/400.css';
 import SkillsTopBar from './components/navigation/SkillsTopBar';
 // Loaded with the app, not lazily: a lazy chunk left the page empty for a beat
 // and the footer jumped to the top of the screen while it loaded.
@@ -62,6 +66,7 @@ const DecemberOffer = React.lazy(() => import('./pages/DecemberOffer'));
 const RevenueLeak = React.lazy(() => import('./pages/RevenueLeak'));
 const NicheQuiz = React.lazy(() => import('./pages/NicheQuiz'));
 const ParkSupply = React.lazy(() => import('./pages/ParkSupply'));
+const PrompterPage = React.lazy(() => import('./pages/Prompter'));
 const ToolsHub = React.lazy(() => import('./pages/tools/ToolsHub'));
 const TOOL_PAGES = {
   ToolReviewLink: React.lazy(() => import('./pages/tools/ReviewLinkTool')),
@@ -172,6 +177,9 @@ function AppRoutes({ initialPath }) {
   if (page === 'DecemberOffer') return <><CookieConsent /><React.Suspense fallback={null}><DecemberOffer /></React.Suspense></>;
   if (page === 'RevenueLeak') return <><CookieConsent /><React.Suspense fallback={null}><RevenueLeak /></React.Suspense></>;
   if (NICHE_BY_PAGE[page]) return <><CookieConsent /><React.Suspense fallback={null}><NicheQuiz key={page} page={page} /></React.Suspense></>;
+  if (page === 'Prompter' || page === 'PrompterSupport' || page === 'PrompterPrivacy') {
+    return <><CookieConsent /><div onClick={handleLinkClick}><React.Suspense fallback={null}><PrompterPage page={page} /></React.Suspense></div></>;
+  }
   if (page === 'ParkSupply') return <><CookieConsent /><React.Suspense fallback={null}><ParkSupply /></React.Suspense></>;
 
   const nav = ['Mission', 'Company'];
@@ -217,7 +225,7 @@ function AppRoutes({ initialPath }) {
       </div>
       <Footer
         columns={[
-          { title: es ? 'Empresa' : 'Company', links: ['Mission', 'Who we serve', 'About', 'Industry LoogoBlog', 'Book a Call'] },
+          { title: es ? 'Empresa' : 'Company', links: ['Mission', 'Who we serve', 'About', 'Industry LoogoBlog', 'Prompter for Creators', 'Book a Call'] },
           { title: es ? 'Negocios locales' : 'Local businesses', links: ['AI Voice', 'Central Florida', 'Free Tools'] },
           { title: 'Legal', links: ['Privacy Policy', 'Terms of Service', 'Accessibility', 'Cookie Preferences'] },
           { title: es ? 'Síguenos' : 'Follow', links: ['Facebook', 'Instagram', 'LinkedIn'] },

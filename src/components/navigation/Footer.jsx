@@ -37,6 +37,8 @@ const pageMap = {
   'Privacy Policy': 'Privacy',
   'Terms of Service': 'Terms',
   'Accessibility': 'Accessibility',
+  // Loogo Labs LLC's own iPhone app (English-only page, brand name in both languages).
+  'Prompter for Creators': 'Prompter',
 };
 
 const externalLinks = {

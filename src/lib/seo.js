@@ -368,6 +368,43 @@ export const ROUTES = [
     unlisted: true,
   },
   {
+    // Prompter for Creators: Loogo Labs LLC's iPhone teleprompter. Waitlist
+    // funnel before launch; also the App Store marketing URL. English only.
+    page: 'Prompter',
+    path: '/prompter',
+    title: 'Prompter for Creators: iPhone Teleprompter App | Join the Waitlist',
+    description:
+      'Never forget your lines again. Prompter for Creators scrolls your script under your iPhone camera so you keep eye contact. Join the waitlist for Legacy pricing.',
+    priority: '0.6',
+    changefreq: 'weekly',
+    englishOnly: true,
+    image: '/prompter/og-image.jpg',
+  },
+  {
+    // App Store Support URL for Prompter for Creators.
+    page: 'PrompterSupport',
+    path: '/prompter/support',
+    title: 'Prompter for Creators Support | Help and Contact',
+    description:
+      'Help for Prompter for Creators: recording, captions, the 30-Day Challenge, plans, restoring purchases, iCloud backup and how to contact support.',
+    priority: '0.3',
+    changefreq: 'monthly',
+    englishOnly: true,
+    image: '/prompter/og-image.jpg',
+  },
+  {
+    // Privacy policy the Prompter app and its App Store listing link to.
+    page: 'PrompterPrivacy',
+    path: '/prompter/privacy',
+    title: 'Prompter for Creators Privacy Policy',
+    description:
+      'Privacy policy for the Prompter for Creators iPhone app by Loogo Labs LLC. No tracking, no ads, no data collected. Your scripts and videos stay yours.',
+    priority: '0.2',
+    changefreq: 'yearly',
+    englishOnly: true,
+    image: '/prompter/og-image.jpg',
+  },
+  {
     // Skills Marketplace. English only: no /es twin, no hreflang pair.
     page: 'Marketplace',
     path: '/marketplace',
