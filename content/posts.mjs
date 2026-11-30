@@ -11,6 +11,48 @@
 
 export const posts = [
   {
+    slug: `december-message-pileup-regular-customers`,
+    title: `Count What One Regular Will Hear From You in December`,
+    excerpt: `December's broadcasts land on top of every automation you already run, and the customer who gets the most of both is the regular you can least afford to annoy.`,
+    tags: `Follow-Up and Email, Message Frequency, Local Service Businesses`,
+    content: `Seven messages in six days is easy to reach in December without anyone meaning to. A regular gets the gift card email on Tuesday and the text version on Wednesday. Her appointment reminder fires the day before she comes in, and the review request arrives the evening after. Her birthday falls that week, so the birthday offer goes out too. Then a win-back message, set up years ago for anyone who hasn't booked in ninety days, catches her as well, because the last visit it can see was in early September and her November booking was made by phone and never entered.
+
+None of those messages is wrong on its own. Each was built for a sensible reason, by someone, at some point. The trouble is that nobody at the business ever reads them side by side, and the customer is the only one who does.
+
+## Every automation thinks it's the only one
+
+The service businesses I set up usually have a handful of automated messages running all year, added in different seasons and sometimes by different people. Each one waits for its own trigger: a booking, a finished visit, a birthday, a stretch of silence. None of them asks what else that person heard from you this week.
+
+Most months that's harmless, because the triggers rarely line up. December breaks it. You add two or three broadcasts a week, your regulars book more often, and every automation underneath keeps doing its job.
+
+## The heaviest load falls on your best people
+
+Think about who gets the most. Someone who bought once in 2022 gets the gift card email and nothing else. Your monthly regular gets that email plus everything her own visits set off. The more someone does with you, the more you message them.
+
+So when a STOP reply comes in this month, there's a fair chance it's from someone who actually books. On a lot of systems that one word ends every text to that number, reminders included, which means January's appointment reminder never arrives either. And the review request you most wanted answered gets buried between two offers.
+
+## One page, every sender
+
+Before your next broadcast is scheduled, write down everything that can send a customer a text or email between now and January 1. Next to each, note what triggers it and whether it's a service message (a reminder, a booking confirmation, the review request after a visit) or a marketing one (an offer, a birthday deal, a win-back, a broadcast). Add each scheduled broadcast with its date.
+
+This is a good job to hand to an AI tool. Copy the name, trigger and wait steps of each automation into it along with your broadcast dates, then ask which messages could reach the same person inside seven days and to list every combination it finds. Cross-checking every rule against a calendar is tedious for a person and quick for the tool. What it can't see is anything you didn't paste, like a filter someone added last spring, so read its list as places to check rather than a final answer.
+
+Then test it against a real person. Pick a regular who books monthly, take the busiest week of December, and count what would reach her: her appointment, her birthday if it's close, every broadcast. If you'd find that number tiring from a business you like, so will she.
+
+## Service messages go, marketing messages take turns
+
+The rule I set is short. Reminders, confirmations and review requests always send, because those are the messages a customer expects and acts on. Marketing messages wait their turn:
+
+- Don't send a marketing message to anyone who got a different one in the last three days. If your system can filter a broadcast by the date of the last message sent, use that. If it can't, tag everyone each broadcast reaches and leave that tag out of the next send for three days.
+- Pause the win-back automation until January. Anyone it would catch this month is already getting your holiday emails, and a "we miss you" note arriving the same week as a gift card offer reads like it came from two different businesses.
+
+AI can't make the call about which offer matters most to which customer. It can sort messages by any rule you give it. It doesn't know that one regular buys gift cards for half her family every December and should hear about them first, while another only wants her reminder. Deciding what gets through is a judgment about your customers, and it stays with you.
+
+## Before the first December send
+
+This week, before the first December offer goes out, take your most loyal regular and write down every message she could get from you between December 1 and 7. If the count passes three, pause the win-back automation and add the three-day hold to every broadcast left on this month's calendar.`,
+  },
+  {
     slug: `ad-account-auto-applied-changes-holidays`,
     title: `Your Ad Account Keeps Editing Itself While You're Away`,
     excerpt: `The ad account you leave running over the holidays may not be the one you come back to, and the change history is the only place that admits what happened.`,
