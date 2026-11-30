@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `ai-translated-ads-spanish-replies`,
+    title: `Your Ads Are in Spanish Now. Who Answers the Replies?`,
+    excerpt: `A translated ad can start bringing in Spanish-speaking customers within days, and each one is lost if the reply they get back is slow, stiff or in English.`,
+    tags: `AI Content Workflow, Translation, Home Service Owners`,
+    content: `Turning an English ad, a service page and a follow-up text into Spanish takes about four minutes now. Paste, ask, copy back. A good number of the home service owners I work with did exactly that this year, usually because more of their calls had started opening in Spanish and they wanted to meet those customers halfway.
+
+The translation is rarely the part that breaks. What breaks is everything after the click. The ad says, in perfectly decent Spanish, that a technician can come today. The customer fills in the form in Spanish, or texts back in Spanish, and the first thing they get is the usual automated message in English. Two hours later the owner answers through a translation app, one careful sentence at a time. That customer was ready to book. By the time the conversation gets going, they've already called a company that answered them on the first ring in their own language.
+
+## The words come out right and the town comes out wrong
+
+AI translation tends to give you the textbook version of a language. It's grammatical and polite, and it often uses words nobody in your service area says out loud. The everyday word for a water heater, a gutter or a crawl space can change depending on where a family comes from, and the tool picks one without knowing who actually lives around you.
+
+It also translates your promises literally. Free estimate, same-day visit, two-year warranty: if any of those comes with conditions, your English page probably carries them in smaller type somewhere. The translated version may drop them, or turn a careful promise into a stronger one you never meant to make.
+
+## Hear it read aloud before it goes live
+
+The fix for the wording is cheap. Before anything translated runs, sit down with one person who speaks Spanish every day. A technician, someone's relative, a long-time customer who'd be glad to help. Have them read the ad, the page and each automated text out loud, and ask them two things: would you say it this way, and is there anything here you'd want to ask me before booking?
+
+You'll come away with a short list of swaps. Keep that list. Next time you ask the AI tool for a Spanish draft, paste it in with an instruction to use those words, and the drafts start sounding like your area instead of a classroom.
+
+## Decide who answers before the ad runs
+
+This is the step owners skip, and it's the one that costs the job. Before a Spanish ad goes on, write down the answers to three questions:
+
+- Who replies to a Spanish text or form, and how quickly.
+- What happens after hours, when that person is off.
+- Whether the technician who shows up can talk the customer through the work, or whether the customer should know ahead of time that the visit itself will be in English.
+
+If the honest answer is that nobody on your team speaks Spanish, you can still run the ad. Just say so. One line in the ad and on its page saying that the office replies to texts in Spanish and that visits may be in English sets an expectation you can actually keep. A customer who knew that going in isn't let down at the door. A customer who was promised a conversation you can't hold is.
+
+## Let the tool draft the easy answers only
+
+If nobody in the office is fluent, an AI tool can draft Spanish replies to routine questions: what a service call costs, which days are open, what the customer should have ready. Those have fixed answers, and an awkward word costs little. Before you send one, ask the tool to translate its own draft back into English, so you know what you're about to say.
+
+It stops being safe the moment a reply commits you to something. A price for a specific job, a warranty question, a complaint, a customer describing a gas smell. Those go to a phone call, with a Spanish speaker on it if you have one, or with a plain message saying you'll call within the hour. A machine-drafted reply that misstates what you'll fix or what it costs is something you'll be explaining in person, in a language you don't share.
+
+Tag every lead that arrives in Spanish, too. In a month, compare how many of them booked with your English leads from the same ads. If the Spanish ones book noticeably less often, the ad usually isn't the problem. The reply is.
+
+## Text your own number in Spanish this week
+
+Ask someone to text your business line in Spanish at a time you aren't watching, asking whether you can come out Thursday and roughly what it costs. Write down three things: how long the first reply took, what language it arrived in, and whether it answered the question. If any one of those would make you call someone else, fix it before the Spanish ad spends another dollar.`,
+  },
+  {
     slug: `december-message-pileup-regular-customers`,
     title: `Count What One Regular Will Hear From You in December`,
     excerpt: `December's broadcasts land on top of every automation you already run, and the customer who gets the most of both is the regular you can least afford to annoy.`,
