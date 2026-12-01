@@ -16,9 +16,10 @@
 .le-nav__cta:hover { background: var(--le-gold-soft); }
 
 /* Hero */
-.le-hero { background: radial-gradient(120% 90% at 85% 0%, #3a5128 0%, var(--le-green) 45%, var(--le-deep) 100%); color: var(--le-cream); padding: 56px max(24px, calc((100% - 1120px) / 2)) 72px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
-.le-hero__copy { display: grid; gap: 22px; padding-top: 8px; }
-.le-hero__form { width: 100%; scroll-margin-top: 80px; }
+.le-hero { background: radial-gradient(120% 90% at 85% 0%, #3a5128 0%, var(--le-green) 45%, var(--le-deep) 100%); color: var(--le-cream); padding: 56px max(24px, calc((100% - 1120px) / 2)) 72px; display: grid; grid-template-columns: 1.05fr 0.95fr; grid-template-areas: 'copy form' 'trust form'; column-gap: 56px; row-gap: 26px; align-items: start; }
+.le-hero__copy { grid-area: copy; display: grid; gap: 22px; padding-top: 8px; }
+.le-hero__trust { grid-area: trust; display: grid; gap: 22px; }
+.le-hero__form { grid-area: form; width: 100%; scroll-margin-top: 80px; }
 .le-pill { justify-self: start; margin: 0; padding: 8px 16px; border: 1.5px solid var(--le-gold); border-radius: 999px; font: 700 13px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--le-gold); }
 .le-hero h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.0; letter-spacing: -0.015em; color: var(--le-cream); }
 .le-hero h1 em { display: block; }
@@ -91,6 +92,7 @@
 .le-incl li { display: flex; gap: 12px; align-items: flex-start; }
 .le-incl svg { flex: none; color: var(--le-green); }
 .le-incl span { display: grid; gap: 2px; font-size: 14px; line-height: 1.45; color: var(--le-muted); }
+.le-incl small { font-size: 14px; }
 .le-incl strong { font-size: 16px; color: var(--le-ink); }
 .le-plan--vip { background: linear-gradient(160deg, var(--le-green) 0%, var(--le-deep) 100%); color: var(--le-cream); border: 2px solid var(--le-gold); }
 .le-plan--vip .le-plan__name { color: var(--le-gold); }
@@ -115,10 +117,14 @@
 .le-me p { margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: var(--le-muted); }
 
 /* FAQ */
-.le-faq { margin: 32px 0 0; display: grid; gap: 12px; }
-.le-faq > div { background: var(--le-linen); border-radius: 16px; padding: 20px 24px; }
-.le-faq dt { font: 700 18px/1.4 var(--font-body); }
-.le-faq dd { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--le-muted); }
+.le-faq { margin: 32px 0 0; display: grid; gap: 10px; }
+.le-faq details { background: var(--le-linen); border-radius: 16px; }
+.le-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 22px; font: 700 17px/1.35 var(--font-body); }
+.le-faq summary::-webkit-details-marker { display: none; }
+.le-faq summary::after { content: '+'; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--le-green); color: var(--le-gold); display: flex; align-items: center; justify-content: center; font: 400 22px/1 var(--font-body); }
+.le-faq details[open] summary::after { content: '−'; }
+.le-faq details p { margin: 0; padding: 0 22px 20px; font-size: 16px; line-height: 1.6; color: var(--le-muted); }
+.le-btn--mid { display: none; }
 
 /* Final */
 .le-final { background: radial-gradient(120% 120% at 50% 0%, #3a5128 0%, var(--le-green) 50%, var(--le-deep) 100%); color: var(--le-cream); text-align: center; padding: 88px 24px; display: grid; gap: 18px; justify-items: center; }
@@ -129,7 +135,8 @@
 .le-footer { padding: 32px 24px 110px; max-width: 1072px; margin: 0 auto; display: grid; gap: 16px; }
 .le-disclaimer { margin: 0; font-size: 13px; line-height: 1.6; color: var(--le-muted); }
 .le-footer__links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--le-muted); }
-.le-footer__links a { color: var(--le-ink); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.le-footer__links a { color: var(--le-ink); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.le-nav > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Sticky mobile CTA */
 .le-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--le-deep); color: var(--le-cream); transform: translateY(110%); transition: transform 0.25s ease; }
@@ -140,17 +147,90 @@
 .le-sticky.is-shown { transform: none; }
 
 @media (max-width: 900px) {
-  .le-hero { grid-template-columns: 1fr; padding: 36px 20px 48px; gap: 32px; }
-  .le-simple, .le-weeks, .le-plans, .le-fit, .le-me { grid-template-columns: 1fr; }
-  .le-simple { gap: 48px; }
-  .le-incl { grid-template-columns: 1fr; }
-  .le-me img { max-width: 320px; }
-  .le-section, .le-section--alt { padding: 56px 20px; }
+  .le-nav { height: 56px; padding: 0 16px; }
+  .le-nav__logo { height: 26px; }
+  .le-nav__cta { min-height: 40px; padding: 0 14px; font-size: 14px; }
+  /* Hero: hook, then the form in the first screen, then trust signals. */
+  .le-hero { grid-template-columns: 1fr; grid-template-areas: 'copy' 'form' 'trust'; padding: 24px 16px 36px; row-gap: 20px; }
+  .le-hero__copy { gap: 12px; padding-top: 0; }
+  .le-pill { padding: 6px 12px; font-size: 11px; letter-spacing: 0.12em; }
+  .le-hero h1 { font-size: 42px; line-height: 1.0; }
+  .le-lede { font-size: 17px; line-height: 1.5; }
+  .le-hero__trust { gap: 16px; }
+  .le-chips { gap: 8px; }
+  .le-chips li { padding: 6px 12px; font-size: 14px; }
+  .le-host { padding-top: 14px; }
+  .le-host img { width: 56px; height: 56px; }
+  .le-host strong { font-size: 21px; }
+  .le-host span { font-size: 13px; }
+  /* Form */
+  .le-form { padding: 22px 18px; gap: 14px; border-radius: 18px; }
+  .le-form h2 { font-size: 25px; }
+  .le-q legend { font-size: 15px; margin-bottom: 8px; }
+  .le-opts { gap: 6px; }
+  .le-opts button { min-height: 48px; padding: 6px 4px; font-size: 14px; border-radius: 10px; }
+  .le-fields { gap: 10px; }
+  .le-fields input, .le-fields select { min-height: 48px; }
+  .le-btn { min-height: 54px; font-size: 17px; }
+  /* Sections */
+  .le-section, .le-section--alt { padding: 44px 16px; }
+  .le-section h2 { font-size: 34px; }
+  .le-sub { font-size: 16px; }
+  .le-kicker { font-size: 12px; }
+  .le-btn--mid { display: flex; margin-top: 24px; }
+  /* Steps: compact rows, icon left */
+  .le-simple { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  .le-simple li { grid-template-columns: 56px 1fr; grid-template-rows: auto auto auto; text-align: left; justify-items: start; column-gap: 14px; row-gap: 2px; padding: 16px; border-radius: 16px; }
+  .le-simple__icon { position: static; grid-row: 1 / 4; align-self: center; width: 56px; height: 56px; box-shadow: none; }
+  .le-simple strong { font-size: 30px; }
+  .le-simple p { font-size: 15px; }
+  /* Weeks */
+  .le-weeks { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  .le-week { padding: 18px 18px 18px 70px; border-radius: 16px; gap: 6px; }
+  .le-week__num { left: 16px; top: 18px; width: 40px; height: 40px; font-size: 22px; }
+  .le-week h3 { font-size: 25px; }
+  .le-week p { font-size: 15px; }
+  /* Plans: titles only on phones, two columns */
+  .le-plans { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .le-plan { padding: 22px 18px; border-radius: 18px; }
+  .le-plan__name { font-size: 30px; }
+  .le-plan__desc { margin: 6px 0 16px; font-size: 15px; }
+  .le-incl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .le-incl li { gap: 8px; }
+  .le-incl svg { width: 22px; height: 22px; }
+  .le-incl strong { font-size: 14px; line-height: 1.3; }
+  .le-incl small { display: none; }
+  .le-vip { gap: 10px; }
+  .le-vip li { font-size: 15px; }
+  .le-note { font-size: 14px; }
+  /* Fit */
+  .le-fit { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+  .le-fit__col { padding: 20px 18px; border-radius: 16px; }
+  .le-fit__col h3 { font-size: 23px; margin-bottom: 10px; }
+  .le-fit__col li { font-size: 15px; }
+  /* About: small round photo beside the heading */
+  .le-me { grid-template-columns: 96px 1fr; gap: 6px 16px; align-items: center; }
+  .le-me img { width: 96px; border-radius: 50%; border-width: 3px; }
+  .le-me > div { display: contents; }
+  .le-me > div > .le-kicker { grid-column: 2; align-self: end; margin: 0; }
+  .le-me > div > h2 { grid-column: 2; font-size: 28px; }
+  .le-me > div > p { grid-column: 1 / -1; font-size: 16px; line-height: 1.6; margin-top: 10px; }
+  .le-me img { grid-row: 1 / 3; }
+  /* FAQ */
+  .le-faq { margin-top: 20px; gap: 8px; }
+  .le-faq summary { padding: 12px 16px; font-size: 16px; }
+  .le-faq details p { padding: 0 16px 16px; font-size: 15px; }
+  /* Final + footer */
+  .le-final { padding: 52px 20px; }
+  .le-final h2 { font-size: 36px; }
+  .le-final p { font-size: 16px; }
+  .le-btn--inline { width: 100%; }
+  .le-footer { padding: 28px 16px 120px; }
   .le-sticky { display: flex; }
 }
-@media (max-width: 480px) {
-  .le-opts { grid-template-columns: 1fr; }
-  .le-week { padding: 84px 22px 22px; }
-  .le-plan { padding: 24px; }
+@media (max-width: 360px) {
+  .le-hero h1 { font-size: 38px; }
+  .le-opts button { font-size: 13px; }
+  .le-incl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .le-sticky { transition: none; } }

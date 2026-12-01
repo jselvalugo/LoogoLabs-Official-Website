@@ -20,8 +20,8 @@ const SEATS = 12;
 const COUNTRIES = ['Colombia', 'Argentina', 'Bolivia', 'Chile', 'Costa Rica', 'Ecuador', 'El Salvador', 'Guatemala', 'Honduras', 'Nicaragua', 'Panamá', 'Paraguay', 'Perú', 'República Dominicana', 'Uruguay', 'Venezuela', 'Estados Unidos', 'Otro'];
 
 const QUESTIONS = [
-  { key: 'idea', label: '¿Ya tienes un tema para tu ebook?', options: ['Sí, ya lo tengo', 'Tengo algunas ideas', 'Todavía no'] },
-  { key: 'plan', label: '¿Qué plan te interesa?', options: ['Fundador', 'VIP', 'Aún no sé'] },
+  { key: 'idea', label: '¿Ya tienes un tema para tu ebook?', options: ['Sí', 'Algunas ideas', 'Todavía no'] },
+  { key: 'plan', label: '¿Qué plan te interesa?', options: ['Fundador', 'VIP', 'No sé'] },
 ];
 
 const SIMPLE = [
@@ -180,9 +180,11 @@ export default function LanzaTuEbook() {
 
       <section className="le-hero">
         <div className="le-hero__copy">
-          <p className="le-pill">Para principiantes · En español · En vivo</p>
+          <p className="le-pill">Principiantes · Español · En vivo</p>
           <h1>¿Buscas un <em>ingreso extra?</em></h1>
-          <p className="le-lede">Crea tu primer producto digital: un ebook hecho con IA que puedes vender una y otra vez. Te guío en vivo, paso a paso, de la idea a la venta, en 4 semanas.</p>
+          <p className="le-lede">Crea tu primer producto digital: un ebook con IA que puedes vender una y otra vez. Te guío en vivo, en 4 semanas.</p>
+        </div>
+        <div className="le-hero__trust">
           <ul className="le-chips">
             <li><Check size={16} weight="bold" aria-hidden="true" />Sin experiencia</li>
             <li><Check size={16} weight="bold" aria-hidden="true" />Sin inventario</li>
@@ -229,6 +231,7 @@ export default function LanzaTuEbook() {
             </article>
           ))}
         </div>
+        <button type="button" className="le-btn le-btn--mid" onClick={toForm}>Quiero mi lugar <ArrowRight size={18} weight="bold" /></button>
       </section>
 
       <section className="le-section" aria-labelledby="le-incl">
@@ -240,7 +243,7 @@ export default function LanzaTuEbook() {
             <p className="le-plan__desc">El programa completo en grupo.</p>
             <ul className="le-incl">
               {INCLUDED.map(([Icon, t, d]) => (
-                <li key={t}><Icon size={24} weight="duotone" aria-hidden="true" /><span><strong>{t}</strong>{d}</span></li>
+                <li key={t}><Icon size={24} weight="duotone" aria-hidden="true" /><span><strong>{t}</strong><small>{d}</small></span></li>
               ))}
             </ul>
           </article>
@@ -253,6 +256,7 @@ export default function LanzaTuEbook() {
           </article>
         </div>
         <p className="le-note">Los precios del primer grupo se anuncian primero a la lista de espera.</p>
+        <button type="button" className="le-btn le-btn--mid" onClick={toForm}>Quiero mi lugar <ArrowRight size={18} weight="bold" /></button>
       </section>
 
       <section className="le-section le-section--alt" aria-labelledby="le-fit">
@@ -283,9 +287,14 @@ export default function LanzaTuEbook() {
 
       <section className="le-section le-section--alt" aria-labelledby="le-faq">
         <h2 id="le-faq">Preguntas frecuentes</h2>
-        <dl className="le-faq">
-          {FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}
-        </dl>
+        <div className="le-faq">
+          {FAQ.map(([q, a], i) => (
+            <details key={q} open={i === 0}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section className="le-final">
