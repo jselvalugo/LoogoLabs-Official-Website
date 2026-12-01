@@ -2,8 +2,8 @@ import React from 'react';
 import { ArrowRight, Check, Phone, VideoCamera, Sparkle, ShoppingCart, BookOpen, UsersThree, PlayCircle, FileText, Layout, Certificate, Crown, X } from '@phosphor-icons/react';
 import { fireCustom } from '../components/funnel/ScrollFunnel';
 import { getSessionId } from '../lib/sessionTracker';
-import { trackLead, leadMeta, trackEvent } from '../lib/metaEvents';
-import { getAttribution, gaLead, gaBeginCheckout } from '../lib/attribution';
+import { trackEvent } from '../lib/metaEvents';
+import { gaBeginCheckout } from '../lib/attribution';
 import { useHref } from '../lib/i18n';
 import { PLANS, TOTAL_SEATS, START_LABEL, START_SHORT, SCHEDULE, REFUND, CONTACT_EMAIL, checkoutUrl } from '../lib/lanzaTuEbook';
 import '../styles/pages/lanza-tu-ebook.css';
@@ -11,20 +11,13 @@ import '../styles/pages/lanza-tu-ebook.css';
 // /lanza-tu-ebook: Spanish enrollment page for "Lanza Tu Ebook con IA", the live
 // 4-week cohort where David teaches people to create and sell their first
 // ebook with AI. Landing page for the Meta ads running in Latin America.
-// Enrollment buttons go to Stripe payment links (src/lib/lanzaTuEbook.js); the
-// questions form still creates a lead (source lanza_tu_ebook_waitlist) so the
-// ads keep a Lead signal and David can answer doubts on WhatsApp.
+// Every button goes straight to a Stripe payment link (src/lib/lanzaTuEbook.js):
+// generic buttons to Fundador, VIP buttons to VIP. Pay first; David collects
+// the rest of each student's details with a separate form after payment.
 // Earnings language: the page never promises income. Keep it that way.
 
-const SOURCE = 'lanza_tu_ebook_waitlist';
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SOURCE = 'lanza_tu_ebook';
 const SEATS = TOTAL_SEATS;
-
-const COUNTRIES = ['Colombia', 'Argentina', 'Bolivia', 'Chile', 'Costa Rica', 'Ecuador', 'El Salvador', 'Guatemala', 'Honduras', 'Nicaragua', 'Panamá', 'Paraguay', 'Perú', 'República Dominicana', 'Uruguay', 'Venezuela', 'Estados Unidos', 'Otro'];
-
-const QUESTIONS = [
-  { key: 'plan', label: '¿Qué plan te interesa?', options: ['Fundador', 'VIP', 'No sé'] },
-];
 
 const SIMPLE = [
   [VideoCamera, 'Aprende', '4 clases en vivo por Google Meet, en español.'],
@@ -105,93 +98,6 @@ function EnrollCard() {
   );
 }
 
-function QuestionsForm() {
-  const [answers, setAnswers] = React.useState({ plan: '' });
-  const [form, setForm] = React.useState({ fullName: '', email: '', phone: '', country: '' });
-  const [error, setError] = React.useState('');
-  const [busy, setBusy] = React.useState(false);
-  const [done, setDone] = React.useState(false);
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
-
-  const pick = (key, value) => {
-    setAnswers((a) => ({ ...a, [key]: value }));
-    fireCustom('FunnelQualifyAnswer', { funnel: SOURCE, question: key });
-  };
-
-  async function submit(e) {
-    e.preventDefault();
-    if (!answers.plan) { setError('Elige el plan que te interesa.'); return; }
-    if (!form.fullName.trim() || !EMAIL_RE.test(form.email.trim())) { setError('Escribe tu nombre y un correo válido.'); return; }
-    if (form.phone.replace(/\D/g, '').length < 8) { setError('Escribe tu WhatsApp con el código de tu país.'); return; }
-    if (!form.country) { setError('Elige tu país.'); return; }
-    setError(''); setBusy(true);
-    const notes = ['Preguntas antes de inscribirse: Lanza Tu Ebook con IA (grupo enero 2027)',
-      `País: ${form.country}`, `Plan de interés: ${answers.plan}`].join('\n');
-    const metaId = trackLead({ content_name: SOURCE });
-    gaLead(SOURCE);
-    try {
-      await fetch('/.netlify/functions/create-lead', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          full_name: form.fullName.trim(), email: form.email.trim(), phone: form.phone.trim(),
-          company: form.country, source: SOURCE, notes, session_id: getSessionId(), attribution: getAttribution(),
-          ...leadMeta(metaId),
-        }),
-      });
-    } catch {
-      // Non-blocking: the visitor still sees the confirmation.
-    }
-    setBusy(false);
-    setDone(true);
-  }
-
-  if (done) {
-    return (
-      <div className="le-form le-form--done" role="status">
-        <span className="le-done__icon"><Check size={26} weight="bold" /></span>
-        <h2>¡Recibido!</h2>
-        <p>Te escribo por WhatsApp en menos de un día hábil para resolver tus dudas. Esto no es una inscripción: tu cupo se reserva solo al pagar.</p>
-        <div className="le-done__pay">
-          <button type="button" className="le-btn" onClick={() => goToCheckout('fundador')}>Inscribirme como Fundador · ${PLANS.fundador.price}</button>
-          <button type="button" className="le-btn le-btn--ghost" onClick={() => goToCheckout('vip')}>Inscribirme como VIP · ${PLANS.vip.price}</button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <form className="le-form" onSubmit={submit} noValidate>
-      <p className="le-form__kicker">¿Tienes dudas? · No es el pago</p>
-      <h2>Te respondo por WhatsApp</h2>
-      <p className="le-fine le-fine--left">Este formulario solo envía tus preguntas. Para reservar tu cupo usa los botones de inscripción.</p>
-      {QUESTIONS.map((q) => (
-        <fieldset key={q.key} className="le-q">
-          <legend>{q.label}</legend>
-          <div className="le-opts">
-            {q.options.map((o) => (
-              <button key={o} type="button" aria-pressed={answers[q.key] === o} className={answers[q.key] === o ? 'is-on' : ''} onClick={() => pick(q.key, o)}>{o}</button>
-            ))}
-          </div>
-        </fieldset>
-      ))}
-      <div className="le-fields">
-        <label>Nombre completo<input value={form.fullName} onChange={set('fullName')} autoComplete="name" placeholder="María Rodríguez" /></label>
-        <label>Correo electrónico<input type="email" inputMode="email" value={form.email} onChange={set('email')} autoComplete="email" placeholder="maria@correo.com" /></label>
-        <label>WhatsApp (con código de país)<input type="tel" inputMode="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" placeholder="+57 300 123 4567" /></label>
-        <label>País
-          <select value={form.country} onChange={set('country')} autoComplete="country-name">
-            <option value="">Elige tu país</option>
-            {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </label>
-      </div>
-      {error && <p className="le-error" role="alert">{error}</p>}
-      <button type="submit" className="le-btn le-btn--ghost" disabled={busy}>{busy ? 'Enviando…' : 'Enviar mis preguntas'} {!busy && <ArrowRight size={18} weight="bold" />}</button>
-      <p className="le-fine">Al enviar aceptas recibir mensajes sobre el programa.</p>
-    </form>
-  );
-}
-
 export default function LanzaTuEbook() {
   const toHref = useHref();
   const formRef = React.useRef(null);
@@ -205,16 +111,11 @@ export default function LanzaTuEbook() {
     return () => io.disconnect();
   }, []);
 
-  const toForm = () => {
-    fireCustom('FunnelScrollToForm', { funnel: SOURCE });
-    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <main className="le" lang="es">
       <header className="le-nav">
         <a href={toHref('/')} aria-label="Loogo Labs, inicio"><img src="/logo-horizontal-cream.svg" alt="Loogo Labs" className="le-nav__logo" /></a>
-        <button type="button" className="le-nav__cta" onClick={toForm}>Inscribirme</button>
+        <button type="button" className="le-nav__cta" onClick={() => goToCheckout('fundador')}>Inscribirme</button>
       </header>
 
       <section className="le-hero">
@@ -270,7 +171,7 @@ export default function LanzaTuEbook() {
             </article>
           ))}
         </div>
-        <button type="button" className="le-btn le-btn--mid" onClick={toForm}>Inscribirme <ArrowRight size={18} weight="bold" /></button>
+        <button type="button" className="le-btn le-btn--mid" onClick={() => goToCheckout('fundador')}>Inscribirme · ${PLANS.fundador.price} <ArrowRight size={18} weight="bold" /></button>
       </section>
 
       <section className="le-section" aria-labelledby="le-incl">
@@ -325,17 +226,6 @@ export default function LanzaTuEbook() {
         </div>
       </section>
 
-      <section className="le-section" aria-labelledby="le-ask" id="preguntas">
-        <div className="le-ask">
-          <div>
-            <p className="le-kicker">Antes de inscribirte</p>
-            <h2 id="le-ask">¿Tienes preguntas?</h2>
-            <p>Déjame tu WhatsApp y te escribo para ayudarte a elegir el plan y ver si el programa es para ti.</p>
-          </div>
-          <QuestionsForm />
-        </div>
-      </section>
-
       <section className="le-section le-section--alt" aria-labelledby="le-faq">
         <h2 id="le-faq">Preguntas frecuentes</h2>
         <div className="le-faq">
@@ -351,7 +241,7 @@ export default function LanzaTuEbook() {
       <section className="le-final">
         <h2>Tu primer producto digital, <em>en 30 días.</em></h2>
         <p>{START_LABEL}. Solo {SEATS} cupos en el primer grupo.</p>
-        <button type="button" className="le-btn le-btn--inline" onClick={toForm}>Inscribirme <ArrowRight size={18} weight="bold" /></button>
+        <button type="button" className="le-btn le-btn--inline" onClick={() => goToCheckout('fundador')}>Inscribirme · ${PLANS.fundador.price} <ArrowRight size={18} weight="bold" /></button>
       </section>
 
       <footer className="le-footer">
@@ -367,7 +257,7 @@ export default function LanzaTuEbook() {
 
       <div className={`le-sticky${formInView ? '' : ' is-shown'}`} aria-hidden={formInView}>
         <div><strong>Desde ${PLANS.fundador.price}</strong><span>{START_SHORT} · {SEATS} cupos</span></div>
-        <button type="button" className="le-btn" onClick={toForm} tabIndex={formInView ? -1 : 0}>Inscribirme</button>
+        <button type="button" className="le-btn" onClick={() => goToCheckout('fundador')} tabIndex={formInView ? -1 : 0}>Inscribirme</button>
       </div>
     </main>
   );
