@@ -70,3 +70,18 @@ export function gaLead(source, decisionMaker) {
 export function gaBookCall(params) {
   pushDataLayer('book_call_click', { link_url: params?.link_url, page_path: window.location.pathname });
 }
+
+/** GA4 ecommerce item for a Lanza Tu Ebook plan. */
+const ebookItem = (plan, price) => ({ item_id: `lanza_tu_ebook_${plan}`, item_name: `Lanza Tu Ebook con IA · ${plan === 'vip' ? 'VIP' : 'Fundador'}`, item_category: 'cohort', price, quantity: 1 });
+
+/** GA4 begin_checkout, when a visitor clicks through to Stripe. */
+export function gaBeginCheckout(plan, price) {
+  pushDataLayer('ecommerce_clear', { ecommerce: null });
+  pushDataLayer('begin_checkout', { ecommerce: { currency: 'USD', value: price, items: [ebookItem(plan, price)] } });
+}
+
+/** GA4 purchase, once per Stripe checkout session (the session ID is the transaction ID). */
+export function gaPurchase(plan, price, transactionId) {
+  pushDataLayer('ecommerce_clear', { ecommerce: null });
+  pushDataLayer('purchase', { ecommerce: { transaction_id: transactionId, currency: 'USD', value: price, items: [ebookItem(plan, price)] } });
+}

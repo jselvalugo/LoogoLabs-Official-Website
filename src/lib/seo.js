@@ -278,10 +278,23 @@ export const ROUTES = [
     lang: 'es',
     title: `Lanza Tu Ebook con IA: tu primer producto digital en 30 días | ${SITE.name}`,
     description:
-      'Programa en vivo de 4 semanas, en español: crea tu primer ebook con IA y ponlo a la venta con tu propia página. Para principiantes. Solo 12 cupos. Únete a la lista de espera.',
+      'Programa en vivo de 4 semanas, en español: crea tu primer ebook con IA y ponlo a la venta con tu propia página. Para principiantes. Empieza el 12 de enero de 2027. Solo 12 cupos.',
     image: '/og-image-lanza-tu-ebook.jpg',
     priority: '0.3',
     changefreq: 'monthly',
+    unlisted: true,
+  },
+  {
+    // Thank-you page after Stripe checkout for Lanza Tu Ebook con IA. Fires the
+    // Purchase event. Unlisted and noindex: only buyers land here.
+    page: 'LanzaTuEbookGracias',
+    path: '/lanza-tu-ebook/gracias',
+    lang: 'es',
+    title: `¡Estás inscrito! Lanza Tu Ebook con IA | ${SITE.name}`,
+    description: 'Gracias por inscribirte en Lanza Tu Ebook con IA. Estos son tus próximos pasos.',
+    image: '/og-image-lanza-tu-ebook.jpg',
+    priority: '0.1',
+    changefreq: 'yearly',
     unlisted: true,
   },
   {
