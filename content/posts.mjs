@@ -11,6 +11,55 @@
 
 export const posts = [
   {
+    slug: `test-ai-reply-tool-with-your-own-messages`,
+    title: `Test an AI Reply Tool on Your Own Inbox, Not the Demo`,
+    excerpt: `A sales demo shows an AI reply tool answering easy questions, so grade it instead against the replies that actually won you jobs this year.`,
+    tags: `Evaluating AI Tools, Lead Follow-Up, Local Service Businesses`,
+    content: `Every AI reply tool I've watched demoed this fall answered the same kind of message. "Hi, do you do gutter cleaning, and how much?" The tool came back in four seconds with a friendly paragraph, a price range and a booking link, and the owner watching nodded. Nobody's real inbox looks like that, and the messages that decide whether one of these tools wins you work or loses it never show up in the demo.
+
+A lot of service owners I talk to are lining up trials right now so a tool can start answering new texts and web chats in January. That's a reasonable plan. The slow part of follow-up is often the first reply, and a tool that answers in seconds at 9 p.m. can hold a lead you'd otherwise lose to whoever texted back first. But you should only switch one on after you've seen it handle your messages, not the vendor's.
+
+## The answer key is already in your inbox
+
+You don't need to invent test questions. You've spent a year answering the real ones, and some of your replies won the job. Those replies are your answer key.
+
+Scroll back through this year's texts, chats and form messages and copy out about a dozen first messages from people who became customers, along with what you or your team sent back. Then add a few that went badly: the lead who went quiet, the one who got annoyed, the one you couldn't help. Strip out names, numbers and addresses before any of it goes near a tool. Swapping each name for "Customer" and each address for "the house" is enough.
+
+Make sure the pile holds the awkward ones. In most service inboxes I've read, those look something like this:
+
+- A single word, like "price?", with no service named.
+- Someone two towns outside your area asking if you can come anyway.
+- A homeowner describing something that sounds like an emergency, at night.
+- A person who wants a firm number before you've seen the job.
+- Someone replying about an old invoice or a complaint, not a new job.
+- A message in another language, or one so full of typos it's hard to follow.
+
+## Run the trial like an exam
+
+During the free trial, feed each message to the tool exactly as it arrived and save what it writes. Don't fix the setup between messages. You're testing what it does with the information it'll really have on a busy Tuesday, not what it does after you've coached it question by question.
+
+Then lay each AI reply next to the reply that won the job and read them as the customer would. I ask four things of every pair:
+
+- **Did it promise something?** A price, a time, a guarantee, a service you don't offer. A promise in writing is one the customer will hold you to.
+- **Did it ask the question you asked?** Your winning reply probably asked for a photo, an address or a timeframe. If the tool skipped it, the next message is a dead end.
+- **Did it know when to stop?** The emergency and the complaint should reach a person fast, with the tool saying so plainly instead of offering a booking link.
+- **Would you have answered it?** Read it as the customer. If it sounds like it was written for anyone, it's competing with every other business that texted them back.
+
+Keep a tally. If the tool matches or beats your reply on the plain questions and fails on the hard ones, that's normal, and it tells you how to set it up. If it fails on the plain ones too, keep looking.
+
+## Where it'll help and where it won't
+
+In the tests I've run with owners, these tools handle the quick, polite first reply well, and they collect details in the right order at any hour. They're best at the messages your team already answers the same way twenty times a month.
+
+They're weak wherever your winning reply relied on something only you knew. You waive the trip fee for repeat customers. This person complained last spring and needs a phone call from you, not a cheerful text. No setup screen carries all of that, so those messages need a rule that hands them to a person.
+
+The most useful thing the exam gives you is that rule, written from your own inbox. The message types the tool fumbled become the list it must pass to a human on day one.
+
+## Before your first trial starts
+
+Open your texts this week and find five first messages from this year that turned into paid jobs, plus three that went wrong. Copy them, with your replies, into one document and strip the names. That page is the test every tool you look at in January has to pass before it writes to a customer in your name.`,
+  },
+  {
     slug: `posts-ranked-by-inquiries-not-likes`,
     title: `Rank This Year's Posts by Who Called, Not Who Liked Them`,
     excerpt: `A year-end list of your most-liked posts tells you what entertained people, not what brought in work, and January's plan should come from the second list.`,
