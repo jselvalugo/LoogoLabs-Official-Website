@@ -1,6 +1,8 @@
 import React from 'react';
 import { Check, CalendarPlus, EnvelopeSimple, WhatsappLogo, Crown, Phone } from '@phosphor-icons/react';
-import { canTrack, pixelTrack } from '../lib/metaEvents';
+import { canTrack, pixelTrack, isLiveHost } from '../lib/metaEvents';
+import { gaPurchase } from '../lib/attribution';
+import { hasConsent } from '../lib/cookieConsent';
 import { useHref } from '../lib/i18n';
 import { PLANS, SCHEDULE, CONTACT_EMAIL, CALENDAR_URL } from '../lib/lanzaTuEbook';
 import '../styles/pages/lanza-tu-ebook.css';
@@ -18,12 +20,21 @@ function readParams() {
   return { plan, sessionId };
 }
 
+// GA4 (through Tag Manager) and Meta are tracked separately: GA4 follows Tag
+// Manager's analytics consent setting, Meta needs marketing consent. Each is
+// sent once per checkout session, remembered in localStorage.
+function once(key) {
+  try { if (window.localStorage.getItem(key)) return false; window.localStorage.setItem(key, '1'); } catch { /* still send once */ }
+  return true;
+}
+
 function trackPurchase(plan, sessionId) {
-  if (!sessionId || !sessionId.startsWith('cs_') || !canTrack()) return;
-  const key = `le_purchase_${sessionId}`;
-  try { if (window.localStorage.getItem(key)) return; window.localStorage.setItem(key, '1'); } catch { /* still send once */ }
+  if (!sessionId || !sessionId.startsWith('cs_') || !isLiveHost()) return;
+  const price = PLANS[plan].price;
+  if (once(`le_ga_purchase_${sessionId}`)) gaPurchase(plan, price, sessionId);
+  if (!canTrack() || !once(`le_purchase_${sessionId}`)) return;
   const eventId = `purchase-${sessionId}`;
-  const params = { content_name: `lanza_tu_ebook_${plan}`, value: PLANS[plan].price, currency: 'USD' };
+  const params = { content_name: `lanza_tu_ebook_${plan}`, content_ids: [`lanza_tu_ebook_${plan}`], content_type: 'product', value: price, currency: 'USD', num_items: 1 };
   pixelTrack('Purchase', params, eventId);
   try {
     fetch('/.netlify/functions/meta-event', {
@@ -43,7 +54,13 @@ export default function LanzaTuEbookGracias() {
   const vip = plan === 'vip';
 
   React.useEffect(() => { setParams(readParams()); }, []);
-  React.useEffect(() => { trackPurchase(plan, sessionId); }, [plan, sessionId]);
+  React.useEffect(() => {
+    trackPurchase(plan, sessionId);
+    // A buyer who only accepts marketing cookies here still gets counted once.
+    if (!sessionId || hasConsent('marketing')) return undefined;
+    const t = window.setInterval(() => { if (hasConsent('marketing')) { window.clearInterval(t); trackPurchase(plan, sessionId); } }, 1500);
+    return () => window.clearInterval(t);
+  }, [plan, sessionId]);
 
   const steps = [
     [EnvelopeSimple, 'Revisa tu correo', 'Stripe te envió tu recibo. En las próximas 24 horas te llega un correo de bienvenida con todo lo que necesitas.'],

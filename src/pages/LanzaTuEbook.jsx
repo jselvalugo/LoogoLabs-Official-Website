@@ -3,7 +3,7 @@ import { ArrowRight, Check, Phone, VideoCamera, Sparkle, ShoppingCart, BookOpen,
 import { fireCustom } from '../components/funnel/ScrollFunnel';
 import { getSessionId } from '../lib/sessionTracker';
 import { trackLead, leadMeta, trackEvent } from '../lib/metaEvents';
-import { getAttribution, gaLead } from '../lib/attribution';
+import { getAttribution, gaLead, gaBeginCheckout } from '../lib/attribution';
 import { useHref } from '../lib/i18n';
 import { PLANS, TOTAL_SEATS, START_LABEL, START_SHORT, SCHEDULE, REFUND, CONTACT_EMAIL, checkoutUrl } from '../lib/lanzaTuEbook';
 import '../styles/pages/lanza-tu-ebook.css';
@@ -78,6 +78,7 @@ function goToCheckout(plan) {
   const p = PLANS[plan];
   fireCustom('FunnelCheckoutClick', { funnel: SOURCE, plan });
   trackEvent('InitiateCheckout', { content_name: `lanza_tu_ebook_${plan}`, value: p.price, currency: 'USD' });
+  gaBeginCheckout(plan, p.price);
   window.location.href = checkoutUrl(plan, getSessionId());
 }
 
