@@ -19,6 +19,7 @@ import './styles/pages/marketplace.css';
 import './styles/pages/game-plan.css';
 import './styles/pages/november-offer.css';
 import './styles/pages/december-offer.css';
+import './styles/pages/lanza-tu-ebook.css';
 import './styles/pages/revenue-leak.css';
 import './styles/pages/customers.css';
 import './styles/pages/prompter.css';
@@ -63,6 +64,7 @@ const Consulting = React.lazy(() => import('./pages/Consulting'));
 const GamePlan = React.lazy(() => import('./pages/GamePlan'));
 const NovemberOffer = React.lazy(() => import('./pages/NovemberOffer'));
 const DecemberOffer = React.lazy(() => import('./pages/DecemberOffer'));
+const LanzaTuEbook = React.lazy(() => import('./pages/LanzaTuEbook'));
 const RevenueLeak = React.lazy(() => import('./pages/RevenueLeak'));
 const NicheQuiz = React.lazy(() => import('./pages/NicheQuiz'));
 const ParkSupply = React.lazy(() => import('./pages/ParkSupply'));
@@ -175,6 +177,7 @@ function AppRoutes({ initialPath }) {
   if (page === 'GamePlan') return <><CookieConsent /><React.Suspense fallback={null}><GamePlan /></React.Suspense></>;
   if (page === 'NovemberOffer') return <><CookieConsent /><React.Suspense fallback={null}><NovemberOffer /></React.Suspense></>;
   if (page === 'DecemberOffer') return <><CookieConsent /><React.Suspense fallback={null}><DecemberOffer /></React.Suspense></>;
+  if (page === 'LanzaTuEbook') return <><CookieConsent /><React.Suspense fallback={null}><LanzaTuEbook /></React.Suspense></>;
   if (page === 'RevenueLeak') return <><CookieConsent /><React.Suspense fallback={null}><RevenueLeak /></React.Suspense></>;
   if (NICHE_BY_PAGE[page]) return <><CookieConsent /><React.Suspense fallback={null}><NicheQuiz key={page} page={page} /></React.Suspense></>;
   if (page === 'Prompter' || page === 'PrompterSupport' || page === 'PrompterPrivacy') {

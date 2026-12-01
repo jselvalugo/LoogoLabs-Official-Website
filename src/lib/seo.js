@@ -270,6 +270,21 @@ export const ROUTES = [
     unlisted: true,
   },
   {
+    // "Lanza Tu Ebook con IA": Spanish waitlist page for the live 4-week cohort,
+    // landing page for the Meta ads in Latin America. Unlisted (no nav) and
+    // Spanish only: lang overrides the head and <html lang>.
+    page: 'LanzaTuEbook',
+    path: '/lanza-tu-ebook',
+    lang: 'es',
+    title: `Lanza Tu Ebook con IA: tu primer producto digital en 30 días | ${SITE.name}`,
+    description:
+      'Programa en vivo de 4 semanas, en español: crea tu primer ebook con IA y ponlo a la venta con tu propia página. Para principiantes. Solo 12 cupos. Únete a la lista de espera.',
+    image: '/og-image-lanza-tu-ebook.jpg',
+    priority: '0.3',
+    changefreq: 'monthly',
+    unlisted: true,
+  },
+  {
     // "Where are you losing revenue?" sales qualified lead funnel. Ad landing
     // page, unlisted like /november-offer (no nav).
     page: 'RevenueLeak',
@@ -547,7 +562,7 @@ export function headForPage(page, lang = 'en') {
   }
   const es = lang === 'es' && !route.unlisted && !route.englishOnly ? metaEs(page) : null;
   return {
-    lang: es ? 'es' : 'en',
+    lang: route.lang || (es ? 'es' : 'en'),
     title: fitTitle(es ? es.title : route.title),
     description: clamp(es ? es.description : route.description),
     canonical: url(es ? localizePath(route.path, 'es') : route.path),
