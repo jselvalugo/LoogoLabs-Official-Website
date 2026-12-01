@@ -11,6 +11,51 @@
 
 export const posts = [
   {
+    slug: `posts-ranked-by-inquiries-not-likes`,
+    title: `Rank This Year's Posts by Who Called, Not Who Liked Them`,
+    excerpt: `A year-end list of your most-liked posts tells you what entertained people, not what brought in work, and January's plan should come from the second list.`,
+    tags: `Measurement & Tracking, Social Content, Local Service Businesses`,
+    content: `Ask an AI tool to look over your year of social posts and tell you what worked, and it will most likely hand back a list of your most-liked posts. That isn't a mistake on its part. Likes, views and shares are the only numbers in the export you gave it, so they're the only way it can rank anything. The trouble starts when that list becomes January's plan, because the posts people enjoyed and the posts that made someone pick up the phone are often not the same posts.
+
+I see this every December with owners who make their own content. The top of the list is the dog riding shotgun in the work truck, the before-and-after set to dramatic music, the joke about a customer's duct-tape repair. The posts that brought in work sit near the bottom: a plain photo of a rebuilt gutter run with a price range in the caption, a thirty-second video on whether an old furnace is worth repairing. Ten likes, two calls.
+
+## Why the year-end ranking misleads
+
+A like costs nothing and can come from anywhere. Your cousin likes everything you post. Someone three states away likes the dog. Neither will ever book you. A message asking whether you cover their street is far rarer, and it comes from someone who has the problem right now.
+
+Any year-end recap a social platform shows you ranks posts by likes and reach, because those are the numbers it has. An AI summary of the same export can't do better, because the export doesn't hold the one thing you need: which post came right before a customer got in touch. That link lives in your inbox, your direct messages and your lead records, not in the analytics.
+
+## Build the list the export can't
+
+Set aside an hour and start from the customer side, not the post side.
+
+- Pull every inquiry from this year where the source was a social platform, a direct message, or a note like "saw your video".
+- For each one, write down the date and, if the conversation shows it, which post they mentioned or replied to.
+- Where no post is named, note the most recent post before that inquiry and mark it as a guess.
+
+Then go to the posts. Give each one a single plain label for what it was about: a job type ("drain clearing"), a question answered ("repair or replace"), behind the scenes, the team, or just for fun. One label per post, no clever categories.
+
+Now put the two lists side by side and count inquiries per label. If you posted about drain clearing twelve times and it brought six inquiries, while thirty team and fun posts brought one, you've learned more about next year than any reach chart will show you.
+
+## Where AI earns its hour
+
+This is good work to hand to an AI tool, with limits. Paste in the post export and your inquiry list with names and phone numbers taken out. Ask it to label each post from its caption using your categories, then line each inquiry up against the post published closest before it. It's quick at this, and it will apply the labels more consistently than you will at eleven at night.
+
+Check ten of its labels against the real posts before you trust the counts. Then keep two jobs for yourself. Only you know whether an inquiry was a real prospect or someone fishing for free advice, so you decide which ones count. And treat the closest-post matches as the guesses they are. A customer who called on Thursday may have been chewing on a post from March.
+
+What AI can't do is fill the gap where nobody asked. If half your inquiries have no source at all, no tool can tell you which posts drove them, and it shouldn't pretend to.
+
+## Planning January from the short list
+
+Keep posting the fun ones if you enjoy making them. They give a stranger a feel for who shows up at the door, and that has some value. But plan your regular weekly slots around the labels that produced inquiries, and give each of those posts what a buyer needs to act: what the job is, roughly what it costs, which towns you cover, and how to reach you.
+
+Then close the gap for next year. When a new customer says they found you on social, ask one more question: "Do you remember which post?" Write the answer in their record. By next December you won't need anyone's guess, mine included.
+
+## Start with November's messages
+
+Before you open any year-end recap, go through your messages from November and find every person who got in touch after seeing something you posted. Write down which post it was. If you can't name a single one, that tells you how this year's content was measured, and it's the reason to add that one question to your intake before January 1.`,
+  },
+  {
     slug: `ai-translated-ads-spanish-replies`,
     title: `Your Ads Are in Spanish Now. Who Answers the Replies?`,
     excerpt: `A translated ad can start bringing in Spanish-speaking customers within days, and each one is lost if the reply they get back is slow, stiff or in English.`,
