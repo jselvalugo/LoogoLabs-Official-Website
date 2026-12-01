@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 export const PIXEL_ID = process.env.META_PIXEL_ID || '1111915434503725';
 const GRAPH_VERSION = process.env.META_GRAPH_VERSION || 'v23.0';
 export const LIVE_HOSTS = ['www.loogolabs.com', 'loogolabs.com'];
-export const ALLOWED_EVENTS = ['Lead', 'Schedule'];
+export const ALLOWED_EVENTS = ['Lead', 'Schedule', 'InitiateCheckout', 'Purchase'];
 
 const sha = (v) => createHash('sha256').update(v).digest('hex');
 const clean = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
