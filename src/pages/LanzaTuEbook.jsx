@@ -150,16 +150,20 @@ function QuestionsForm() {
       <div className="le-form le-form--done" role="status">
         <span className="le-done__icon"><Check size={26} weight="bold" /></span>
         <h2>¡Recibido!</h2>
-        <p>Te escribo por WhatsApp en menos de un día hábil para resolver tus dudas.</p>
-        <p className="le-fine">Si ya estás listo, puedes inscribirte arriba: los cupos se asignan en orden de pago.</p>
+        <p>Te escribo por WhatsApp en menos de un día hábil para resolver tus dudas. Esto no es una inscripción: tu cupo se reserva solo al pagar.</p>
+        <div className="le-done__pay">
+          <button type="button" className="le-btn" onClick={() => goToCheckout('fundador')}>Inscribirme como Fundador · ${PLANS.fundador.price}</button>
+          <button type="button" className="le-btn le-btn--ghost" onClick={() => goToCheckout('vip')}>Inscribirme como VIP · ${PLANS.vip.price}</button>
+        </div>
       </div>
     );
   }
 
   return (
     <form className="le-form" onSubmit={submit} noValidate>
-      <p className="le-form__kicker">¿Tienes dudas?</p>
+      <p className="le-form__kicker">¿Tienes dudas? · No es el pago</p>
       <h2>Te respondo por WhatsApp</h2>
+      <p className="le-fine le-fine--left">Este formulario solo envía tus preguntas. Para reservar tu cupo usa los botones de inscripción.</p>
       {QUESTIONS.map((q) => (
         <fieldset key={q.key} className="le-q">
           <legend>{q.label}</legend>
@@ -182,7 +186,7 @@ function QuestionsForm() {
         </label>
       </div>
       {error && <p className="le-error" role="alert">{error}</p>}
-      <button type="submit" className="le-btn le-btn--ghost" disabled={busy}>{busy ? 'Enviando…' : 'Quiero que me escriban'} {!busy && <ArrowRight size={18} weight="bold" />}</button>
+      <button type="submit" className="le-btn le-btn--ghost" disabled={busy}>{busy ? 'Enviando…' : 'Enviar mis preguntas'} {!busy && <ArrowRight size={18} weight="bold" />}</button>
       <p className="le-fine">Al enviar aceptas recibir mensajes sobre el programa.</p>
     </form>
   );

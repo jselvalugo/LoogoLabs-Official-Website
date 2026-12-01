@@ -272,4 +272,6 @@
 .le-thanks .le-done__icon { width: 56px; height: 56px; }
 .le-thanks .le-btn--inline { justify-self: start; }
 .le-footer a[href^="mailto"] { color: inherit; text-decoration: underline; }
+.le-done__pay { display: grid; gap: 10px; }
+.le-fine--left { text-align: left; margin-top: -8px; }
 @media (prefers-reduced-motion: reduce) { .le-sticky { transition: none; } }
