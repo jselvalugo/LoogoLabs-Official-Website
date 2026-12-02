@@ -11,6 +11,52 @@
 
 export const posts = [
   {
+    slug: `exclude-holiday-buyers-january-ads`,
+    title: `January's New-Customer Ads Are Finding December's Customers`,
+    excerpt: `If your customer list never made it into the ad account, January's ads will go straight for the people who just bought from you and report them as new.`,
+    tags: `AI for Paid Ads, Customer Lists, Online Shop Owners`,
+    content: `The cheapest sale an ad can find in January is one from somebody who bought from you in December. They know your shop, and one reminder in their feed is often enough to bring them back. An ad account left to itself will find those people quickly, show them your new-customer ads, and report every one of those orders as a win.
+
+Every January a few shop owners ask me to look over their ads, and the pattern repeats. The campaign is called something like "Prospecting" or "New customers," the results look better than they did in the fall, and the owner is ready to raise the budget. Then we match the orders against the customer list, and a good share of those buyers turn out to have ordered before, some of them three weeks earlier.
+
+## Why January drifts toward people you already have
+
+Automated targeting goes looking for whoever is most likely to buy at the lowest cost. In January, a lot of those people are your holiday customers. The ad account doesn't know they're yours unless you've told it, and most owners I work with either never uploaded a customer list or uploaded one a year ago and forgot about it. Anyone whose first order came in this November or December isn't on that old list.
+
+So the ads aren't broken. They're doing what they were set up to do, with a list of who to leave out that stopped being true the week the holiday orders came in.
+
+## What it does to the number you plan with
+
+Say you spend $3,000 on new-customer ads in January and the account reports 100 orders. That's $30 an order, and it looks like a channel worth feeding. Now say 40 of those 100 came from people who were already your customers. You paid $3,000 for 60 new ones, which is $50 each.
+
+The $30 figure is the one that tends to end up in February's plan. Budgets get raised on it, and the more you spend, the further apart the number you believe and the number you're actually paying drift.
+
+There's a second cost that's easy to miss. Some of those 40 repeat buyers would have come back anyway, through your emails or by typing your shop's name into a search. For them the ad didn't win the sale. It was just the last thing they saw before buying.
+
+## Give the account a list that includes December
+
+The fix is plain list work, and it's best done before January's budget goes live.
+
+- Export every customer from your shop through today, holiday orders included. Email address and phone number are usually enough, and they're what the ad account matches on.
+- If buyers also sit in a separate email tool, combine the two exports and remove duplicates.
+- Upload the result to the ad account as a customer list, and add it as an exclusion on every campaign whose job is finding new customers. If a campaign type has its own new-customers-only setting, it usually leans on a list like this to know who counts as one.
+- Decide who refreshes the list and when. Once a week through January is reasonable for a shop that took a lot of first orders in December. If your shop and ad account can sync the list automatically, switch that on, then check a week later that the count actually grew.
+
+Keep past customers out of the new-customer campaigns, not out of your advertising altogether. If you want December's buyers back for a second order, give that its own small campaign with its own budget. Then a repeat order's cost stays out of the number that's supposed to measure growth.
+
+Expect the match to be incomplete. People check out with one email address and scroll with another. The list will catch a good part of your customers, not all of them, so the exclusion narrows the problem rather than ending it.
+
+## Where AI earns its keep here, and where it doesn't
+
+A chat assistant is good at the fiddly middle of this job. Describe the columns in your two exports and it will walk you through combining them, cleaning up the email addresses and dropping duplicates in your spreadsheet. At the end of January it can write the lookup formula that marks each ad-credited order as "on the list before January" or not. Ask it for the steps and the formula, and run them on your own copy. Customer emails and phone numbers never need to be pasted into a chat window for any of this.
+
+What it can't tell you is which of your returning customers would have ordered without the ad. That takes a held-back test, not a formula. It also can't decide how much you're willing to spend winning back people who already know you. That depends on your margins, and it's your call.
+
+## Look at the date on the list
+
+Open your ad account this week, go to your audience lists, and find your customer list. Look at when it was last updated. If it's missing, or older than your Black Friday weekend, export your customers today, upload the new list, and add it as an exclusion before January's first new-customer ad runs.`,
+  },
+  {
     slug: `test-ai-reply-tool-with-your-own-messages`,
     title: `Test an AI Reply Tool on Your Own Inbox, Not the Demo`,
     excerpt: `A sales demo shows an AI reply tool answering easy questions, so grade it instead against the replies that actually won you jobs this year.`,
