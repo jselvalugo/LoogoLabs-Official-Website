@@ -11,6 +11,59 @@
 
 export const posts = [
   {
+    slug: `ai-ad-tool-client-account-access`,
+    title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
+    excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
+    tags: `Evaluating AI Tools, Account Access, Freelance Marketers`,
+    content: `One click on a trial's signup screen can give a tool you met this morning full control of four clients' ad accounts. The screen asks to connect your accounts, offers to connect all of them, and the access it asks for is often the full level. If you run ads for a handful of small businesses, that click is the easiest thing in the setup.
+
+Nothing has to go wrong for this to be a problem. Your clients agreed to let you into their accounts. They never agreed to let you bring guests.
+
+## What full control actually covers
+
+Full access in an ad account usually means everything you can do yourself. Raise a daily budget. Switch a paused campaign back on. Publish new ads with new wording. Change who sees them. Download the customer lists a client uploaded for targeting. Some tools start by only reading, then offer changes you can apply with a single tap.
+
+Picture a tool that lifts a client's budget from $40 a day to $60 during a slow week, and nobody notices for a month. That's about $600 of their money (an extra $20 a day for 30 days) spent on a decision neither of you made. The client won't ask the tool to explain it. They'll ask you.
+
+## Write down the one job first
+
+Before you connect anything, write one sentence about what you want the tool to do. "Read last month's results for each client and draft the summary I send on the first." "Suggest new headlines for one campaign, which I'll paste in myself."
+
+That sentence tells you how much access to give. A tool that drafts summaries needs to read. A tool that suggests headlines you'll paste in yourself may not need the account at all. Only a tool whose job is to make changes for you needs permission to make changes, and that's the kind I'd trial last.
+
+If the tool refuses to run without full control, even for a job that's only reading, that tells you how it was built. I'd move on to the next one.
+
+## Start with one account and a yes
+
+Pick one client for the trial. Your smallest account is a good choice, or your own business if you advertise it. Send that client a short note: the tool's name, the one job, the access level, and the date the trial ends. Most will reply yes in a line. A few will say no, and you'd much rather hear that before connecting than after.
+
+Most ad accounts let you grant something short of full control, often a level that can see reports but change nothing. Use the lowest level that still does the job. If the tool's connection screen offers no choice, check whether you can add it as a limited user from inside the ad account instead.
+
+## Keep an access list with end dates
+
+Most freelancers I've worked with have lost track of what's connected where. Keep a plain list, one line per connection:
+
+- The tool and the client account it's connected to
+- The access level it holds
+- The date you connected it and the date you'll remove it
+
+When the end date arrives, either the tool earned its place and you extend it on purpose, or you take it out. Taking it out means removing it in the ad account's own settings, not only cancelling the subscription. A tool you've stopped paying for can still hold a live connection.
+
+## Read the change history every week
+
+Most ad accounts keep a change history that shows what changed and which user or app made the change. Once a week during the trial, filter it to the tool. You're looking for anything you didn't ask for: a budget, a new ad, a setting you never touched. One surprise in the first week is enough reason to end the trial early.
+
+## Where AI helps here, and where it doesn't
+
+An AI assistant is handy for the paperwork around a trial. Paste in a tool's terms and ask it to pull out every paragraph about how your clients' data is used, then read those paragraphs yourself. It can also draft the note to your client, and turn your access list into dated reminders.
+
+It can't tell you what a connection is allowed to do inside a particular account, because it isn't looking at that account. The account's own user settings are the only reliable answer. Nor can it tell you whether your agreement with a client allows outside tools at all. That's in the contract you signed, and reading it is your job.
+
+## Before the next trial goes in
+
+Pull up the users and connected apps page in every client account you manage, and count the lines you can't explain. Remove those this week, before January's first trial adds another one.`,
+  },
+  {
     slug: `exclude-holiday-buyers-january-ads`,
     title: `January's New-Customer Ads Are Finding December's Customers`,
     excerpt: `If your customer list never made it into the ad account, January's ads will go straight for the people who just bought from you and report them as new.`,
