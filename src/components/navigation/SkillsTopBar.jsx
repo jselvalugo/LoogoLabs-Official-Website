@@ -12,7 +12,7 @@ function SkillsTopBar({ es, onNavigate }) {
       <span className="ll-topbar__inner">
         <span className="ll-topbar__tag">{es ? 'Nuevo' : 'New'}</span>
         <span className="ll-topbar__sep" aria-hidden="true" />
-        <span>{es ? 'Entra a nuestro Digital Marketplace' : 'Enter our Digital Marketplace'}</span>
+        <span>{es ? 'Descubre nuestras Descargas Digitales en el Marketplace' : 'Shop Digital Downloads in our Marketplace'}</span>
         <span className="ll-topbar__go" aria-hidden="true"><ArrowRight size={14} weight="light" /></span>
       </span>
     </a>
