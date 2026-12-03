@@ -467,12 +467,10 @@ function FilterGroup({ legend, options, value, onPick, counts, allowEmpty }) {
 }
 
 function FilterPanel({ f, set }) {
-  const count = (key, val) => applyFilters({ ...f, [key]: val, ...(key === 'dept' ? { cat: 'all' } : {}) }).length;
+  const count = (key, val) => applyFilters({ ...f, [key]: val }).length;
   const cats = f.dept === 'skills' ? SKILL_CATS : f.dept === 'downloads' ? DL_CATS : [...SKILL_CATS, ...DL_CATS];
   return (
     <div className="ms-filters">
-      <FilterGroup legend="Department" allowEmpty value={f.dept} onPick={(v) => set({ dept: v, cat: 'all' })} counts={(k) => count('dept', k)}
-        options={[['all', 'All products'], ...DEPARTMENTS.map((d) => [d.key, d.name])]} />
       <FilterGroup legend="Category" value={f.cat} onPick={(v) => set({ cat: v })} counts={(k) => count('cat', k)}
         options={[['all', 'All categories'], ...cats.map((c) => [c, c])]} />
       <FilterGroup legend="Price" value={f.price} onPick={(v) => set({ price: v })} counts={(k) => count('price', k)} options={PRICES} />
@@ -526,97 +524,188 @@ const scrollToId = (id) => {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
-const BLANK = { dept: 'all', cat: 'all', price: 'all', avail: 'all', q: '', sort: 'featured' };
+const BLANK = { dept: 'skills', cat: 'all', price: 'all', avail: 'all', q: '', sort: 'featured' };
+const DEPT_NAME = { skills: 'Claude Skills Marketplace', downloads: 'Digital Downloads' };
+
+// The doorway: two marketplaces, one choice.
+function Doorway({ onPick }) {
+  return (
+    <section className="mk-wrap ms-door" aria-labelledby="ms-door-title">
+      <h1 id="ms-door-title" className="ms-door__title">The Loogo Labs Marketplace</h1>
+      <p className="ms-door__lede">Two stores, one place. Pick where you want to shop.</p>
+      <div className="ms-door__grid">
+        <button type="button" className="ms-doorcard ms-doorcard--skills" onClick={() => onPick('skills')}>
+          <span className="ms-doorcard__copy">
+            <span className="ms-doorcard__name">Claude Skills Marketplace</span>
+            <span className="ms-doorcard__line">Ready-made playbooks that make Claude work like your marketing team.</span>
+            <span className="ms-doorcard__meta">{SKILLS.length} skills · {SKILLS.filter((s) => s.tier === 'free').length} free to start</span>
+            <span className="ms-doorcard__go">Enter the store<ArrowRight size={16} weight="bold" aria-hidden="true" /></span>
+          </span>
+          <img className="ms-doorcard__david" src="/character/point.webp" alt="" width="368" height="743" />
+        </button>
+        <button type="button" className="ms-doorcard ms-doorcard--downloads" onClick={() => onPick('downloads')}>
+          <span className="ms-doorcard__copy">
+            <span className="ms-doorcard__name">Digital Downloads</span>
+            <span className="ms-doorcard__line">eBooks, guides, planners and templates that make everyday life easier.</span>
+            <span className="ms-doorcard__meta">{DL_ITEMS.length ? `${DL_ITEMS.length} downloads` : 'First drops coming soon'}</span>
+            <span className="ms-doorcard__go">Enter the store<ArrowRight size={16} weight="bold" aria-hidden="true" /></span>
+          </span>
+          <img className="ms-doorcard__david" src="/character/wave.webp" alt="" loading="lazy" />
+        </button>
+      </div>
+    </section>
+  );
+}
 
 function Marketplace() {
+  const [dept, setDept] = React.useState(null);
   const [f, setF] = React.useState(BLANK);
   const set = React.useCallback((patch) => setF((prev) => ({ ...prev, ...patch })), []);
-  const clearAll = () => setF((prev) => ({ ...BLANK, sort: prev.sort }));
+  const clearAll = () => setF((prev) => ({ ...BLANK, dept: prev.dept, sort: prev.sort }));
   const [sheet, setSheet] = React.useState(false);
   const closeSheet = React.useCallback(() => setSheet(false), []);
   const [open, setOpen] = React.useState(null);
   const close = React.useCallback(() => setOpen(null), []);
   const [checkoutError, setCheckoutError] = React.useState(false);
   const [preview, setPreview] = React.useState(false);
+
+  // Each store has its own address: /marketplace?dept=skills and /marketplace?dept=downloads
+  // (deep links for ads: add &cat=ebooks or &cat=Social). Back returns to the doorway.
+  const readUrl = React.useCallback(() => {
+    const params = new URLSearchParams(window.location.search);
+    let d = params.get('dept');
+    let cat = 'all';
+    const c = params.get('cat');
+    if (c && DL_CAT[c]) { d = 'downloads'; cat = DL_CAT[c].name; }
+    else if (c && SKILL_CATS.includes(c)) { d = 'skills'; cat = c; }
+    if (d !== 'skills' && d !== 'downloads') d = null;
+    setDept(d);
+    setF({ ...BLANK, dept: d || 'skills', cat });
+    return { d, cat };
+  }, []);
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setCheckoutError(params.has('checkout_error'));
     setPreview(isPreviewHost());
-    // Deep links for ads and posts: /marketplace?dept=downloads&cat=ebooks
-    const patch = {};
-    const d = params.get('dept');
-    if (d === 'skills' || d === 'downloads') patch.dept = d;
-    const c = params.get('cat');
-    if (c && DL_CAT[c]) { patch.dept = 'downloads'; patch.cat = DL_CAT[c].name; }
-    else if (c && SKILL_CATS.includes(c)) { patch.dept = 'skills'; patch.cat = c; }
-    if (Object.keys(patch).length) { set(patch); setTimeout(() => scrollToId('ms-browse'), 300); }
-  }, [set]);
+    const { cat } = readUrl();
+    if (cat !== 'all') setTimeout(() => scrollToId('ms-browse'), 300);
+    const onPop = () => readUrl();
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [readUrl]);
 
-  const results = sortItems(applyFilters(f), f.sort);
-  const active = ['dept', 'cat', 'price', 'avail'].filter((k) => f[k] !== 'all').length;
-  const shop = (patch) => { setF({ ...BLANK, ...patch }); setTimeout(() => scrollToId('ms-browse'), 30); };
+  const goDept = (d) => {
+    const url = d ? `${window.location.pathname}?dept=${d}` : window.location.pathname;
+    window.history.pushState({}, '', url);
+    setDept(d);
+    setF({ ...BLANK, dept: d || 'skills' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
-  const free = ALL.filter((p) => statusOf(p) === 'free');
-  const premium = sortItems(ALL.filter((p) => p.tier === 'paid'), 'featured');
-  const brandBrain = ALL.find((p) => p.slug === 'brand-brain');
-  const pick = ALL.find((p) => statusOf(p) === 'buy');
-  const catTiles = [
-    ...SKILL_CATS.map((c) => ({ key: c, name: c, dept: 'skills', icon: SKILLS.find((s) => s.category === c)?.icon, n: SKILLS.filter((s) => s.category === c).length })),
-    ...DOWNLOAD_CATEGORIES.map((c) => ({ key: c.key, name: c.name, dept: 'downloads', icon: c.icon, n: DL_ITEMS.filter((d) => d.catKey === c.key).length })),
-  ];
-
-  return (
-    <main className="mk ms">
+  const alerts = (
+    <>
       {preview ? <div className="mk-preview"><span className="mk-preview__dot" />Private preview · this page isn’t public yet</div> : null}
       {checkoutError ? (
         <div className="mk-alert" role="alert">
           Checkout couldn't start just now. Please try again in a minute, or email <a href="mailto:david@loogolabs.com">david@loogolabs.com</a> and we'll sort it out.
         </div>
       ) : null}
+    </>
+  );
 
-      {/* Store bar: search everything + department links */}
+  if (!dept) {
+    return (
+      <main className="mk ms">
+        {alerts}
+        <Doorway onPick={goDept} />
+        <Drawer skill={open} onClose={close} />
+      </main>
+    );
+  }
+
+  const isSkills = dept === 'skills';
+  const other = isSkills ? 'downloads' : 'skills';
+  const results = sortItems(applyFilters(f), f.sort);
+  const active = ['cat', 'price', 'avail'].filter((k) => f[k] !== 'all').length;
+  const shop = (patch) => { setF({ ...BLANK, dept, ...patch }); setTimeout(() => scrollToId('ms-browse'), 30); };
+
+  const items = ALL.filter((p) => p.dept === dept);
+  const free = items.filter((p) => statusOf(p) === 'free');
+  const premium = sortItems(items.filter((p) => p.tier === 'paid'), 'featured');
+  const brandBrain = items.find((p) => p.slug === 'brand-brain');
+  const pick = items.find((p) => statusOf(p) === 'buy');
+  const catTiles = isSkills
+    ? SKILL_CATS.map((c) => ({ key: c, name: c, icon: SKILLS.find((s) => s.category === c)?.icon, n: SKILLS.filter((s) => s.category === c).length }))
+    : DOWNLOAD_CATEGORIES.map((c) => ({ key: c.key, name: c.name, icon: c.icon, n: DL_ITEMS.filter((d) => d.catKey === c.key).length }));
+  const waitlist = (label) => (
+    <EmailForm skill={{ slug: 'digital-downloads', name: 'Digital Downloads' }} mode="waitlist" label={label}
+      doneText="You’re on the list. We’ll email you when the first downloads go live, with launch pricing." />
+  );
+
+  return (
+    <main className={`mk ms ms--${dept}`}>
+      {alerts}
+
+      {/* Store bar */}
       <div className="ms-storebar">
         <div className="mk-wrap">
+          <div className="ms-storebar__top">
+            <button type="button" className="ms-back" onClick={() => goDept(null)}><CaretLeft size={15} weight="bold" aria-hidden="true" />Marketplace</button>
+            <span className="ms-storebar__name">{DEPT_NAME[dept]}</span>
+          </div>
           <form className="ms-search" role="search" onSubmit={(e) => { e.preventDefault(); scrollToId('ms-browse'); }}>
-            <label className="ms-search__dept">
-              <span className="ll-sr-only">Department</span>
-              <select value={f.dept} onChange={(e) => set({ dept: e.target.value, cat: 'all' })}>
-                <option value="all">All products</option>
-                {DEPARTMENTS.map((d) => <option key={d.key} value={d.key}>{d.name}</option>)}
-              </select>
-              <CaretDown size={14} aria-hidden="true" />
-            </label>
             <label className="ms-search__field" htmlFor="ms-q">
               <MagnifyingGlass size={18} aria-hidden="true" />
               <input id="ms-q" type="search" value={f.q} onChange={(e) => set({ q: e.target.value })}
-                placeholder="Search the marketplace" autoComplete="off" enterKeyHint="search" aria-label="Search the marketplace" />
+                placeholder={isSkills ? 'Search Claude skills' : 'Search digital downloads'} autoComplete="off" enterKeyHint="search"
+                aria-label={isSkills ? 'Search Claude skills' : 'Search digital downloads'} />
               {f.q ? <button type="button" className="mk-search__clear" onClick={() => set({ q: '' })} aria-label="Clear search"><X size={14} /></button> : null}
             </label>
             <button type="submit" className="ms-search__go"><MagnifyingGlass size={18} weight="bold" aria-hidden="true" /><span>Search</span></button>
           </form>
           <nav className="ms-depts" aria-label="Shop">
-            <button type="button" onClick={() => shop({})}>All products</button>
-            {DEPARTMENTS.map((d) => <button key={d.key} type="button" onClick={() => shop({ dept: d.key })}>{d.name}</button>)}
-            <button type="button" onClick={() => shop({ price: 'free' })}>Free</button>
-            <button type="button" onClick={() => shop({ avail: 'soon' })}>Coming soon</button>
+            <button type="button" onClick={() => shop({})}>{isSkills ? 'All skills' : 'All downloads'}</button>
+            {isSkills ? (
+              <>
+                <button type="button" onClick={() => shop({ price: 'free' })}>Free</button>
+                <button type="button" onClick={() => shop({ price: 'under10' })}>Premium</button>
+                <button type="button" onClick={() => shop({ avail: 'soon' })}>Coming soon</button>
+              </>
+            ) : null}
+            {catTiles.map((c) => <button key={c.key} type="button" onClick={() => shop({ cat: c.name })}>{c.name}</button>)}
           </nav>
         </div>
       </div>
 
       {/* Promo banners */}
-      <section className="mk-wrap ms-promos">
-        <div className="ms-banner">
+      <section className={`mk-wrap ms-promos${isSkills ? '' : ' ms-promos--dl'}`}>
+        <div className={`ms-banner${isSkills ? '' : ' ms-banner--dl'}`}>
           <div className="ms-banner__copy">
-            <h1 className="ms-banner__title">The Loogo Labs Marketplace</h1>
-            <p className="ms-banner__lede">Ready-made Claude skills and digital downloads that save you hours. Pick one, pay once, and start using it in minutes.</p>
-            <div className="ms-banner__ctas">
-              <button type="button" className="ll-btn ll-btn--md ms-btn-cream" onClick={() => scrollToId('ms-browse')}>
-                Shop all products<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
-              </button>
-              {brandBrain ? <button type="button" className="ms-banner__link" onClick={() => setOpen(brandBrain)}>Start with Brand Brain, free</button> : null}
-            </div>
+            <h1 className="ms-banner__title">{DEPT_NAME[dept]}</h1>
+            {isSkills ? (
+              <>
+                <p className="ms-banner__lede">Ready-made Claude skills that save you hours. Pick one, add it to Claude, and it follows the same playbook every time.</p>
+                <div className="ms-banner__ctas">
+                  <button type="button" className="ll-btn ll-btn--md ms-btn-cream" onClick={() => scrollToId('ms-browse')}>
+                    Shop all skills<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
+                  </button>
+                  {brandBrain ? <button type="button" className="ms-banner__link" onClick={() => setOpen(brandBrain)}>Start with Brand Brain, free</button> : null}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="ms-banner__lede">Guides, planners and templates made for everyday life. Download once, open on any device, keep forever.</p>
+                {DL_ITEMS.length ? (
+                  <div className="ms-banner__ctas">
+                    <button type="button" className="ll-btn ll-btn--md ll-btn--primary" onClick={() => scrollToId('ms-browse')}>
+                      Shop all downloads<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
+                    </button>
+                  </div>
+                ) : <div className="ms-banner__wait">{waitlist('The first drops are on the way. Get first access')}</div>}
+              </>
+            )}
           </div>
-          <img className="ms-banner__david" src="/character/point.webp" alt="" width="368" height="743" />
+          <img className="ms-banner__david" src={isSkills ? '/character/point.webp' : '/character/wave.webp'} alt="" width="368" height="743" />
         </div>
         <div className="ms-promos__side">
           {pick ? (
@@ -630,14 +719,14 @@ function Marketplace() {
               <Cover item={pick} size="sm" />
             </button>
           ) : null}
-          <button type="button" className="ms-promo ms-promo--dl" onClick={() => scrollToId('ms-downloads')}>
+          <button type="button" className={`ms-promo ms-promo--switch ms-promo--${other}`} onClick={() => goDept(other)}>
             <span className="ms-promo__txt">
-              <span className="ms-promo__k">New department</span>
-              <span className="ms-promo__name">Digital Downloads</span>
-              <span className="ms-promo__line">eBooks, planners, templates and more for everyday life.</span>
-              <span className="ms-promo__price">{DL_ITEMS.length ? `Shop ${DL_ITEMS.length}` : 'Get first access'} <ArrowRight size={14} weight="bold" aria-hidden="true" /></span>
+              <span className="ms-promo__k">Also visit</span>
+              <span className="ms-promo__name">{DEPT_NAME[other]}</span>
+              <span className="ms-promo__line">{other === 'downloads' ? 'eBooks, planners, templates and more for everyday life.' : 'Claude skills that run your marketing like a pro team.'}</span>
+              <span className="ms-promo__price">Enter the store <ArrowRight size={14} weight="bold" aria-hidden="true" /></span>
             </span>
-            <span className="ms-promo__art" aria-hidden="true"><BookOpenText size={40} weight="light" /></span>
+            <span className="ms-promo__art" aria-hidden="true">{other === 'downloads' ? <BookOpenText size={40} weight="light" /> : <Sparkle size={40} weight="light" />}</span>
           </button>
         </div>
       </section>
@@ -651,11 +740,11 @@ function Marketplace() {
 
       <section className="mk-wrap ms-cats" aria-labelledby="ms-cats-title">
         <h2 id="ms-cats-title" className="ms-h2">Shop by category</h2>
-        <div className="ms-cats__grid">
+        <div className={`ms-cats__grid${isSkills ? '' : ' ms-cats__grid--6'}`}>
           {catTiles.map((c) => {
             const pal = paletteFor(c.key);
             return (
-              <button key={`${c.dept}-${c.key}`} type="button" className="ms-cat" onClick={() => shop({ dept: c.dept, cat: c.name })}>
+              <button key={c.key} type="button" className="ms-cat" onClick={() => shop({ cat: c.name })}>
                 <span className="ms-cat__art" style={{ '--cv-bg': pal.bg, '--cv-fg': pal.fg }}><SkillIcon name={c.icon} size={30} /></span>
                 <span className="ms-cat__name">{c.name}</span>
                 <span className="ms-cat__n">{c.n ? `${c.n} ${c.n === 1 ? 'product' : 'products'}` : 'Coming soon'}</span>
@@ -665,44 +754,22 @@ function Marketplace() {
         </div>
       </section>
 
-      <Shelf id="ms-free" title="Start free" lede="Claude skills you can unlock today with just your email." items={free} onOpen={setOpen}
-        onSeeAll={() => shop({ price: 'free' })} />
-      <Shelf id="ms-premium" title="Premium Claude skills" lede="Full playbooks for content, ads, sales and launches." items={premium} onOpen={setOpen}
-        onSeeAll={() => shop({ dept: 'skills', price: 'under10' })} />
-
-      {/* Digital Downloads department band */}
-      <section className="ms-dlband" id="ms-downloads" aria-labelledby="ms-dl-title">
-        <div className="mk-wrap ms-dlband__in">
-          <div className="ms-dlband__copy">
-            <h2 id="ms-dl-title" className="ms-h2 ms-h2--lg">Digital Downloads</h2>
-            <p className="ms-dlband__lede">Guides, planners and templates made for everyday life, not just business. Download once, open on any device, keep forever.</p>
-            <div className="ms-dlband__cats">
-              {DOWNLOAD_CATEGORIES.map((c) => (
-                <button key={c.key} type="button" className="ms-dlchip" onClick={() => shop({ dept: 'downloads', cat: c.name })}>
-                  <SkillIcon name={c.icon} size={16} />{c.name}
-                </button>
-              ))}
-            </div>
-            {DL_ITEMS.length === 0 ? (
-              <div className="ms-dlband__wait">
-                <EmailForm skill={{ slug: 'digital-downloads', name: 'Digital Downloads' }} mode="waitlist"
-                  label="The first drops are on the way. Get first access"
-                  doneText="You’re on the list. We’ll email you when the first downloads go live, with launch pricing." />
-              </div>
-            ) : (
-              <button type="button" className="ll-btn ll-btn--primary ll-btn--md" onClick={() => shop({ dept: 'downloads' })}>
-                Shop all downloads<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
-              </button>
-            )}
-          </div>
-          <img className="ms-dlband__david" src="/character/wave.webp" alt="" loading="lazy" />
-        </div>
-      </section>
+      {isSkills ? (
+        <>
+          <Shelf id="ms-free" title="Start free" lede="Claude skills you can unlock today with just your email." items={free} onOpen={setOpen}
+            onSeeAll={() => shop({ price: 'free' })} />
+          <Shelf id="ms-premium" title="Premium Claude skills" lede="Full playbooks for content, ads, sales and launches." items={premium} onOpen={setOpen}
+            onSeeAll={() => shop({ price: 'under10' })} />
+        </>
+      ) : (
+        <Shelf id="ms-new" title="New arrivals" lede="The latest guides, planners and templates." items={items} onOpen={setOpen}
+          onSeeAll={() => shop({})} />
+      )}
 
       {/* Full catalog */}
       <section className="mk-wrap ms-browse" id="ms-browse" aria-labelledby="ms-browse-title">
         <div className="ms-browse__head">
-          <h2 id="ms-browse-title" className="ms-h2">{f.cat !== 'all' ? f.cat : f.dept === 'skills' ? 'Claude Skills' : f.dept === 'downloads' ? 'Digital Downloads' : 'All products'}</h2>
+          <h2 id="ms-browse-title" className="ms-h2">{f.cat !== 'all' ? f.cat : isSkills ? 'All Claude skills' : 'All digital downloads'}</h2>
           <div className="ms-browse__tools">
             <p className="ms-count">{results.length} {results.length === 1 ? 'result' : 'results'}{f.q ? <> for “{f.q}”</> : null}</p>
             <button type="button" className={`ms-filterbtn${active ? ' is-on' : ''}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
@@ -729,13 +796,11 @@ function Marketplace() {
               </div>
             ) : (
               <div className="ms-empty">
-                {f.dept === 'downloads' && !f.q ? (
+                {!isSkills && !items.length ? (
                   <>
-                    <h3>Digital Downloads open soon</h3>
+                    <h3>{f.cat !== 'all' ? `${f.cat} open soon` : 'Digital Downloads open soon'}</h3>
                     <p>Be first in line when the first guides and templates drop.</p>
-                    <EmailForm skill={{ slug: 'digital-downloads', name: 'Digital Downloads' }} mode="waitlist"
-                      label="Get first access"
-                      doneText="You’re on the list. We’ll email you when the first downloads go live, with launch pricing." />
+                    {waitlist('Get first access')}
                   </>
                 ) : (
                   <>
@@ -756,12 +821,16 @@ function Marketplace() {
           <img src="/character/explain.webp" alt="" className="ms-seller__david" loading="lazy" />
           <div>
             <h2 className="ms-seller__title">Every product is built by Loogo Labs.</h2>
-            <p className="ms-seller__lede">We use these skills and templates with our own clients first, then package them so you can use the same playbook. Need one built around your business?</p>
-            <Button variant="primary" onClick={openBooking} iconRight={<ArrowRight size={14} weight="bold" />}>Book a call</Button>
+            <p className="ms-seller__lede">{isSkills
+              ? 'We use these skills with our own clients first, then package them so you can run the same playbook. Need one built around your business?'
+              : 'Every guide and template is made and tested by our team before it goes on the shelf. Questions about a download? We answer every email.'}</p>
+            {isSkills
+              ? <Button variant="primary" onClick={openBooking} iconRight={<ArrowRight size={14} weight="bold" />}>Book a call</Button>
+              : <a className="ll-btn ll-btn--primary ll-btn--md" href="mailto:david@loogolabs.com">Email us<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={14} weight="bold" /></span></a>}
           </div>
           <ol className="ms-seller__steps">
             <li><span>01</span>Pick a product and see exactly what’s inside</li>
-            <li><span>02</span>Pay once through Stripe, or unlock free with your email</li>
+            <li><span>02</span>{isSkills ? 'Pay once through Stripe, or unlock free with your email' : 'Pay once through Stripe. No subscription'}</li>
             <li><span>03</span>Download instantly. The link comes by email too</li>
           </ol>
         </div>
