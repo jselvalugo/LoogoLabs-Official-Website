@@ -433,12 +433,12 @@ export const ROUTES = [
     image: '/prompter/og-image.jpg',
   },
   {
-    // Skills Marketplace. English only: no /es twin, no hreflang pair.
+    // Digital Marketplace (Claude Skills + Digital Downloads). English only: no /es twin, no hreflang pair.
     page: 'Marketplace',
     path: '/marketplace',
-    title: `Claude Skills Marketplace | ${SITE.name}`,
+    title: `Digital Marketplace | ${SITE.name}`,
     description:
-      'Free and paid Claude skills for marketers: ad copy, campaign briefs, UTM tracking plans, SaaS email sequences and a full SaaS launch playbook.',
+      'Shop Claude skills for your business and digital downloads for everyday life: ad copy, content plans and launch playbooks, plus eBooks, guides and templates. Instant download.',
     priority: '0.6',
     changefreq: 'weekly',
     englishOnly: true,

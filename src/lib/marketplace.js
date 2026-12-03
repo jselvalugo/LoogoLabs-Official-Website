@@ -1,4 +1,4 @@
-// Skills Marketplace catalog + preview gate.
+// Digital Marketplace catalog (Claude Skills + Digital Downloads) + preview gate.
 //
 // The marketplace is not public yet. The /marketplace page is unlisted (noindex,
 // out of nav, sitemap and llms.txt), and the floating side button that links to
@@ -307,3 +307,48 @@ export const SKILLS = [
 ];
 
 export const skillDownloadHref = (slug) => `/skills/${slug}.zip`;
+
+// ── Digital Marketplace ──────────────────────────────────────────────────────
+// The marketplace has two departments. Claude Skills are the SKILLS above.
+// Digital Downloads are everyday products for regular buyers (eBooks, guides,
+// templates, printables...). Add a download to DOWNLOADS below and it shows up
+// in its category, in search and in the department counts automatically.
+export const DEPARTMENTS = [
+  {
+    key: 'skills',
+    name: 'Claude Skills',
+    icon: 'Sparkle',
+    blurb: 'Marketing playbooks Claude follows the same way every time.',
+  },
+  {
+    key: 'downloads',
+    name: 'Digital Downloads',
+    icon: 'DownloadSimple',
+    blurb: 'eBooks, guides, templates and printables, ready the moment you buy.',
+  },
+];
+
+export const DOWNLOAD_CATEGORIES = [
+  { key: 'ebooks', name: 'eBooks & Guides', icon: 'BookOpenText' },
+  { key: 'templates', name: 'Templates & Planners', icon: 'Notebook' },
+  { key: 'spreadsheets', name: 'Spreadsheets & Trackers', icon: 'Table' },
+  { key: 'printables', name: 'Printables', icon: 'Printer' },
+  { key: 'recipes', name: 'Recipes & Cookbooks', icon: 'CookingPot' },
+  { key: 'courses', name: 'Mini Courses', icon: 'Student' },
+];
+
+// Digital downloads. One entry per product:
+// {
+//   slug: 'budget-planner',               // unique, lowercase, dashes
+//   name: 'Monthly Budget Planner',
+//   category: 'spreadsheets',             // a key from DOWNLOAD_CATEGORIES
+//   format: 'Excel + PDF',                // shown on the card
+//   price: 9.99,
+//   buyUrl: 'https://buy.stripe.com/...', // Stripe Payment Link (delivery set up in Stripe)
+//   cover: '/downloads/covers/budget-planner.png', // optional, 4:3 image in /public
+//   tagline: 'One line: the result the buyer gets.',
+//   description: 'Two or three sentences: the problem, and how this solves it.',
+//   outputs: ['What you get, one line each'],
+//   soon: true, eta: 'January 2027',      // optional: list it before it is ready (waitlist)
+// }
+export const DOWNLOADS = [];
