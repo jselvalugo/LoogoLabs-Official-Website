@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight } from '@phosphor-icons/react';
 import { pathForPage } from '../../lib/seo';
 
-// Thin bar above the nav that points to the Claude Skills Marketplace.
+// Thin bar above the nav that points to the Digital Marketplace.
 // It sits in normal flow, so it scrolls away and the sticky nav takes the top.
 function SkillsTopBar({ es, onNavigate }) {
   return (
@@ -12,7 +12,7 @@ function SkillsTopBar({ es, onNavigate }) {
       <span className="ll-topbar__inner">
         <span className="ll-topbar__tag">{es ? 'Nuevo' : 'New'}</span>
         <span className="ll-topbar__sep" aria-hidden="true" />
-        <span>{es ? 'Entra a nuestro Claude Skills Marketplace' : 'Enter our Claude Skills Marketplace'}</span>
+        <span>{es ? 'Entra a nuestro Digital Marketplace' : 'Enter our Digital Marketplace'}</span>
         <span className="ll-topbar__go" aria-hidden="true"><ArrowRight size={14} weight="light" /></span>
       </span>
     </a>

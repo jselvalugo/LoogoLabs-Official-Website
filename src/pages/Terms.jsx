@@ -75,7 +75,7 @@ export default function Terms({ onNavigate }) {
         </Section>
 
         <Section title="9. Digital Products and Downloads">
-          <P>Digital products sold on loogolabs.com, including the Claude skills in our <a href="/marketplace" style={linkStyle}>Skills Marketplace</a>, are delivered instantly and cannot be returned once accessed. <strong>All sales of digital products are final and non-refundable.</strong></P>
+          <P>Digital products sold on loogolabs.com, including the Claude skills and digital downloads in our <a href="/marketplace" style={linkStyle}>Digital Marketplace</a>, are delivered instantly and cannot be returned once accessed. <strong>All sales of digital products are final and non-refundable.</strong></P>
           <P>Instead of refunds, we guarantee delivery:</P>
           <UL items={[
             'Right after payment you are taken to a download page for your purchase.',
@@ -211,7 +211,7 @@ function TermsES({ onNavigate }) {
         </Section>
 
         <Section title="9. Productos digitales y descargas">
-          <P>Los productos digitales vendidos en loogolabs.com, incluidas las skills de Claude de nuestro <a href="/marketplace" style={linkStyle}>Skills Marketplace</a>, se entregan al instante y no pueden devolverse una vez descargados. <strong>Todas las ventas de productos digitales son finales y no reembolsables.</strong></P>
+          <P>Los productos digitales vendidos en loogolabs.com, incluidas las skills de Claude y las descargas digitales de nuestro <a href="/marketplace" style={linkStyle}>Digital Marketplace</a>, se entregan al instante y no pueden devolverse una vez descargados. <strong>Todas las ventas de productos digitales son finales y no reembolsables.</strong></P>
           <P>En lugar de reembolsos, garantizamos la entrega:</P>
           <UL items={[
             'Justo después del pago llegas a una página de descarga de tu compra.',

@@ -3,19 +3,33 @@ import { createPortal } from 'react-dom';
 import { useFocusTrap } from '../lib/a11y';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowRight, Bell, Brain, Browser, CalendarBlank, ChartLineUp, ChatsCircle, Check, ClipboardText,
-  Crosshair, DownloadSimple, EnvelopeSimple, Eye, FileText, FilmSlate, LinkSimple, LockSimple,
-  MagnifyingGlass, Megaphone, PenNib, RocketLaunch, SlidersHorizontal, Star, X,
+  ArrowRight, Bell, BookOpenText, Brain, Browser, CalendarBlank, CaretDown, ChartLineUp, ChatsCircle, Check, ClipboardText,
+  CookingPot, Crosshair, DownloadSimple, EnvelopeSimple, Eye, FileText, FilmSlate, LinkSimple, LockSimple,
+  MagnifyingGlass, Megaphone, Notebook, PenNib, Printer, RocketLaunch, SlidersHorizontal, Sparkle, Star, Student, Table, X,
 } from '@phosphor-icons/react';
 import Button from '../components/core/Button';
 import { openBooking } from '../lib/booking';
 import '../styles/components/newsletter.css';
-import { CATEGORIES, SKILLS, isPreviewHost, skillDownloadHref } from '../lib/marketplace';
+import {
+  CATEGORIES, DEPARTMENTS, DOWNLOADS, DOWNLOAD_CATEGORIES, SKILLS, isPreviewHost, skillDownloadHref,
+} from '../lib/marketplace';
 
 const ICONS = {
   Megaphone, ClipboardText, LinkSimple, EnvelopeSimple, RocketLaunch, MagnifyingGlass, Brain, CalendarBlank,
   FilmSlate, PenNib, ChartLineUp, Browser, ChatsCircle, Star, Crosshair, FileText,
+  Sparkle, DownloadSimple, BookOpenText, Notebook, Table, Printer, CookingPot, Student,
 };
+// Digital downloads, shaped like skills so the same card and detail panel show them.
+const DL_CAT = Object.fromEntries(DOWNLOAD_CATEGORIES.map((c) => [c.key, c]));
+const DL_ITEMS = DOWNLOADS.map((d) => ({
+  ...d,
+  kind: 'download',
+  tier: 'paid',
+  catKey: d.category,
+  category: DL_CAT[d.category]?.name || 'Digital Downloads',
+  icon: DL_CAT[d.category]?.icon || 'DownloadSimple',
+  outputs: d.outputs || [],
+}));
 const EASE = [0.32, 0.72, 0, 1];
 const TIERS = [['all', 'All skills'], ['free', 'Free'], ['paid', 'Paid'], ['soon', 'Coming soon']];
 const inTier = (s, tier) => tier === 'all' || (tier === 'soon' ? !!s.soon : tier === 'paid' ? s.tier === 'paid' && !s.soon : s.tier === tier);
@@ -70,7 +84,7 @@ function LetterOptIn() {
 
 // Email form shared by lead magnets ("unlock") and coming-soon skills ("waitlist").
 // Posts to the existing newsletter sign-up, tagged so each list can be emailed later.
-function EmailForm({ skill, mode }) {
+function EmailForm({ skill, mode, doneText, label }) {
   const magnet = mode === 'unlock';
   const [email, setEmail] = React.useState('');
   const [hp, setHp] = React.useState('');
@@ -118,14 +132,14 @@ function EmailForm({ skill, mode }) {
   if (!magnet && state === 'done') {
     return (
       <div className="mk-gate mk-gate--done">
-        <p className="mk-gate__msg"><Check size={15} weight="bold" aria-hidden="true" />You’re on the list. We’ll email you the day {skill.name} goes live, with early-bird pricing.</p>
+        <p className="mk-gate__msg"><Check size={15} weight="bold" aria-hidden="true" />{doneText || `You’re on the list. We’ll email you the day ${skill.name} goes live, with early-bird pricing.`}</p>
       </div>
     );
   }
   return (
     <form className="mk-gate" onSubmit={submit} noValidate>
       <label className="mk-gate__label" htmlFor={`mk-email-${skill.slug}`}>
-        {magnet ? 'Enter your email to unlock the free download' : 'Get notified when it unlocks'}
+        {label || (magnet ? 'Enter your email to unlock the free download' : 'Get notified when it unlocks')}
       </label>
       <div className="mk-gate__row">
         <input id={`mk-email-${skill.slug}`} className="mk-gate__input" type="email" autoComplete="email" inputMode="email"
@@ -177,11 +191,12 @@ const SkillCard = React.forwardRef(function SkillCard({ skill, onOpen, index }, 
       initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.45, ease: EASE, delay: index * 0.05 }}>
       <button type="button" className="mk-card__hit" onClick={() => onOpen(skill)} aria-label={`Preview ${skill.name}`} />
+      {skill.cover ? <img className="mk-card__cover" src={skill.cover} alt="" loading="lazy" /> : null}
       <div className="mk-card__top">
         <span className="mk-card__icon"><SkillIcon name={skill.icon} /></span>
         <TierTag skill={skill} />
       </div>
-      <span className="mk-card__cat">{skill.category}</span>
+      <span className="mk-card__cat">{skill.category}{skill.format ? ` · ${skill.format}` : ''}</span>
       <h3 className="mk-card__name">{skill.name}</h3>
       <p className="mk-card__tag">{skill.tagline}</p>
       <ul className="mk-card__outs">
@@ -309,7 +324,9 @@ function Drawer({ skill, onClose }) {
                   <li>Pay securely through Stripe. You'll get a receipt by email.</li>
                   <li>You land on a download page right away, and we email you the download link too. It keeps working for 30 days.</li>
                   <li>All sales are final. If the file doesn’t work or never arrives, email david@loogolabs.com and we’ll send it to you.</li>
-                  <li>Upload the .zip in Claude under Settings → Capabilities → Skills, or unzip it into <code>~/.claude/skills/</code> for Claude Code.</li>
+                  {skill.kind === 'download'
+                    ? <li>Open your file on any phone, tablet or computer. It’s yours to keep.</li>
+                    : <li>Upload the .zip in Claude under Settings → Capabilities → Skills, or unzip it into <code>~/.claude/skills/</code> for Claude Code.</li>}
                 </ol>
               </section>
             ) : null}
@@ -355,42 +372,20 @@ function Drawer({ skill, onClose }) {
   );
 }
 
-function HeroStack() {
-  const reduce = useReducedMotion();
-  const free = SKILLS.filter((s) => s.tier === 'free');
-  return (
-    <div className="mk-stack" aria-hidden="true">
-      {free.slice(0, 3).map((s, i) => (
-        <motion.div key={s.slug} className={`mk-stack__card mk-stack__card--${i}`}
-          initial={reduce ? false : { opacity: 0, y: 40, rotate: 0 }}
-          animate={{ opacity: 1, y: 0, rotate: [-6, 3, -1.5][i] }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.15 + i * 0.12 }}>
-          <div className="mk-stack__bar"><span /><span /><span /><em>{s.slug}/SKILL.md</em></div>
-          <div className="mk-stack__body">
-            <span className="mk-stack__k">name:</span> {s.slug}<br />
-            <span className="mk-stack__k">description:</span> {s.tagline}
-          </div>
-          <div className="mk-stack__foot"><SkillIcon name={s.icon} size={18} />{s.name}</div>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
 const matchesQuery = (s, q) => {
   if (!q) return true;
-  const hay = `${s.name} ${s.tagline} ${s.category} ${s.description}`.toLowerCase();
+  const hay = `${s.name} ${s.tagline} ${s.category} ${s.description} ${s.format || ''}`.toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 };
 // Categories that actually have skills, in catalog order.
 const USED_CATEGORIES = CATEGORIES.filter((c) => c === 'All' || SKILLS.some((s) => s.category === c));
 
-function SearchField({ value, onChange, id }) {
+function SearchField({ value, onChange, id, placeholder }) {
   return (
     <label className="mk-search" htmlFor={id}>
       <MagnifyingGlass size={16} aria-hidden="true" />
-      <input id={id} type="search" placeholder="Search skills" value={value} onChange={(e) => onChange(e.target.value)}
-        autoComplete="off" enterKeyHint="search" aria-label="Search skills" />
+      <input id={id} type="search" placeholder={placeholder || 'Search skills'} value={value} onChange={(e) => onChange(e.target.value)}
+        autoComplete="off" enterKeyHint="search" aria-label={placeholder || 'Search skills'} />
       {value ? <button type="button" className="mk-search__clear" onClick={() => onChange('')} aria-label="Clear search"><X size={14} /></button> : null}
     </label>
   );
@@ -467,9 +462,56 @@ function FilterSheet({ open, onClose, tier, setTier, cat, setCat, q, total, onCl
   );
 }
 
+const DEPT_OPTS = [['all', 'All departments'], ...DEPARTMENTS.map((d) => [d.key, d.name])];
+const scrollToId = (id) => {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+// Store-style search: department picker + one search box across everything.
+function HeroSearch({ dept, setDept, q, setQ }) {
+  const go = (e) => { e.preventDefault(); scrollToId(dept === 'downloads' ? 'mk-downloads' : 'mk-skills'); };
+  return (
+    <form className="mk-hsearch" role="search" onSubmit={go}>
+      <label className="mk-hsearch__dept">
+        <span className="ll-sr-only">Department</span>
+        <select value={dept} onChange={(e) => setDept(e.target.value)}>
+          {DEPT_OPTS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+        </select>
+        <CaretDown size={14} aria-hidden="true" />
+      </label>
+      <label className="mk-hsearch__field" htmlFor="mk-search-hero">
+        <MagnifyingGlass size={18} aria-hidden="true" />
+        <input id="mk-search-hero" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+          placeholder="Search skills and downloads" autoComplete="off" enterKeyHint="search"
+          aria-label="Search the marketplace" />
+      </label>
+      <button type="submit" className="ll-btn ll-btn--primary ll-btn--md mk-hsearch__go">Search</button>
+    </form>
+  );
+}
+
+function DeptCard({ dept, count, soon, active, onPick }) {
+  const Icon = ICONS[dept.icon] || Sparkle;
+  return (
+    <button type="button" className={`mk-dept mk-dept--${dept.key}${active ? ' is-on' : ''}`} onClick={onPick}
+      aria-pressed={active}>
+      <span className="mk-dept__icon"><Icon size={26} weight="light" aria-hidden="true" /></span>
+      <span className="mk-dept__name">{dept.name}</span>
+      <span className="mk-dept__blurb">{dept.blurb}</span>
+      <span className="mk-dept__foot">
+        <span>{soon ? 'First drops coming soon' : `${count} ${count === 1 ? 'item' : 'items'}`}</span>
+        <ArrowRight size={16} weight="bold" aria-hidden="true" />
+      </span>
+    </button>
+  );
+}
+
 function Marketplace() {
+  const [dept, setDept] = React.useState('all');
   const [tier, setTier] = React.useState('all');
   const [cat, setCat] = React.useState('All');
+  const [dcat, setDcat] = React.useState('all');
   const [q, setQ] = React.useState('');
   const [sheet, setSheet] = React.useState(false);
   const closeSheet = React.useCallback(() => setSheet(false), []);
@@ -478,17 +520,34 @@ function Marketplace() {
   const close = React.useCallback(() => setOpen(null), []);
   // If checkout couldn't start, the checkout function sends the buyer back with ?checkout_error.
   const [checkoutError, setCheckoutError] = React.useState(false);
-  React.useEffect(() => { setCheckoutError(new URLSearchParams(window.location.search).has('checkout_error')); }, []);
   // Staff-only reminder strip: deploy previews and localhost, never production.
   const [preview, setPreview] = React.useState(false);
-  React.useEffect(() => { setPreview(isPreviewHost()); }, []);
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setCheckoutError(params.has('checkout_error'));
+    setPreview(isPreviewHost());
+    // Deep links for ads and posts: /marketplace?dept=downloads&cat=ebooks
+    const d = params.get('dept');
+    if (d === 'skills' || d === 'downloads') setDept(d);
+    const c = params.get('cat');
+    if (c && DL_CAT[c]) { setDept('downloads'); setDcat(c); }
+    else if (c && CATEGORIES.includes(c)) { setDept('skills'); setCat(c); }
+  }, []);
 
   const list = SKILLS.filter((s) => inTier(s, tier) && (cat === 'All' || s.category === cat) && matchesQuery(s, q));
+  const dlist = DL_ITEMS.filter((d) => (dcat === 'all' || d.catKey === dcat) && matchesQuery(d, q));
   const activeCount = (tier !== 'all' ? 1 : 0) + (cat !== 'All' ? 1 : 0);
   const tierLabel = TIERS.find(([k]) => k === tier)[1];
-  const freeCount = SKILLS.filter((s) => s.tier === 'free').length;
-  const liveCount = SKILLS.filter((s) => s.tier === 'paid' && !s.soon).length;
-  const soonCount = SKILLS.filter((s) => s.soon).length;
+  const showSkills = dept !== 'downloads';
+  const showDownloads = dept !== 'skills';
+  const dlCount = (key) => DL_ITEMS.filter((d) => d.catKey === key).length;
+
+  const pickDept = (key) => {
+    setDept(key);
+    setTimeout(() => scrollToId(key === 'downloads' ? 'mk-downloads' : 'mk-skills'), 30);
+  };
+  const pickSkillCat = (c) => { setCat(c); setTier('all'); pickDept('skills'); };
+  const pickDlCat = (k) => { setDcat(k); pickDept('downloads'); };
 
   return (
     <main className="mk">
@@ -502,82 +561,164 @@ function Marketplace() {
 
       <section className="mk-wrap mk-hero">
         <div className="mk-hero__copy">
-          <h1 className="mk-hero__title">Claude skills that work like <em>your marketing team.</em></h1>
+          <h1 className="mk-hero__title">The Loogo Labs <em>Digital Marketplace.</em></h1>
           <p className="mk-hero__lede">
-            Download a skill, add it to Claude, and it follows our playbook every time: brand voice, ad copy,
-            campaign briefs, tracking plans and lifecycle email, with more unlocking every month. Every free skill unlocks with your email.
+            Claude skills that run your marketing like a pro team, and digital downloads that make everyday life easier.
+            Pay once, download instantly, keep it forever.
           </p>
+          <HeroSearch dept={dept} setDept={setDept} q={q} setQ={setQ} />
           <div className="mk-hero__stats">
-            <div><b>{freeCount}</b><span>Free skills</span></div>
-            <div><b>{liveCount}</b><span>Premium skills</span></div>
-            <div><b>{soonCount}</b><span>Coming soon</span></div>
+            <div><b>{SKILLS.length}</b><span>Claude skills</span></div>
+            <div><b>{DL_ITEMS.length || 'New'}</b><span>Digital downloads</span></div>
+            <div><b>{SKILLS.filter((s) => s.tier === 'free').length}</b><span>Free to start</span></div>
           </div>
         </div>
-        <HeroStack />
+        <div className="mk-hero__depts">
+          {DEPARTMENTS.map((d) => (
+            <DeptCard key={d.key} dept={d} active={dept === d.key}
+              count={d.key === 'skills' ? SKILLS.length : DL_ITEMS.length}
+              soon={d.key === 'downloads' && DL_ITEMS.length === 0}
+              onPick={() => pickDept(d.key)} />
+          ))}
+        </div>
       </section>
 
-      <section className="mk-wrap">
-        {/* Desktop / tablet filter bar */}
-        <div className="mk-bar">
-          <div className="mk-seg" role="tablist" aria-label="Price">
-            {TIERS.map(([k, label]) => (
-              <button key={k} type="button" role="tab" aria-selected={tier === k}
-                className={`mk-seg__btn${tier === k ? ' is-on' : ''}`} onClick={() => setTier(k)}>
-                {tier === k ? <motion.span layoutId="mk-seg" className="mk-seg__pill" transition={{ duration: 0.35, ease: EASE }} /> : null}
-                <span className="mk-seg__label">{label}</span>
+      {/* Shop by category: every category in both departments, one tap to jump there */}
+      <section className="mk-cats" aria-labelledby="mk-cats-title">
+        <div className="mk-wrap">
+          <h2 id="mk-cats-title" className="mk-sec__title mk-sec__title--sm">Shop by category</h2>
+          <div className="mk-cats__row">
+            {USED_CATEGORIES.filter((c) => c !== 'All').map((c) => {
+              const first = SKILLS.find((s) => s.category === c);
+              return (
+                <button key={c} type="button" className={`mk-cat${dept === 'skills' && cat === c ? ' is-on' : ''}`} onClick={() => pickSkillCat(c)}>
+                  <span className="mk-cat__icon"><SkillIcon name={first?.icon} size={24} /></span>
+                  <span className="mk-cat__name">{c}</span>
+                  <span className="mk-cat__dept">Claude Skills</span>
+                </button>
+              );
+            })}
+            {DOWNLOAD_CATEGORIES.map((c) => (
+              <button key={c.key} type="button" className={`mk-cat mk-cat--dl${dept === 'downloads' && dcat === c.key ? ' is-on' : ''}`} onClick={() => pickDlCat(c.key)}>
+                <span className="mk-cat__icon"><SkillIcon name={c.icon} size={24} /></span>
+                <span className="mk-cat__name">{c.name}</span>
+                <span className="mk-cat__dept">{dlCount(c.key) ? 'Downloads' : 'Coming soon'}</span>
               </button>
             ))}
           </div>
-          <SearchField id="mk-search-desk" value={q} onChange={setQ} />
-          <div className="mk-chips">
-            {USED_CATEGORIES.map((c) => (
-              <button key={c} type="button" className={`mk-chip${cat === c ? ' is-on' : ''}`} onClick={() => setCat(c)}>{c}</button>
-            ))}
-          </div>
         </div>
-
-        {/* Phone filter bar: search + one Filters button, sticky under the nav */}
-        <div className="mk-mbar">
-          <div className="mk-mbar__row">
-            <SearchField id="mk-search-phone" value={q} onChange={setQ} />
-            <button type="button" className={`mk-mbar__btn${activeCount ? ' is-on' : ''}`} onClick={() => setSheet(true)}
-              aria-haspopup="dialog" aria-label={`Filters${activeCount ? `, ${activeCount} active` : ''}`}>
-              <SlidersHorizontal size={18} aria-hidden="true" /><span>Filters</span>
-              {activeCount ? <b className="mk-mbar__badge">{activeCount}</b> : null}
-            </button>
-          </div>
-        </div>
-
-        <h2 className="ll-sr-only">All skills</h2>
-        <div className="mk-status">
-          <p className="mk-count">{list.length} {list.length === 1 ? 'skill' : 'skills'}</p>
-          {tier !== 'all' ? <button type="button" className="mk-pill" onClick={() => setTier('all')}>{tierLabel}<X size={12} aria-label="Remove" /></button> : null}
-          {cat !== 'All' ? <button type="button" className="mk-pill" onClick={() => setCat('All')}>{cat}<X size={12} aria-label="Remove" /></button> : null}
-          {activeCount || q ? <button type="button" className="mk-status__clear" onClick={clearAll}>Clear all</button> : null}
-        </div>
-
-        <motion.div layout className="mk-grid">
-          <AnimatePresence mode="popLayout">
-            {list.map((s, i) => <SkillCard key={s.slug} skill={s} index={i} onOpen={setOpen} />)}
-          </AnimatePresence>
-        </motion.div>
-        {list.length === 0 ? (
-          <div className="mk-empty">
-            <p>No skills match {q ? <>“{q}”</> : 'these filters'}{q && activeCount ? ' with these filters' : ''}.</p>
-            <button type="button" className="ll-btn ll-btn--secondary ll-btn--sm" onClick={clearAll}>Clear filters</button>
-          </div>
-        ) : null}
-        <FilterSheet open={sheet} onClose={closeSheet} tier={tier} setTier={setTier} cat={cat} setCat={setCat}
-          q={q} total={list.length} onClear={clearAll} />
       </section>
+
+      {showSkills ? (
+        <section className="mk-wrap mk-sec" id="mk-skills" aria-labelledby="mk-skills-title">
+          <div className="mk-sec__head">
+            <h2 id="mk-skills-title" className="mk-sec__title">Claude Skills</h2>
+            <p className="mk-sec__lede">Add a skill to Claude and it follows our playbook every time: brand voice, content, ads, tracking and email. Free skills unlock with your email.</p>
+          </div>
+          {/* Desktop / tablet filter bar */}
+          <div className="mk-bar">
+            <div className="mk-seg" role="tablist" aria-label="Price">
+              {TIERS.map(([k, label]) => (
+                <button key={k} type="button" role="tab" aria-selected={tier === k}
+                  className={`mk-seg__btn${tier === k ? ' is-on' : ''}`} onClick={() => setTier(k)}>
+                  {tier === k ? <motion.span layoutId="mk-seg" className="mk-seg__pill" transition={{ duration: 0.35, ease: EASE }} /> : null}
+                  <span className="mk-seg__label">{label}</span>
+                </button>
+              ))}
+            </div>
+            <SearchField id="mk-search-desk" value={q} onChange={setQ} placeholder="Search the marketplace" />
+            <div className="mk-chips">
+              {USED_CATEGORIES.map((c) => (
+                <button key={c} type="button" className={`mk-chip${cat === c ? ' is-on' : ''}`} onClick={() => setCat(c)}>{c}</button>
+              ))}
+            </div>
+          </div>
+
+          {/* Phone filter bar: search + one Filters button, sticky under the nav */}
+          <div className="mk-mbar">
+            <div className="mk-mbar__row">
+              <SearchField id="mk-search-phone" value={q} onChange={setQ} placeholder="Search the marketplace" />
+              <button type="button" className={`mk-mbar__btn${activeCount ? ' is-on' : ''}`} onClick={() => setSheet(true)}
+                aria-haspopup="dialog" aria-label={`Filters${activeCount ? `, ${activeCount} active` : ''}`}>
+                <SlidersHorizontal size={18} aria-hidden="true" /><span>Filters</span>
+                {activeCount ? <b className="mk-mbar__badge">{activeCount}</b> : null}
+              </button>
+            </div>
+          </div>
+
+          <div className="mk-status">
+            <p className="mk-count">{list.length} {list.length === 1 ? 'skill' : 'skills'}</p>
+            {tier !== 'all' ? <button type="button" className="mk-pill" onClick={() => setTier('all')}>{tierLabel}<X size={12} aria-label="Remove" /></button> : null}
+            {cat !== 'All' ? <button type="button" className="mk-pill" onClick={() => setCat('All')}>{cat}<X size={12} aria-label="Remove" /></button> : null}
+            {activeCount || q ? <button type="button" className="mk-status__clear" onClick={clearAll}>Clear all</button> : null}
+          </div>
+
+          <motion.div layout className="mk-grid">
+            <AnimatePresence mode="popLayout">
+              {list.map((s, i) => <SkillCard key={s.slug} skill={s} index={i} onOpen={setOpen} />)}
+            </AnimatePresence>
+          </motion.div>
+          {list.length === 0 ? (
+            <div className="mk-empty">
+              <p>No skills match {q ? <>“{q}”</> : 'these filters'}{q && activeCount ? ' with these filters' : ''}.</p>
+              <button type="button" className="ll-btn ll-btn--secondary ll-btn--sm" onClick={clearAll}>Clear filters</button>
+            </div>
+          ) : null}
+          <FilterSheet open={sheet} onClose={closeSheet} tier={tier} setTier={setTier} cat={cat} setCat={setCat}
+            q={q} total={list.length} onClear={clearAll} />
+        </section>
+      ) : null}
+
+      {showDownloads ? (
+        <section className="mk-dl" id="mk-downloads" aria-labelledby="mk-dl-title">
+          <div className="mk-wrap mk-sec">
+            <div className="mk-sec__head">
+              <h2 id="mk-dl-title" className="mk-sec__title">Digital Downloads</h2>
+              <p className="mk-sec__lede">eBooks, guides, planners and templates for everyday life. Buy once, download instantly, open on any device.</p>
+            </div>
+            <div className="mk-chips mk-dl__chips" role="group" aria-label="Download categories">
+              <button type="button" className={`mk-chip${dcat === 'all' ? ' is-on' : ''}`} onClick={() => setDcat('all')}>All downloads</button>
+              {DOWNLOAD_CATEGORIES.map((c) => (
+                <button key={c.key} type="button" className={`mk-chip${dcat === c.key ? ' is-on' : ''}`} onClick={() => setDcat(c.key)}>{c.name}</button>
+              ))}
+            </div>
+
+            {dlist.length ? (
+              <motion.div layout className="mk-grid">
+                <AnimatePresence mode="popLayout">
+                  {dlist.map((d, i) => <SkillCard key={d.slug} skill={d} index={i} onOpen={setOpen} />)}
+                </AnimatePresence>
+              </motion.div>
+            ) : (
+              <div className="mk-shelf">
+                <div className="mk-shelf__grid">
+                  {(dcat === 'all' ? DOWNLOAD_CATEGORIES : DOWNLOAD_CATEGORIES.filter((c) => c.key === dcat)).map((c) => (
+                    <div key={c.key} className="mk-shelf__tile">
+                      <span className="mk-card__icon"><SkillIcon name={c.icon} /></span>
+                      <span className="mk-shelf__name">{c.name}</span>
+                      <span className="mk-shelf__soon"><LockSimple size={11} weight="bold" aria-hidden="true" />{q ? `Nothing for “${q}” yet` : 'Coming soon'}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mk-shelf__wait">
+                  <p className="mk-shelf__lead">The first downloads are on the way. Be first in line, with launch pricing.</p>
+                  <EmailForm skill={{ slug: 'digital-downloads', name: 'Digital Downloads' }} mode="waitlist"
+                    label="Get notified when new downloads drop"
+                    doneText="You’re on the list. We’ll email you when the first downloads go live, with launch pricing." />
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mk-how ll-forest">
         <div className="mk-wrap">
-          <h2 className="mk-how__title">Three steps. No setup call.</h2>
+          <h2 className="mk-how__title">Buy once. Yours in minutes.</h2>
           <ol className="mk-how__steps">
-            <li><span>01</span><h3>Download</h3><p>Each skill is a small .zip with a SKILL.md inside: plain instructions you can read before you install.</p></li>
-            <li><span>02</span><h3>Add it to Claude</h3><p>Upload it under Settings → Capabilities → Skills, or drop it into ~/.claude/skills for Claude Code.</p></li>
-            <li><span>03</span><h3>Just ask</h3><p>Claude loads the skill when your request matches it, so “write ads for our trial” follows the playbook.</p></li>
+            <li><span>01</span><h3>Pick it</h3><p>Every listing shows exactly what you get before you pay. Free skills unlock with just your email.</p></li>
+            <li><span>02</span><h3>Check out securely</h3><p>Pay once through Stripe. No subscription, no account to create.</p></li>
+            <li><span>03</span><h3>Download right away</h3><p>Your file is ready on the spot, and the link comes by email too. Skills go into Claude; downloads open on any device.</p></li>
           </ol>
         </div>
       </section>
