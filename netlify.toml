@@ -203,3 +203,11 @@
   for = "/skills/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# AdSense seller declaration. Ads run only on tramiteboricua.loogolabs.com;
+# this file verifies the domain and never loads the ad script here.
+[[headers]]
+  for = "/ads.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/plain; charset=utf-8"
