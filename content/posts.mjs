@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `website-rebuild-tracking-inventory`,
+    title: `Your January Website Rebuild Can Switch Off Your Lead Tracking`,
+    excerpt: `A new site can look better in every way and still send January's leads nowhere, because the parts that counted and routed them were never on the screen.`,
+    tags: `Measurement & Tracking, Website Rebuilds, Service Business Owners`,
+    content: `A website rebuilt in an afternoon can quietly switch off the parts of the old site nobody ever looked at. The new pages are cleaner, the photos are better, and the words finally sound like you. Meanwhile the contact form sends its messages to an inbox nobody checks, the code that told your ad account which clicks became calls is gone, and the page your ads point to now shows an error.
+
+A lot of the owners I work with are planning exactly this for January. Tools that draft a whole site from a few prompts have made a rebuild feel like a weekend job, and the quiet weeks after the holidays look like the right time for it. Often they are. The catch is that a builder only rebuilds what it can see.
+
+## What the old site does that you can't see
+
+Your current site was probably put together over years, by you, a freelancer, a relative who was good with computers and whoever set up your ads. Each of them wired something in, and almost none of it shows on the page.
+
+- **Where each form goes.** A contact form might send an email, add the person to your customer list, start a follow-up text, or all three. The new form will do whatever its default is.
+- **The tracking tags.** Small pieces of code tell your ad account and your analytics when someone submits a form or taps to call. Without them, the ad account stops hearing which clicks turned into customers.
+- **The phone numbers.** If you ever put a separate number on the site to count calls from it, the builder may keep it or quietly swap in your main line. Decide which one you want, on purpose.
+- **The page addresses.** Your ads, your business listing and old posts all point at specific addresses. A rebuild that renames \`/water-heater-repair\` to \`/services/water-heaters\` breaks every one of those links unless the old address forwards to the new one.
+- **The source question.** If your form asks how someone found you, that answer is how you'll judge next year's spending. A builder told to make the form "clean and simple" has every reason to drop it.
+
+## Why January is the worst month to lose it
+
+The first weeks of January are when most owners set the year's budget and compare this year with last. If leads in your reports fall by half the week the new site goes live, you can't tell whether demand dropped or the counting did. The cautious move is to cut spending, and that can mean cutting the ads that were working fine.
+
+The ad account suffers more quietly. Automated bidding chases whatever you report as a result. Stop reporting results for two weeks and it keeps spending your money with less to go on, and it won't send you a note about it.
+
+## Where AI helps and where it doesn't
+
+The builder is good at what it's for: pages, layout, and words you can edit. AI is useful on the old site too. Paste the source code of your contact page into an AI chat and ask it to list every script and every form destination it can find. It will usually pick out the tracking tags, and often the address the form submits to, which saves you from reading code you don't want to read.
+
+What it can't tell you is what happens after that. It has no idea that the form's email lands in the mailbox of someone who left two years ago, or that a submission starts a three-text follow-up, or which phone number your ad account is counting. That lives inside your accounts, not on the page, and only a test will show it.
+
+## Write the list before you build
+
+Make one page with four columns: what the item is, where it sends people or messages, who set it up, and how you'll check it on the new site. Add a row for every form, every phone number, every tag you know about, and the ten pages that get the most visits or ad clicks.
+
+Give that page to whoever builds the new site, even if that's you, and don't switch over until every row has been tested on the new version. Testing means acting like a customer: submit the form, tap the number, click your own ad, and see where each one ends up.
+
+Keep a copy of the old site for a few weeks after launch. If something slipped through, you'll want to see how it used to work.
+
+## Send yourself a lead first
+
+This week, before anyone opens a builder, go to your current site on your phone and fill in the contact form as a new customer, under a name you'll recognize. Then follow it. Did an email arrive, and in whose inbox? Did a text go out? Did a new contact appear in your customer list? Did your ad account or analytics record it? Write down every place it showed up. That page is the first draft of your list, and it's the test the new site has to pass before it goes live.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
