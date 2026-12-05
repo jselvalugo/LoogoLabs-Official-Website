@@ -11,6 +11,52 @@
 
 export const posts = [
   {
+    slug: `ai-channel-ranking-too-few-customers`,
+    title: `Your AI Year-End Table Ranks Channels on Three Customers`,
+    excerpt: `A channel with three customers can top an AI-built cost-per-customer ranking on luck alone, and moving one customer in or out of the row is enough to prove it.`,
+    tags: `Measurement & Tracking, Budget Planning, Owners and Solo Marketers`,
+    content: `Three customers is not a result. It's three people. Yet the year-end table an AI tool builds from your marketing export will turn those three into a cost per customer, set that figure beside channels that brought you forty, and sort the lot as if every row were equally solid. If next year's budget split comes from that order, some of your money will move on luck.
+
+## How a thin row lands on top
+
+Say you paid $900 this year to sponsor a local newsletter, and you can trace three customers to it. That's $300 each. Your search ads spent $14,000 and brought forty customers, or $350 each. Sorted by cost per customer, the newsletter wins, and if you ask the tool what to do next, there's a fair chance it suggests shifting money toward it.
+
+The arithmetic is fine. The tool divided and sorted, which is what you asked for. What it rarely does without being told is point out that one row stands on forty people and the other on three. When I open an owner's year-end comparison, the row that looks best is often one of the smallest, because small rows can land almost anywhere.
+
+## Move one customer and watch
+
+Before any row is allowed to move money, I recalculate it with one customer more and one customer fewer.
+
+- The newsletter with two customers costs $450 each. With four, $225.
+- Search with thirty-nine costs about $359 each. With forty-one, about $341.
+
+The newsletter's figure swings across a range far wider than the gap between it and search. Search barely moves. So the newsletter's first place says nothing yet.
+
+One customer either way isn't a stretch. It's a person who couldn't remember how they found you, a referral filed under the wrong source, or a job booked on January 3 instead of December 29. If a single customer can flip the order, the order isn't evidence.
+
+## Ask for a table that can't hide it
+
+Go back to the tool and ask for the comparison again, built differently. The customer count sits in the column right beside every cost per customer, not on another tab. Any channel under a minimum you chose shows "too few to rank" where the rate would be.
+
+My own minimum for a small business is ten customers in the year. Below that, a channel's rate doesn't get a vote. Yours can be higher or lower, but write it down before you look at the results, not after you've seen which channels it would cut.
+
+Then have it add two more columns: cost per customer with one more, and with one fewer. Ask it to list every pair of rows that swap places when any single customer moves. That's the part AI does well. Twelve months across seven channels, with the swing columns, takes it a minute and would take you an evening.
+
+What it can't see is what's behind the counts. It doesn't know whether the newsletter's three were your best jobs of the year or three small one-offs. It can't tell whether some of search's forty would have found you anyway. And if you hand it a thin table and ask for a recommendation, you'll usually get a confident one, because that's what the question invited. Let it count and sort. Keep the decision.
+
+## A thin row is a question, not a verdict
+
+"Too few to rank" doesn't mean cut it. It means this year didn't answer the question. If the channel was only ever a small experiment, you can let it go without pretending a ranking made the call. If you suspect it's good, run it as a real test in the first half of next year.
+
+If you test, budget for the count you need. At roughly $300 a customer, reaching ten takes about $3,000, and more if this year's three were lucky. If that's more than the channel is worth finding out about, that's an answer too: it stays small, and you stop expecting its number to mean anything. Either way, write the test down with a start date, an end date and the count that would make you keep it.
+
+Give the big rows one honest look as well. Forty customers is enough to rank only if the source field was filled in properly. Customers with no source belong in the table as their own counted row, not quietly dropped from the total.
+
+## Circle the small rows
+
+This week, open whatever year-end channel comparison you have, or ask your AI tool to build one, and write the customer count beside every channel's cost per customer. Circle each row under ten and redo it with one customer more and one fewer. Any circled channel you were planning to cut or double gets a dated test instead, before the budget is final.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
