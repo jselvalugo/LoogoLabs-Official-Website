@@ -11,8 +11,10 @@ import Button from '../components/core/Button';
 import { openBooking } from '../lib/booking';
 import '../styles/components/newsletter.css';
 import {
-  CATEGORIES, DEPARTMENTS, DOWNLOADS, DOWNLOAD_CATEGORIES, SKILLS, isPreviewHost, skillDownloadHref,
+  CATEGORIES, DEPARTMENTS, DOWNLOADS, DOWNLOAD_CATEGORIES, SKILLS, isPreviewHost, skillSource,
 } from '../lib/marketplace';
+import AdSlot from '../components/ads/AdSlot';
+import { AD_SLOTS, loadAdSense } from '../lib/ads';
 
 const ICONS = {
   Megaphone, ClipboardText, LinkSimple, EnvelopeSimple, RocketLaunch, MagnifyingGlass, Brain, CalendarBlank,
@@ -42,46 +44,32 @@ const EMAIL_KEY = 'll_unlock_email';
 function rememberedEmail() {
   try { return window.localStorage.getItem(EMAIL_KEY) || ''; } catch { return ''; }
 }
-function startDownload(slug) {
-  const a = document.createElement('a');
-  a.href = skillDownloadHref(slug); a.download = `${slug}.zip`;
-  document.body.appendChild(a); a.click(); a.remove();
-}
+const UNLOCK_API = '/.netlify/functions/skill-unlock';
 
-// After a free unlock: one click to also join the monthly Letter with the email
-// already given. Opt-in only; the unlock itself does not add anyone to the Letter.
-const LETTER_KEY = 'll_letter_joined';
-function LetterOptIn() {
-  const [state, setState] = React.useState('idle');
-  React.useEffect(() => {
-    try { if (window.localStorage.getItem(LETTER_KEY) === '1') setState('done'); } catch { /* storage blocked */ }
-  }, []);
-  const email = rememberedEmail();
-  if (!email) return null;
-  async function join() {
-    setState('sending');
-    try {
-      const res = await fetch('/.netlify/functions/email-subscribe', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, tag: 'newsletter' }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      try { window.localStorage.setItem(LETTER_KEY, '1'); } catch { /* storage blocked */ }
-      setState('done');
-    } catch { setState('error'); }
+// Unlock = email in, skill out. The function adds the email to the list (skill
+// slug + "newsletter" tags), then answers with a link to the public zip, or with
+// the zip itself for skills kept encrypted in the repository.
+async function unlockSkill(slug, email) {
+  const res = await fetch(UNLOCK_API, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, slug }),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  let href; let revoke = false;
+  if ((res.headers.get('Content-Type') || '').includes('application/zip')) {
+    href = URL.createObjectURL(await res.blob()); revoke = true;
+  } else {
+    href = (await res.json()).download;
   }
-  if (state === 'done') return <p className="mk-letter"><Check size={14} weight="bold" aria-hidden="true" />You’re on the monthly Loogo Labs Letter.</p>;
-  return (
-    <p className="mk-letter">
-      Want one email a month on what’s working in marketing?
-      <button type="button" onClick={join} disabled={state === 'sending'}>{state === 'sending' ? 'Adding…' : 'Send me the Letter'}</button>
-      {state === 'error' ? <span role="alert">That didn’t go through. Try again.</span> : null}
-    </p>
-  );
+  if (!href) return;
+  const a = document.createElement('a');
+  a.href = href; a.download = `${slug}.zip`;
+  document.body.appendChild(a); a.click(); a.remove();
+  if (revoke) setTimeout(() => URL.revokeObjectURL(href), 10000);
 }
 
-// Email form shared by lead magnets ("unlock") and coming-soon skills ("waitlist").
-// Posts to the existing newsletter sign-up, tagged so each list can be emailed later.
+// Email form shared by skill unlocks ("unlock") and coming-soon items ("waitlist").
+// Both tell the visitor, before they submit, that the email joins the newsletter.
 function EmailForm({ skill, mode, doneText, label }) {
   const magnet = mode === 'unlock';
   const [email, setEmail] = React.useState('');
@@ -98,46 +86,53 @@ function EmailForm({ skill, mode, doneText, label }) {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setState('invalid'); return; }
     setState('sending');
+    if (hp) { setState('done'); return; }
     try {
-      const res = await fetch('/.netlify/functions/email-subscribe', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), tag: magnet ? skill.slug : `waitlist-${skill.slug}`, website: hp }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      setState('done');
       if (magnet) {
+        await unlockSkill(skill.slug, email.trim());
         try {
           window.localStorage.setItem(unlockKey(skill.slug), '1');
           window.localStorage.setItem(EMAIL_KEY, email.trim());
         } catch { /* storage blocked */ }
         setUnlocked(true);
-        startDownload(skill.slug);
+      } else {
+        const res = await fetch('/.netlify/functions/email-subscribe', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.trim(), tag: `waitlist-${skill.slug}`, tags: ['newsletter'] }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        try { window.localStorage.setItem(EMAIL_KEY, email.trim()); } catch { /* storage blocked */ }
       }
+      setState('done');
     } catch { setState('error'); }
+  }
+  async function again() {
+    setState('sending');
+    try { await unlockSkill(skill.slug, email.trim() || rememberedEmail()); setState('done'); } catch { setState('error'); }
   }
 
   if (magnet && unlocked) {
     return (
       <div className="mk-gate mk-gate--done">
-        <p className="mk-gate__msg"><Check size={15} weight="bold" aria-hidden="true" />Unlocked. Your download should start on its own.</p>
-        <a className="ll-btn ll-btn--primary ll-btn--md" href={skillDownloadHref(skill.slug)} download>
-          Download skill (.zip)<span aria-hidden="true" className="ll-btn__arrow"><DownloadSimple size={15} weight="bold" /></span>
-        </a>
-        <LetterOptIn />
+        <p className="mk-gate__msg"><Check size={15} weight="bold" aria-hidden="true" />Unlocked. Your download should start on its own, and you’re on the Loogo Labs newsletter.</p>
+        <button type="button" className="ll-btn ll-btn--primary ll-btn--md" onClick={again} disabled={state === 'sending'}>
+          {state === 'sending' ? 'Preparing…' : 'Download skill (.zip)'}<span aria-hidden="true" className="ll-btn__arrow"><DownloadSimple size={15} weight="bold" /></span>
+        </button>
+        {state === 'error' ? <p className="mk-gate__err" role="alert">That didn’t go through. Try again, or email <a href="mailto:david@loogolabs.com">david@loogolabs.com</a>.</p> : null}
       </div>
     );
   }
   if (!magnet && state === 'done') {
     return (
       <div className="mk-gate mk-gate--done">
-        <p className="mk-gate__msg"><Check size={15} weight="bold" aria-hidden="true" />{doneText || `You’re on the list. We’ll email you the day ${skill.name} goes live, with early-bird pricing.`}</p>
+        <p className="mk-gate__msg"><Check size={15} weight="bold" aria-hidden="true" />{doneText || `You’re on the list. We’ll email you the day ${skill.name} drops, free.`}</p>
       </div>
     );
   }
   return (
     <form className="mk-gate" onSubmit={submit} noValidate>
       <label className="mk-gate__label" htmlFor={`mk-email-${skill.slug}`}>
-        {label || (magnet ? 'Enter your email to unlock the free download' : 'Get notified when it unlocks')}
+        {label || (magnet ? 'Enter your email to unlock this skill free' : 'Get it free the day it drops')}
       </label>
       <div className="mk-gate__row">
         <input id={`mk-email-${skill.slug}`} className="mk-gate__input" type="email" autoComplete="email" inputMode="email"
@@ -150,7 +145,10 @@ function EmailForm({ skill, mode, doneText, label }) {
       </div>
       {state === 'invalid' ? <p className="mk-gate__err" role="alert">Please enter a valid email address.</p> : null}
       {state === 'error' ? <p className="mk-gate__err" role="alert">That didn’t go through. Try again, or email <a href="mailto:david@loogolabs.com">david@loogolabs.com</a>.</p> : null}
-      <p className="mk-gate__fine">{magnet ? 'Free. You’ll also get occasional marketing tips from Loogo Labs. Unsubscribe anytime.' : 'One email when it launches, plus early-bird pricing. Unsubscribe anytime.'}</p>
+      <p className="mk-gate__fine">
+        {magnet ? 'Free, just your email. ' : 'We’ll email you the day it drops. '}
+        By continuing you join the <a href="/newsletter">Loogo Labs newsletter</a>, one email a month on what’s working in marketing. Unsubscribe anytime.
+      </p>
     </form>
   );
 }
@@ -166,6 +164,7 @@ function SkillIcon({ name, size = 22 }) {
 }
 
 function TierTag({ skill }) {
+  if (skill.leadMagnet && skill.soon) return <span className="mk-tag mk-tag--free">Free · Coming {skill.eta}</span>;
   if (skill.leadMagnet) return <span className="mk-tag mk-tag--free">Free · Email unlock</span>;
   if (skill.tier === 'free') return <span className="mk-tag mk-tag--free">Free</span>;
   if (skill.soon) return <span className="mk-tag mk-tag--paid"><LockSimple size={11} weight="bold" aria-hidden="true" />${skill.price} · Soon</span>;
@@ -234,17 +233,13 @@ function Drawer({ skill, onClose }) {
             <h2 className="mk-drawer__title">{skill.name}</h2>
             <p className="mk-drawer__desc">{skill.description}</p>
 
-            {skill.leadMagnet ? (
-              <EmailForm skill={skill} mode="unlock" />
-            ) : skill.soon ? (
+            {skill.soon ? (
               <>
-                <p className="mk-drawer__eta"><LockSimple size={13} weight="bold" aria-hidden="true" />Unlocks {skill.eta} · planned price ${skill.price} one-time</p>
+                <p className="mk-drawer__eta"><LockSimple size={13} weight="bold" aria-hidden="true" />Drops {skill.eta} · free with your email</p>
                 <EmailForm skill={skill} mode="waitlist" />
               </>
-            ) : skill.tier === 'free' ? (
-              <a className="ll-btn ll-btn--primary ll-btn--md mk-drawer__dl" href={skillDownloadHref(skill.slug)} download>
-                Download skill (.zip)<span aria-hidden="true" className="ll-btn__arrow"><DownloadSimple size={15} weight="bold" /></span>
-              </a>
+            ) : skill.leadMagnet ? (
+              <EmailForm skill={skill} mode="unlock" />
             ) : skill.buyUrl ? (
               <BuyLink skill={skill} size="md" className="mk-drawer__dl" label={`Buy now · $${skill.price}`} />
             ) : (
@@ -289,7 +284,7 @@ function Drawer({ skill, onClose }) {
               </section>
             ) : null}
 
-            {skill.tier === 'free' ? (
+            {skill.kind === 'skill' && !skill.soon ? (
               <>
                 <section className="mk-drawer__sec">
                   <h3 className="ll-eyebrow">How to install</h3>
@@ -298,24 +293,22 @@ function Drawer({ skill, onClose }) {
                     <li><b>Claude Code:</b> unzip into <code>~/.claude/skills/</code> so you have <code>~/.claude/skills/{skill.slug}/SKILL.md</code>.</li>
                   </ol>
                 </section>
-                <section className="mk-drawer__sec">
-                  <h3 className="ll-eyebrow">Inside SKILL.md</h3>
-                  <pre className="mk-source" tabIndex={0} aria-label="SKILL.md source">{skill.leadMagnet && !isUnlocked(skill.slug)
-                    ? `${skill.source.split('\n').slice(0, 24).join('\n')}\n\n… unlock with your email to get the full skill.`
-                    : skill.source}</pre>
-                </section>
+                {skillSource(skill.slug) ? (
+                  <section className="mk-drawer__sec">
+                    <h3 className="ll-eyebrow">Inside SKILL.md</h3>
+                    <pre className="mk-source" tabIndex={0} aria-label="SKILL.md source">{isUnlocked(skill.slug)
+                      ? skillSource(skill.slug)
+                      : `${skillSource(skill.slug).split('\n').slice(0, 24).join('\n')}\n\n… unlock with your email to get the full skill.`}</pre>
+                  </section>
+                ) : null}
               </>
             ) : null}
 
             <div className="mk-drawer__bar">
               {skill.leadMagnet || skill.soon ? (
                 <button type="button" className="ll-btn ll-btn--primary ll-btn--md" onClick={() => focusForm(skill.slug)}>
-                  {skill.leadMagnet ? 'Unlock free' : 'Notify me'}<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
+                  {skill.soon ? 'Notify me' : 'Unlock free'}<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
                 </button>
-              ) : skill.tier === 'free' ? (
-                <a className="ll-btn ll-btn--primary ll-btn--md" href={skillDownloadHref(skill.slug)} download>
-                  Download skill<span aria-hidden="true" className="ll-btn__arrow"><DownloadSimple size={15} weight="bold" /></span>
-                </a>
               ) : skill.buyUrl ? (
                 <BuyLink skill={skill} size="md" label={`Buy now · $${skill.price}`} />
               ) : (
@@ -336,7 +329,9 @@ const ALL = [
   ...SKILLS.map((s) => ({ ...s, kind: 'skill', dept: 'skills', format: 'Claude skill' })),
   ...DL_ITEMS.map((d) => ({ ...d, dept: 'downloads' })),
 ];
-const statusOf = (p) => (p.tier === 'free' ? 'free' : p.soon ? 'soon' : p.buyUrl ? 'buy' : 'soon');
+const statusOf = (p) => (p.soon ? 'soon' : p.tier === 'free' ? 'free' : p.buyUrl ? 'buy' : 'soon');
+const isNew = (p) => !!p.added && (Date.now() - Date.parse(p.added)) / 86400000 <= 7;
+const byNewest = (a, b) => String(b.added || '').localeCompare(String(a.added || ''));
 const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 const priceLabel = (p) => (p.tier === 'free' ? 'Free' : money(p.price));
 
@@ -362,7 +357,7 @@ function Cover({ item, size = 'md' }) {
   return (
     <div className={`ms-cover ms-cover--${size}`} style={{ '--cv-bg': pal.bg, '--cv-fg': pal.fg, '--cv-ac': pal.ac }} aria-hidden="true">
       <span className="ms-cover__type">{item.kind === 'skill' ? 'Claude skill' : item.format || 'Download'}</span>
-      {st === 'free' ? <span className="ms-cover__badge">Free</span> : st === 'soon' ? <span className="ms-cover__badge ms-cover__badge--soon">Coming soon</span> : <span className="ms-cover__badge ms-cover__badge--buy">Instant download</span>}
+      {st === 'free' ? <span className="ms-cover__badge">{isNew(item) ? 'New · Free' : 'Free'}</span> : st === 'soon' ? <span className="ms-cover__badge ms-cover__badge--soon">{item.tier === 'free' ? 'Free · Soon' : 'Coming soon'}</span> : <span className="ms-cover__badge ms-cover__badge--buy">Instant download</span>}
       <span className="ms-cover__icon"><SkillIcon name={item.icon} size={size === 'lg' ? 46 : 38} /></span>
     </div>
   );
@@ -382,7 +377,7 @@ function ProductCard({ item, onOpen }) {
         <div className="ms-card__buy">
           <div className="ms-card__price">
             <b>{priceLabel(item)}</b>
-            <span>{st === 'free' ? 'Email unlock' : st === 'buy' ? 'One-time · instant' : item.eta ? `Unlocks ${item.eta}` : 'Coming soon'}</span>
+            <span>{st === 'free' ? 'Email unlock' : st === 'buy' ? 'One-time · instant' : item.eta ? `Drops ${item.eta}` : 'Coming soon'}</span>
           </div>
           {st === 'buy' ? (
             <a className="ll-btn ll-btn--primary ll-btn--sm ms-card__cta" href={item.buyUrl}>Buy now</a>
@@ -423,7 +418,8 @@ function Shelf({ id, title, lede, items, onOpen, onSeeAll }) {
 
 const PRICES = [['all', 'Any price'], ['free', 'Free'], ['under10', 'Under $10'], ['10plus', '$10 and up']];
 const AVAIL = [['all', 'Everything'], ['now', 'Available now'], ['soon', 'Coming soon']];
-const SORTS = [['featured', 'Featured'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['az', 'Name: A to Z']];
+const SORTS = [['featured', 'Featured'], ['new', 'Newest'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['az', 'Name: A to Z']];
+const SKILL_SORTS = SORTS.filter(([k]) => k !== 'low' && k !== 'high');
 const SKILL_CATS = CATEGORIES.filter((c) => c !== 'All' && SKILLS.some((s) => s.category === c));
 const DL_CATS = DOWNLOAD_CATEGORIES.map((c) => c.name);
 
@@ -442,7 +438,8 @@ function applyFilters(f, skip) {
 }
 function sortItems(list, sort) {
   const out = [...list];
-  if (sort === 'featured') out.sort((a, b) => (statusOf(a) === 'soon') - (statusOf(b) === 'soon'));
+  if (sort === 'featured') out.sort((a, b) => (statusOf(a) === 'soon') - (statusOf(b) === 'soon') || byNewest(a, b));
+  if (sort === 'new') out.sort((a, b) => (statusOf(a) === 'soon') - (statusOf(b) === 'soon') || byNewest(a, b));
   if (sort === 'low') out.sort((a, b) => numPrice(a) - numPrice(b));
   if (sort === 'high') out.sort((a, b) => numPrice(b) - numPrice(a));
   if (sort === 'az') out.sort((a, b) => a.name.localeCompare(b.name));
@@ -473,7 +470,7 @@ function FilterPanel({ f, set }) {
     <div className="ms-filters">
       <FilterGroup legend="Category" value={f.cat} onPick={(v) => set({ cat: v })} counts={(k) => count('cat', k)}
         options={[['all', 'All categories'], ...cats.map((c) => [c, c])]} />
-      <FilterGroup legend="Price" value={f.price} onPick={(v) => set({ price: v })} counts={(k) => count('price', k)} options={PRICES} />
+      {f.dept !== 'skills' ? <FilterGroup legend="Price" value={f.price} onPick={(v) => set({ price: v })} counts={(k) => count('price', k)} options={PRICES} /> : null}
       <FilterGroup legend="Availability" value={f.avail} onPick={(v) => set({ avail: v })} counts={(k) => count('avail', k)} options={AVAIL} />
     </div>
   );
@@ -538,7 +535,7 @@ function Doorway({ onPick }) {
           <span className="ms-doorcard__copy">
             <span className="ms-doorcard__name">Claude Skills Marketplace</span>
             <span className="ms-doorcard__line">Ready-made playbooks that make Claude work like your marketing team.</span>
-            <span className="ms-doorcard__meta">{SKILLS.length} skills · {SKILLS.filter((s) => s.tier === 'free').length} free to start</span>
+            <span className="ms-doorcard__meta">{SKILLS.filter((s) => !s.soon).length} skills · all free · new ones daily</span>
             <span className="ms-doorcard__go">Enter the store<ArrowRight size={16} weight="bold" aria-hidden="true" /></span>
           </span>
           <img className="ms-doorcard__david" src="/character/point.webp" alt="" width="368" height="743" />
@@ -583,6 +580,7 @@ function Marketplace() {
     setF({ ...BLANK, dept: d || 'skills', cat });
     return { d, cat };
   }, []);
+  React.useEffect(() => { loadAdSense(); }, []);
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setCheckoutError(params.has('checkout_error'));
@@ -631,9 +629,10 @@ function Marketplace() {
 
   const items = ALL.filter((p) => p.dept === dept);
   const free = items.filter((p) => statusOf(p) === 'free');
-  const premium = sortItems(items.filter((p) => p.tier === 'paid'), 'featured');
+  const fresh = [...free].sort(byNewest).slice(0, 10);
+  const upcoming = items.filter((p) => statusOf(p) === 'soon');
   const brandBrain = items.find((p) => p.slug === 'brand-brain');
-  const pick = items.find((p) => statusOf(p) === 'buy');
+  const pick = isSkills ? fresh[0] : items.find((p) => statusOf(p) === 'buy');
   const catTiles = isSkills
     ? SKILL_CATS.map((c) => ({ key: c, name: c, icon: SKILLS.find((s) => s.category === c)?.icon, n: SKILLS.filter((s) => s.category === c).length }))
     : DOWNLOAD_CATEGORIES.map((c) => ({ key: c.key, name: c.name, icon: c.icon, n: DL_ITEMS.filter((d) => d.catKey === c.key).length }));
@@ -667,8 +666,8 @@ function Marketplace() {
             <button type="button" onClick={() => shop({})}>{isSkills ? 'All skills' : 'All downloads'}</button>
             {isSkills ? (
               <>
-                <button type="button" onClick={() => shop({ price: 'free' })}>Free</button>
-                <button type="button" onClick={() => shop({ price: 'under10' })}>Premium</button>
+                <button type="button" onClick={() => shop({ sort: 'new' })}>Newest</button>
+                <button type="button" onClick={() => shop({ avail: 'now' })}>Available now</button>
                 <button type="button" onClick={() => shop({ avail: 'soon' })}>Coming soon</button>
               </>
             ) : null}
@@ -684,7 +683,7 @@ function Marketplace() {
             <h1 className="ms-banner__title">{DEPT_NAME[dept]}</h1>
             {isSkills ? (
               <>
-                <p className="ms-banner__lede">Ready-made Claude skills that save you hours. Pick one, add it to Claude, and it follows the same playbook every time.</p>
+                <p className="ms-banner__lede">Every Claude skill here is free. Unlock one with your email, add it to Claude, and it follows the same playbook every time. New skills drop every day.</p>
                 <div className="ms-banner__ctas">
                   <button type="button" className="ll-btn ll-btn--md ms-btn-cream" onClick={() => scrollToId('ms-browse')}>
                     Shop all skills<span aria-hidden="true" className="ll-btn__arrow"><ArrowRight size={15} weight="bold" /></span>
@@ -711,10 +710,10 @@ function Marketplace() {
           {pick ? (
             <button type="button" className="ms-promo" onClick={() => setOpen(pick)}>
               <span className="ms-promo__txt">
-                <span className="ms-promo__k">Premium pick</span>
+                <span className="ms-promo__k">{isSkills ? 'Newest skill' : 'Premium pick'}</span>
                 <span className="ms-promo__name">{pick.name}</span>
                 <span className="ms-promo__line">{pick.tagline}</span>
-                <span className="ms-promo__price">{money(pick.price)} <ArrowRight size={14} weight="bold" aria-hidden="true" /></span>
+                <span className="ms-promo__price">{isSkills ? 'Free' : money(pick.price)} <ArrowRight size={14} weight="bold" aria-hidden="true" /></span>
               </span>
               <Cover item={pick} size="sm" />
             </button>
@@ -731,12 +730,23 @@ function Marketplace() {
         </div>
       </section>
 
-      <ul className="mk-wrap ms-trust" aria-label="Why buy here">
-        <li><DownloadSimple size={20} aria-hidden="true" /><span><b>Instant download</b>Your file is ready the moment you check out</span></li>
-        <li><ShieldCheck size={20} aria-hidden="true" /><span><b>Secure checkout</b>Payments handled by Stripe</span></li>
-        <li><EnvelopeSimple size={20} aria-hidden="true" /><span><b>Link by email</b>A backup copy lands in your inbox</span></li>
-        <li><Storefront size={20} aria-hidden="true" /><span><b>Made by Loogo Labs</b>Built and tested in Orlando</span></li>
-      </ul>
+      {isSkills ? (
+        <ul className="mk-wrap ms-trust" aria-label="How it works">
+          <li><Sparkle size={20} aria-hidden="true" /><span><b>Every skill free</b>No checkout, no card, no catch</span></li>
+          <li><EnvelopeSimple size={20} aria-hidden="true" /><span><b>One email unlocks it</b>Plus our monthly newsletter</span></li>
+          <li><CalendarBlank size={20} aria-hidden="true" /><span><b>New skills daily</b>Fresh playbooks added every day</span></li>
+          <li><Storefront size={20} aria-hidden="true" /><span><b>Made by Loogo Labs</b>Built and tested in Orlando</span></li>
+        </ul>
+      ) : (
+        <ul className="mk-wrap ms-trust" aria-label="Why buy here">
+          <li><DownloadSimple size={20} aria-hidden="true" /><span><b>Instant download</b>Your file is ready the moment you check out</span></li>
+          <li><ShieldCheck size={20} aria-hidden="true" /><span><b>Secure checkout</b>Payments handled by Stripe</span></li>
+          <li><EnvelopeSimple size={20} aria-hidden="true" /><span><b>Link by email</b>A backup copy lands in your inbox</span></li>
+          <li><Storefront size={20} aria-hidden="true" /><span><b>Made by Loogo Labs</b>Built and tested in Orlando</span></li>
+        </ul>
+      )}
+
+      <AdSlot slot={AD_SLOTS.marketplaceTop} className="mk-wrap" />
 
       <section className="mk-wrap ms-cats" aria-labelledby="ms-cats-title">
         <h2 id="ms-cats-title" className="ms-h2">Shop by category</h2>
@@ -756,10 +766,10 @@ function Marketplace() {
 
       {isSkills ? (
         <>
-          <Shelf id="ms-free" title="Start free" lede="Claude skills you can unlock today with just your email." items={free} onOpen={setOpen}
-            onSeeAll={() => shop({ price: 'free' })} />
-          <Shelf id="ms-premium" title="Premium Claude skills" lede="Full playbooks for content, ads, sales and launches." items={premium} onOpen={setOpen}
-            onSeeAll={() => shop({ price: 'under10' })} />
+          <Shelf id="ms-free" title="Latest drops" lede="The newest free Claude skills. Unlock any of them with your email." items={fresh} onOpen={setOpen}
+            onSeeAll={() => shop({ sort: 'new', avail: 'now' })} />
+          <Shelf id="ms-soon" title="Dropping soon" lede="Free when they land. Leave your email and we’ll send each one the day it drops." items={upcoming} onOpen={setOpen}
+            onSeeAll={() => shop({ avail: 'soon' })} />
         </>
       ) : (
         <Shelf id="ms-new" title="New arrivals" lede="The latest guides, planners and templates." items={items} onOpen={setOpen}
@@ -778,7 +788,7 @@ function Marketplace() {
             <label className="ms-sort">
               <span>Sort by</span>
               <select value={f.sort} onChange={(e) => set({ sort: e.target.value })}>
-                {SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                {(isSkills ? SKILL_SORTS : SORTS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </select>
               <CaretDown size={13} aria-hidden="true" />
             </label>
@@ -792,7 +802,12 @@ function Marketplace() {
           <div>
             {results.length ? (
               <div className="ms-grid">
-                {results.map((p) => <ProductCard key={p.slug} item={p} onOpen={setOpen} />)}
+                {results.map((p, i) => (
+                  <React.Fragment key={p.slug}>
+                    <ProductCard item={p} onOpen={setOpen} />
+                    {i === 7 && results.length > 10 ? <AdSlot slot={AD_SLOTS.marketplaceFeed} className="ms-ad--grid" /> : null}
+                  </React.Fragment>
+                ))}
               </div>
             ) : (
               <div className="ms-empty">
@@ -816,6 +831,8 @@ function Marketplace() {
         <FilterSheet open={sheet} onClose={closeSheet} f={f} set={set} total={results.length} onClear={clearAll} />
       </section>
 
+      <AdSlot slot={AD_SLOTS.marketplaceBottom} className="mk-wrap" />
+
       <section className="ms-seller ll-forest">
         <div className="mk-wrap ms-seller__in">
           <img src="/character/explain.webp" alt="" className="ms-seller__david" loading="lazy" />
@@ -830,8 +847,8 @@ function Marketplace() {
           </div>
           <ol className="ms-seller__steps">
             <li><span>01</span>Pick a product and see exactly what’s inside</li>
-            <li><span>02</span>{isSkills ? 'Pay once through Stripe, or unlock free with your email' : 'Pay once through Stripe. No subscription'}</li>
-            <li><span>03</span>Download instantly. The link comes by email too</li>
+            <li><span>02</span>{isSkills ? 'Unlock it free with your email' : 'Pay once through Stripe. No subscription'}</li>
+            <li><span>03</span>{isSkills ? 'Download instantly and add it to Claude' : 'Download instantly. The link comes by email too'}</li>
           </ol>
         </div>
       </section>
