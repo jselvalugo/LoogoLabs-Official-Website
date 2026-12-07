@@ -11,6 +11,56 @@
 
 export const posts = [
   {
+    slug: `holiday-visitor-leads-parents-home`,
+    title: `The Holiday Lead Who Flies Home Before Your Quote Arrives`,
+    excerpt: `When a visiting son or daughter asks for the quote, your follow-up chases someone who has left town while the person living with the problem never hears from you.`,
+    tags: `Lead Follow-Up, Intake Questions, Home Service Owners`,
+    content: `Some of the calls you'll take in the last two weeks of December come from people standing in a house that isn't theirs. A son home for the holidays notices the bathroom fan hasn't worked since spring. A daughter sees the gutter over her mother's porch pulling away from the fascia. They call, they're keen, and they want a price before they leave. Then they fly home on the 28th, your quote lands in an inbox two states away, and the person who actually lives with the problem never hears from you at all.
+
+I keep finding these leads when I open home service accounts in January, usually parked in a "quote sent, no reply" column. They look like price shoppers who lost interest. Plenty of them weren't. The quote went to the wrong person.
+
+## Why these quotes go quiet
+
+The visitor noticed the problem, so the visitor made the call. But they're rarely the one who lets you in or picks the day. Once they're home, the fan is out of sight again, and your follow-up texts reach someone juggling their own job and their own house.
+
+Meanwhile the parent may not know anyone called. Or they do know, and they'd rather not have their kids arranging repairs behind their back, and nothing in your quote was written to them. A follow-up sequence built for homeowners asks "Ready to get on the schedule?" of someone who can't answer it.
+
+## Ask one question at first contact
+
+The fix starts with a question most intake scripts and quote forms skip: "Is this for your home, or someone else's?"
+
+If it's someone else's, get a few more things before the call ends:
+
+- the homeowner's name and best number, and whether they'd rather get a call or a text
+- who makes the decision and who pays, which may be two different people
+- the date the caller leaves town
+
+Put all of it on the contact record and tag the lead with something plain, like \`for a relative\`. That tag is what keeps your normal automated follow-up from treating the caller as the customer.
+
+## Book the visit before the departure date
+
+These jobs have a short window. If you can get to the house while the visitor is still in town, the person who spotted the problem and the person who lives with it are standing in the same kitchen when you explain it. Questions get answered right there, and the decision often happens before you're back in the truck.
+
+So treat the departure date as the deadline, not your usual booking lead time. If you're full until after it, say so on the call and offer a short video call with both of them, the homeowner walking you to the problem with a phone. That's an honest substitute for a fan or a sticking door. It isn't for anything on a roof, and you should say which one you're dealing with.
+
+## Same job, two letters
+
+The visitor wants the price and the scope. The homeowner wants to know what you'll do inside their house, how long you'll be there, whether anything needs moving, and who is coming to the door.
+
+Send the quote to both, with the homeowner's version on top. Write it the way you'd explain the job on their front step: what's wrong, what you'll do about it, the day and arrival window, and a number a person answers. Then follow up with the homeowner first, and copy the visitor only if they asked you to.
+
+## Where AI helps, and where it guesses
+
+Rewriting that quote is a good job for an AI writing tool. Give it your standard quote and ask for a short, plain version for someone who has never met you and didn't ask for the visit. Read the result out loud. Cut anything that sounds like a pitch or talks down to the reader, and check that every detail of the job survived the rewrite.
+
+The part it gets wrong is the part this post is about. A website chat assistant or an AI that answers new-lead texts will treat whoever is typing as the homeowner unless you've told it otherwise, and it can book a visit to an address where nobody is expecting you. If you run one, give it the same question and one rule: when the answer is "someone else's home," collect the homeowner's details and hand the lead to a person. A family's decision about a parent's house isn't something to let software settle.
+
+## Add the question before the 20th
+
+This week, open your phone intake script, your quote request form and any assistant that answers new leads, and add "Is this for your home, or someone else's?" with a field for the homeowner's name and number. Then scroll back through the last thirty days of quotes that went quiet and look for a job address that doesn't match the caller's. If you find one, text the person who asked and offer to send a short note straight to the homeowner.
+`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
