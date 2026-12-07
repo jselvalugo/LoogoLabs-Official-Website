@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `test-the-exit-before-ai-tool-signup`,
+    title: `Rehearse Leaving an AI Marketing Tool Before You Sign Up`,
+    excerpt: `The cheapest moment to learn what an AI marketing tool will let you take with you is the free trial, while walking away still costs nothing.`,
+    tags: `Evaluating AI Tools, Data Ownership, Small Business Owners`,
+    content: `The hardest call I take each year is from an owner who has decided to leave a marketing tool and has just found out what stays behind. The contacts come out fine. The notes on each one don't. Two years of text conversations, the tags that said who was a past customer and who was still shopping, the lead source on every record: none of it is in the file they downloaded. And the phone number their customers have been texting for two years belongs to the tool.
+
+Nobody checks this on the way in. January is when a lot of the owners I work with try an all-in-one AI tool that promises to answer leads, write the emails and run the follow-up, and the trial gets spent watching it write. That's the wrong test for the first two weeks. The more useful one is whether you can leave.
+
+## Why the AI part raises the stakes
+
+An old email tool held your list and your newsletters. A tool that runs your follow-up with AI holds far more, because to do the job it has to be fed everything. It has your conversations, the answers your team gave, the instructions you wrote to make it sound like you, and the record of which messages got a reply.
+
+That history is the valuable part. It's what tells you who asked for a quote in March and never booked, and it's what the next tool would need to pick up where this one stopped. If it can only leave as a list of names and phone numbers, you start again with a cold list and no memory.
+
+## Run the exit during the trial
+
+Before the trial ends, put some real records in and then try to get them out. Ten or twenty contacts is enough to see what an export actually contains.
+
+- **Export the contacts.** Open the file and check that every field you rely on made it: tags, lead source, notes, the date they first got in touch, and whether they've opted out of texts. The opt-out column matters most. Lose it, and the next tool will text people who asked you to stop.
+- **Try to export the conversations.** Texts, emails and chat transcripts, with dates, tied to the right contact. Some tools let you read these on screen but give you no way to take them with you. Find out which kind you're trialing.
+- **Keep the instructions you wrote.** The voice notes, the list of things it must never promise, the answers to your common questions. Keep a copy in a document you own, and update it whenever you change the tool's settings.
+- **Ask who owns the phone number.** If the tool hands you a new number for texts and calls, ask in writing whether you can move that number to another provider if you cancel, and what that costs. If the answer is no, think hard before you paint it on the truck.
+- **Check where the email comes from.** Sending from your own domain, set up in a domain account you control, means your sending reputation travels with you. Sending from the tool's shared address means it stays behind.
+
+None of this takes long. One afternoon in the second week of a trial covers it.
+
+## Hand the export to an assistant, not the contract
+
+Reading that file against your own habits is where an assistant pulls its weight. Paste in the column headers from the export, add a few lines on how you actually use your contact records, and ask what's missing. It's quick to notice that there's no opt-out column, or that the notes came out blank. It can also turn your worries into short questions for the sales rep, worded so the answers come back as yes or no instead of a link to a help page.
+
+The assistant has no way of knowing what your agreement says about the phone number, or what the company does with your data after you cancel. Don't ask a chatbot to guess at terms it hasn't read. Get those answers from the company, in an email you can find again.
+
+## What a straight answer sounds like
+
+A tool worth committing to lets you export everything yourself, without opening a support ticket. It includes conversation history with dates, tells you plainly whether the number is yours, and has no exit fee buried in the terms. A rep who says nobody has ever wanted to leave hasn't answered the question.
+
+Plenty of decent tools fail one of these checks, and you might still choose one. That's a reasonable call, as long as you make it knowing the cost. If the history can't come out, export your contacts on the first of every month and save the file yourself. Then the worst case is a month of lost notes, not two years.
+
+## Open the file you already have
+
+If you're already using a tool like this, you don't need a trial to run the check. Export your contacts this week and open the file. Look for three columns: tags, lead source and text opt-out. If any of them is missing, email the company, ask how to get it out, and keep the reply.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
