@@ -11,6 +11,54 @@
 
 export const posts = [
   {
+    slug: `gift-card-recipients-new-customers`,
+    title: `The Gift Card Recipient Is a New Customer Nobody Wrote Down`,
+    excerpt: `A holiday gift card puts a new client in your chair in January, and if your records only hold the buyer's name, that first visit is likely to be the last.`,
+    tags: `Lead Follow-Up, Gift Cards, Day Spas & Salons`,
+    content: `Every gift card you sell this month is two customers, and your records will probably keep only one of them. The buyer pays, gets a receipt and lands in your contact list. The person who opens the envelope on Christmas morning doesn't exist anywhere in your system until they walk in one day in January, read out a card number and get a massage they didn't pay for.
+
+That visit gets treated as a way of paying. The front desk checks the balance, books the slot, and once the card is used up the recipient leaves with nothing that would bring them back. Nothing marks them as new. No follow-up fires, because as far as the system knows, a card was redeemed and that's all.
+
+When I go through a spa's or salon's January bookings, the gift card visits are nearly always the thinnest records in the book: a card number, a time, no notes, often no phone number.
+
+## Someone already recommended you to them
+
+Think about how this person arrived. Someone who knows them well decided they'd like you, then paid for the first visit. You spent nothing to find them. If you sell 60 cards between now and Christmas Eve and most come back in the first few months of next year, that's dozens of first visits with no ad spend behind any of them.
+
+The catch is timing. What the person at the counter asks, what your order page asks, and what your booking system records all need settling before the rush. Once you're selling ten cards on a Saturday afternoon, nobody is changing the checkout.
+
+## Ask one question at the sale
+
+Add one question wherever a card is sold, at the counter and on your online order page: "Who's it for?" A first name is enough. Save it on the buyer's record next to the card number, and tag the buyer \`gift buyer\`.
+
+Don't push for the recipient's phone number or email. The buyer can't agree to messages on someone else's behalf, and a text from a business they've never heard of, arriving before they've even opened the gift, is an odd start. The first name and the card number are enough to recognize the recipient when they book.
+
+## Make the first visit look like a first visit
+
+When someone books with a gift card, whoever takes the booking checks whether they're already a client. If not, create them as a new contact, tag them \`gift first visit\`, and note who gave the card. Everything else hangs on that one tag.
+
+At the visit, ask what you'd ask any new client: can we text you about appointments and the occasional offer? Some will say no, and that's the end of it. The ones who say yes are new names on your list that you didn't pay to get.
+
+For those, set up a short follow-up. I keep it to two messages:
+
+- The day after the visit, a thank-you from the person who did the treatment, by first name, with one line about what they noticed or would suggest next time.
+- About three weeks later, a reason to come back that fits what they had: the matching treatment, a slot on the same weekday, or a first-booking offer if you already use one.
+
+Then stop. Someone who lets two messages go unanswered has told you what you need to know.
+
+## What to hand the AI, and what to keep
+
+AI is good at the wording here. Give it your service menu and ask for the thank-you and the come-back message for each treatment, in the plain way your staff actually talk, and you'll have a full set in an afternoon. It can also rework the "Who's it for?" line on your order page so it reads as a kindness, not a form field.
+
+It can't write the line that makes the thank-you worth reading. "Your left shoulder was much tighter than your right, so ask for the longer deep tissue next time" comes from the therapist who was in the room. A tool guessing at that line produces exactly the generic note a new client deletes. Have the draft leave that line blank, and have the therapist fill it in before it goes out, or send it without one.
+
+It also can't tell you whether any of this paid off. In March, count your \`gift first visit\` contacts and how many of them booked and paid for a second visit. That count comes from your booking records, and it's the only number here worth arguing about.
+
+## Buy a card from yourself before Saturday
+
+Today, buy one of your own gift cards, once at the counter and once on your website. If nothing along the way asks who it's for, add that question and the \`gift buyer\` tag before the weekend's sales start.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
