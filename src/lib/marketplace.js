@@ -292,16 +292,26 @@ export const SKILLS = [
     name: 'Client Report & Proposal Pro',
     category: 'Agency',
     tier: 'free',
-    added: '2026-11-04',
+    added: '2026-12-08',
     leadMagnet: true,
-    soon: true,
-    eta: 'March 2027',
     icon: 'FileText',
-    tagline: 'Win the deal, then prove the results, in half the time.',
+    tagline: 'Proposals that win the retainer and reports clients actually read, in half the time.',
     description:
-      'For agencies, consultants and freelancers. Claude turns discovery-call notes into a polished proposal with scope, timeline and three pricing tiers, and turns each month’s numbers into a client-ready report: wins, insights and next month’s plan in plain English, plus a summary email.',
-    outputs: ['Proposal with Good / Better / Best pricing', 'Monthly client report and narrative', 'Executive summary email', 'Reusable branded templates'],
-    prompt: 'Turn these call notes into a proposal for a three-month social media retainer.',
+      'Proposals and monthly reports eat the hours you can’t bill, and clients still skim past the dashboard. Give Claude your call notes or your numbers: it writes a proposal that opens with the client’s own problem, with scope, timeline and Good / Better / Best options, and a plain-English report with a three-line headline, a scorecard, wins, misses and next month’s plan. It also builds year-end reviews and renewal proposals, right on time for Q1 renewals.',
+    outputs: [
+      'Proposal with scope, timeline and Good / Better / Best options',
+      'Monthly client report with a three-line headline and scorecard',
+      'Year-end review and renewal proposal',
+      'Ready-to-send follow-up and summary emails',
+      'Open questions list, so nothing is invented',
+    ],
+    inside: [
+      'Step-by-step instructions for proposals, reports and renewals',
+      'Proposal template with a Good / Better / Best table',
+      'Report template with scorecard and summary email',
+      'A worked example for an Orlando HVAC client',
+    ],
+    prompt: 'Here are November’s Google Ads numbers for our HVAC client. Write the monthly report and the email to send with it.',
   },
 ];
 
