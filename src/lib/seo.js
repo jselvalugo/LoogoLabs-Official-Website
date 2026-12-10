@@ -43,7 +43,7 @@ export const SITE = {
     countryName: 'United States',
   },
   logo: '/logo.png',
-  ogImage: '/og-image-2026.jpg',
+  ogImage: '/og-image-loogo-labs.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 628,
   blogImage: '/og-image-blog.jpg',
