@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WW7DKRRH');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Build: Build Your First Landing Page with Claude | Loogo Labs</title>
 <meta name="description" content="What could you build if you knew how to use AI? Learn by building your first landing page with Claude, live. January 7, 7 PM EST. Seats are $29.">
@@ -160,6 +168,8 @@ input,textarea{font-size:16px}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW7DKRRH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 <div class="wrap">
 
 <header>
@@ -355,7 +365,34 @@ input,textarea{font-size:16px}
 <script>
 (function () {
   var STRIPE_SEAT_URL = 'https://buy.stripe.com/5kQ9AM6zueNmeNZeSUa3u0f';
-  document.querySelectorAll('.js-buy').forEach(function (a) { a.href = STRIPE_SEAT_URL; });
+  var LIVE = ['www.loogolabs.com', 'loogolabs.com'].indexOf(location.hostname) !== -1;
+  function dl(event, params) {
+    if (!LIVE) return;
+    try { window.dataLayer = window.dataLayer || []; var o = { event: event }; for (var k in params) o[k] = params[k]; window.dataLayer.push(o); } catch (e) {}
+  }
+  // UTM tags: the first tagged landing in this visit wins and is kept for the
+  // whole visit, then passed to Stripe so it comes back on the thank-you page.
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var utm = {};
+  try {
+    var qs = new URLSearchParams(location.search);
+    UTM_KEYS.forEach(function (k) { var v = qs.get(k); if (v) utm[k] = v.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 150); });
+    if (Object.keys(utm).length) sessionStorage.setItem('live_utm', JSON.stringify(utm));
+    else utm = JSON.parse(sessionStorage.getItem('live_utm') || '{}');
+  } catch (e) {}
+  var buyUrl = STRIPE_SEAT_URL;
+  var pairs = Object.keys(utm).map(function (k) { return k + '=' + encodeURIComponent(utm[k]); });
+  var ref = [utm.utm_source || 'direct', utm.utm_medium || 'none', utm.utm_campaign || 'none'].join('__').slice(0, 200);
+  pairs.push('client_reference_id=' + encodeURIComponent(ref));
+  buyUrl += '?' + pairs.join('&');
+  var ITEM = { item_id: 'live_build_2027_01_07', item_name: 'Live Build Seat: Build Your First Landing Page with Claude', item_category: 'live_build', price: 29, quantity: 1 };
+  document.querySelectorAll('.js-buy').forEach(function (a) {
+    a.href = buyUrl;
+    a.addEventListener('click', function () {
+      dl('ecommerce_clear', { ecommerce: null });
+      dl('begin_checkout', { ecommerce: { currency: 'USD', value: 29, items: [ITEM] } });
+    });
+  });
 
   var TOPICS = {
     en: {
@@ -517,11 +554,12 @@ input,textarea{font-size:16px}
         full_name: name, email: email, phone: form.phone.value.trim(),
         source: 'live_build_idea',
         notes: 'Live build idea (' + current + '): ' + idea.slice(0, 4000),
-        attribution: { landing_page: location.pathname, referrer: document.referrer || '' }
+        attribution: Object.assign({ landing_page: location.pathname, referrer: document.referrer || '' }, utm)
       })
     }).then(function (res) {
       if (!res.ok) throw new Error('failed');
       form.reset();
+      dl('generate_lead', { lead_source: 'live_build_idea' });
       status.textContent = m.ok;
     }).catch(function () { status.textContent = m.fail; })
       .finally(function () { button.disabled = false; });

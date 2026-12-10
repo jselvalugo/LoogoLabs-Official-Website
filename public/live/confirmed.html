@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WW7DKRRH');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're in: January 7 Live Build | Loogo Labs</title>
 <meta name="robots" content="noindex, nofollow">
@@ -113,6 +121,8 @@ input,textarea{font-size:16px}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW7DKRRH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 <div class="wrap">
 <header>
 <a href="https://www.loogolabs.com" aria-label="Loogo Labs home"><img src="/logo-horizontal.svg" alt="Loogo Labs" width="148" height="38"></a>
@@ -177,6 +187,18 @@ input,textarea{font-size:16px}
   var params = new URLSearchParams(location.search);
   var sid = params.get('session_id') || '';
   if (sid.indexOf('cs_live_') !== 0) return;
+  // GA4 purchase, once per checkout session. Stripe appends the UTM tags from
+  // the payment link to this URL, so they ride along with the event.
+  try {
+    if (['www.loogolabs.com', 'loogolabs.com'].indexOf(location.hostname) !== -1 && !sessionStorage.getItem('live_purchase_' + sid)) {
+      var ev = { event: 'purchase', ecommerce: { transaction_id: sid, currency: 'USD', value: 29, items: [{ item_id: 'live_build_2027_01_07', item_name: 'Live Build Seat: Build Your First Landing Page with Claude', item_category: 'live_build', price: 29, quantity: 1 }] } };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = params.get(k); if (v) ev[k] = v; });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'ecommerce_clear', ecommerce: null });
+      window.dataLayer.push(ev);
+      sessionStorage.setItem('live_purchase_' + sid, '1');
+    }
+  } catch (e) {}
   var MEET = 'https://meet.google.com/rwn-qcat-bbg';
   document.getElementById('meet').style.display = 'flex';
   document.getElementById('cal').style.display = 'flex';
