@@ -97,6 +97,7 @@ html,body{overflow-x:hidden}
 .asks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .asks li{font-size:20px;font-weight:600;line-height:1.3;padding-left:18px;position:relative}
 .asks li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--amber);transform:rotate(45deg)}
+.lang{font:inherit;font-weight:700;font-size:15px;min-width:44px;min-height:44px;border:1.5px solid var(--forest);background:var(--cream);color:var(--forest);border-radius:999px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -104,158 +105,163 @@ html,body{overflow-x:hidden}
 
 <header>
 <a href="https://www.loogolabs.com" aria-label="Loogo Labs home"><img src="/logo-horizontal.svg" alt="Loogo Labs" width="148" height="38"></a>
-<a class="btn btn-sm js-buy" href="#seat">Get a seat</a>
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" class="lang" id="lang-toggle" aria-label="Ver en español">ES</button>
+<a class="btn btn-sm js-buy" href="#seat" data-i18n="nav_cta">Get a seat</a>
+</div>
 </header>
 
 <main>
-<section style="padding-top:36px;padding-bottom:28px;gap:18px">
-<h1>What could you build if you knew how to use AI? <span class="accent">Find out live.</span></h1>
+<section style="padding-top:36px;padding-bottom:22px;gap:18px">
+<h1 data-i18n="h1">What could you build if you knew how to use AI? <span class="accent">Find out live.</span></h1>
 <ul class="asks">
-<li>Curious about AI, but not sure where to start?</li>
-<li>Tired of tutorials that never turn into anything real?</li>
-<li>Ever thought about starting something of your own online, but didn't know the first step?</li>
+<li data-i18n="ask1">Curious about AI, but not sure where to start?</li>
+<li data-i18n="ask2">Tired of scrolling AI videos that never turn into anything real?</li>
+<li data-i18n="ask3">Ever thought about starting something of your own online, but didn't know the first step?</li>
 </ul>
-<p class="lead">It all starts with one skill: knowing how to build with AI. In one live hour you learn to work with Claude by building your first landing page, step by step. You leave with a real skill, a live page you made yourself, and maybe the first piece of something bigger.</p>
-<a class="btn js-buy" href="#seat">Save my seat · $29</a>
-<div class="trust"><span>7-day money-back guarantee</span><span>Secure checkout by Stripe</span><span>Thu, Jan 7 · 7 PM AST</span></div>
+<p class="lead" data-i18n="lead">It all starts with one skill: knowing how to build with AI. In one live hour you build your first landing page with Claude, step by step, next to other people who are just getting started too. You leave with a real skill, a live page with your name on it, and the first piece of something bigger.</p>
+<a class="btn js-buy" href="#seat" data-i18n="cta_main">Save my seat · $29</a>
+<div class="trust"><span data-i18n="trust1">7-day money-back guarantee</span><span data-i18n="trust2">Secure checkout by Stripe</span><span data-i18n="trust3">Thu, Jan 7 · 7 PM AST</span></div>
 </section>
 
-<div class="tape" role="img" aria-label="Topics we cover: Your first landing page, Claude skills from scratch, Your own AI assistant, One video into ten posts, 30 days of content, Prompting that works, Documents and proposals, Your own tracker, Your first digital product, Research anything fast, Your own dashboard, Attendees&#39; choice, AI, Marketing, How-to&#39;s, Build together in community"><div class="tape-track" aria-hidden="true"><ul><li>Your first landing page</li><li>Claude skills from scratch</li><li>Your own AI assistant</li><li>One video into ten posts</li><li>30 days of content</li><li>Prompting that works</li><li>AI</li><li>Marketing</li><li>How-to's</li><li>Build together in community</li><li>Documents and proposals</li><li>Your own tracker</li><li>Your first digital product</li><li>Research anything fast</li><li>Your own dashboard</li><li>Attendees' choice</li></ul><ul><li>Your first landing page</li><li>Claude skills from scratch</li><li>Your own AI assistant</li><li>One video into ten posts</li><li>30 days of content</li><li>Prompting that works</li><li>AI</li><li>Marketing</li><li>How-to's</li><li>Build together in community</li><li>Documents and proposals</li><li>Your own tracker</li><li>Your first digital product</li><li>Research anything fast</li><li>Your own dashboard</li><li>Attendees' choice</li></ul></div></div>
+<div class="tape" id="tape1" role="img" aria-label="Topics we cover"><div class="tape-track" aria-hidden="true"></div></div>
+
 <div class="details" id="details">
-<h2>Event details</h2>
-<div class="drow"><b>What</b><span>Build Your First Landing Page with Claude</span></div>
-<div class="drow"><b>For</b><span>Anyone learning AI skills. No coding or business needed.</span></div>
-<div class="drow"><b>When</b><span>Thursday, January 7, 2027<br>7:00 to 8:00 PM AST (Puerto Rico)<br>6:00 to 7:00 PM ET</span></div>
-<div class="drow"><b>Where</b><span>Live on Google Meet. Your private link is emailed after checkout.</span></div>
-<div class="drow"><b>Host</b><span>David Selva, founder of Loogo Labs</span></div>
-<div class="drow"><b>Language</b><span>Built in English, Q&amp;A in English y español</span></div>
-<div class="drow"><b>Price</b><span>$29 per seat, one-time</span></div>
-<div class="drow"><b>Guarantee</b><span>Full refund within 7 days after the session if it wasn't worth it to you</span></div>
+<h2 data-i18n="det_h">Event details</h2>
+<div class="drow"><b data-i18n="det_what_k">What</b><span data-i18n="det_what">Build Your First Landing Page with Claude</span></div>
+<div class="drow"><b data-i18n="det_for_k">For</b><span data-i18n="det_for">Students and young adults learning AI. No coding, no experience, no business needed.</span></div>
+<div class="drow"><b data-i18n="det_when_k">When</b><span data-i18n="det_when">Thursday, January 7, 2027<br>7:00 to 8:00 PM AST (Puerto Rico)<br>6:00 to 7:00 PM ET</span></div>
+<div class="drow"><b data-i18n="det_where_k">Where</b><span data-i18n="det_where">Live on Google Meet. Your private link arrives after checkout.</span></div>
+<div class="drow"><b data-i18n="det_host_k">Host</b><span data-i18n="det_host">David Selva, founder of Loogo Labs</span></div>
+<div class="drow"><b data-i18n="det_lang_k">Language</b><span data-i18n="det_lang">Built in English, Q&amp;A in English or Spanish</span></div>
+<div class="drow"><b data-i18n="det_price_k">Price</b><span data-i18n="det_price">$29 per seat, one-time</span></div>
+<div class="drow"><b data-i18n="det_guar_k">Guarantee</b><span data-i18n="det_guar">Full refund within 7 days after the session if it wasn't worth it to you</span></div>
 </div>
 
 <section style="padding-top:44px">
-<h2>Sound familiar?</h2>
-<p class="rule">You've watched hours of AI videos and still haven't built anything.</p>
-<p class="rule">Every week there's a new tool, and you don't know where to start.</p>
-<p class="rule">You worry that everyone else is learning AI faster than you.</p>
-<p>Tutorials give you ideas. They don't give you skills. Skills come from building.</p>
+<h2 data-i18n="real_h">Real talk.</h2>
+<p class="rule" data-i18n="real1">Everyone says AI is the future. Almost nobody shows you how to actually use it.</p>
+<p class="rule" data-i18n="real2">School isn't teaching this yet. By the time it does, the people who started early will be way ahead.</p>
+<p class="rule" data-i18n="real3">You don't need to be a coder or a genius. You need someone to build with you the first time.</p>
+<p style="font-size:24px;font-weight:600;line-height:1.25" data-i18n="real4">The people who start now are the ones who <span class="accent">create the opportunities later.</span></p>
 </section>
 
 <div class="panel" style="margin-top:36px">
-<h2 style="font-size:30px">Now picture January 8.</h2>
-<p class="muted">You open Claude and know exactly what to ask. You've built a real page from a blank chat, you know how to fix it when something looks off, and you have the prompts to do it again for anything you want. You learned it in one evening, live, alongside other people picking up the same skill.</p>
+<h2 style="font-size:30px" data-i18n="pic_h">Now picture January 8.</h2>
+<p class="muted" data-i18n="pic_p">You wake up with a page that's live on the internet, and you built it. You know how to brief AI, build with it and fix what it makes. And you're already thinking about what's next: a portfolio, a side project, maybe your own little online business. That's what one evening can start.</p>
 </div>
 
 <section style="padding-top:44px">
-<h2>What we build together</h2>
+<h2 data-i18n="ag_h">What we build together</h2>
 <div class="list">
-<div><p class="date">0:00</p><p class="topic">Welcome and a look at the finished page</p></div>
-<div><p class="date">0:12</p><p class="topic">How to brief Claude: it interviews you and writes your page</p></div>
-<div><p class="date">0:22</p><p class="topic">Claude turns it into a mobile-first page</p></div>
-<div><p class="date">0:32</p><p class="topic">Your photos, colors and links</p></div>
-<div><p class="date">0:42</p><p class="topic">Live phone test and fixes</p></div>
-<div><p class="date">0:50</p><p class="topic">Q&amp;A in English y español</p></div>
+<div><p class="date">0:00</p><p class="topic" data-i18n="ag1">Welcome and a look at the finished page</p></div>
+<div><p class="date">0:12</p><p class="topic" data-i18n="ag2">How to brief Claude: it interviews you and writes your page</p></div>
+<div><p class="date">0:22</p><p class="topic" data-i18n="ag3">Claude turns it into a mobile-first page</p></div>
+<div><p class="date">0:32</p><p class="topic" data-i18n="ag4">Your photos, colors and links</p></div>
+<div><p class="date">0:42</p><p class="topic" data-i18n="ag5">Live phone test and fixes</p></div>
+<div><p class="date">0:50</p><p class="topic" data-i18n="ag6">Q&amp;A in English or Spanish</p></div>
 </div>
 </section>
 
 <section style="padding-top:44px">
-<h2>You walk away with</h2>
+<h2 data-i18n="get_h">You walk away with</h2>
 <ul class="ticks">
-<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Your first landing page, live</b> with a link you can share that night</span></li>
-<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A skill you keep:</b> how to brief Claude, build with it and fix what it makes</span></li>
-<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>The two prompts we use,</b> emailed within 24 hours so you can build again on your own</span></li>
-<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Live answers</b> to your own questions, in English or Spanish</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="get1"><b>Your first page, live on the internet,</b> with a link to share that night</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="get2"><b>A skill you keep:</b> how to brief Claude, build with it and fix what it makes</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="get3"><b>The two prompts we use,</b> emailed within 24 hours so you can build again on your own</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="get4"><b>Live answers</b> to your questions, in English or Spanish</span></li>
 </ul>
 </section>
 
 <section style="padding-top:44px">
-<h2>What to bring</h2>
-<p class="rule">A laptop and a Claude account (a paid plan is recommended)</p>
-<p class="rule">An idea for your page: you, a side project, a portfolio or a cause</p>
-<p>A photo or two and any links you want on it</p>
+<h2 data-i18n="bring_h">What to bring</h2>
+<p class="rule" data-i18n="bring1">A laptop and a Claude account (a paid plan is recommended)</p>
+<p class="rule" data-i18n="bring2">An idea for your page: you, a side project, a portfolio, a cause or the business you're dreaming about</p>
+<p data-i18n="bring3">A photo or two and any links you want on it</p>
 </section>
 
 <section style="padding-top:44px">
-<h2>Your host</h2>
+<h2 data-i18n="host_h">Your host</h2>
 <div class="host">
 <img src="/founder-david-selva.jpg" alt="David Selva" width="96" height="96">
-<div><h3>David Selva</h3><p class="muted" style="font-size:17px">CEO &amp; Founder, Loogo Labs LLC</p></div>
+<div><h3>David Selva</h3><p class="muted" style="font-size:17px" data-i18n="host_role">CEO &amp; Founder, Loogo Labs LLC</p></div>
 </div>
-<p class="muted">David runs Loogo Labs, an AI, marketing and automation company in Orlando and Puerto Rico. He holds a business degree in marketing from the University of Puerto Rico and builds with AI for real clients, so you learn from someone who does the work, not someone reading slides.</p>
+<p class="muted" data-i18n="host_p">David started Loogo Labs, an AI, marketing and automation company in Orlando and Puerto Rico. He builds with AI for real clients, so you learn what actually works, not theory from a slideshow.</p>
 </section>
 
 <section class="proof" style="padding-top:40px">
-<h2>What clients say about Loogo Labs</h2>
+<h2 data-i18n="proof_h">What clients say about Loogo Labs</h2>
 <img src="/testimonial-sally-butler.png" alt="5-star Facebook recommendation from Sally Butler for Loogo Labs" width="1388" height="576">
 <img src="/testimonial-kristin-pitts.png" alt="5-star Facebook recommendation from Kristin Pitts for Loogo Labs" width="1390" height="458">
 </section>
 
 <div class="guarantee">
-<div class="seal" aria-hidden="true"><b>7</b><span>Day</span><span>Guarantee</span></div>
-<h2 style="font-size:30px">Try it with zero risk</h2>
-<p class="muted">Show up, build with us, and if you don't feel the session was worth your $29, email david@loogolabs.com within 7 days after the live build. You get a full refund. No forms, no questions.</p>
+<div class="seal" aria-hidden="true"><b>7</b><span data-i18n="seal1">Day</span><span data-i18n="seal2">Guarantee</span></div>
+<h2 style="font-size:30px" data-i18n="guar_h">Zero risk. Seriously.</h2>
+<p class="muted" data-i18n="guar_p">Show up, build with us, and if you don't feel it was worth your $29, email david@loogolabs.com within 7 days after the session. You get every dollar back. No forms, no questions.</p>
 </div>
 
 <section id="seat" style="padding-top:40px;gap:16px">
 <div class="offer">
-<h2 style="font-size:32px;font-weight:600">Your seat for January 7</h2>
+<h2 style="font-size:32px;font-weight:600" data-i18n="offer_h">Your seat for January 7</h2>
 <ul>
-<li>One 60-minute live build on Google Meet</li>
-<li>Your first landing page, live by the end of the session</li>
-<li>A real AI skill you can use again</li>
-<li>The two prompts we use, sent within 24 hours</li>
-<li>Live Q&amp;A in English and Spanish</li>
-<li>7-day money-back guarantee</li>
+<li data-i18n="off1">One 60-minute live build on Google Meet</li>
+<li data-i18n="off2">Your first page, live by the end of the session</li>
+<li data-i18n="off3">A real AI skill you can use again and again</li>
+<li data-i18n="off4">The two prompts we use, sent within 24 hours</li>
+<li data-i18n="off5">Live Q&amp;A in English or Spanish</li>
+<li data-i18n="off6">7-day money-back guarantee</li>
 </ul>
 <div style="border-top:1px solid rgba(255,255,248,0.12);padding-top:14px">
-<p class="price">$29<small> one-time</small></p>
+<p class="price">$29<small data-i18n="price_note"> one-time</small></p>
 </div>
-<a class="btn btn-light js-buy" href="#seat">Save my seat now</a>
-<p style="font-size:15px;color:var(--linen);text-align:center">Secure checkout by Stripe · Calendar invite and Meet link after checkout</p>
+<a class="btn btn-light js-buy" href="#seat" data-i18n="cta_offer">I'm in. Save my seat</a>
+<p style="font-size:15px;color:var(--linen);text-align:center" data-i18n="offer_note">Secure checkout by Stripe · Calendar invite and Meet link right after checkout</p>
 </div>
 </section>
 
 <section class="faq" style="padding-top:44px;gap:12px">
-<h2>Questions</h2>
-<div class="rule"><h3>Who is this for?</h3><p class="muted">Anyone who wants to learn AI by doing: students, career changers, freelancers, creators and the curious. You don't need a business.</p></div>
-<div class="rule"><h3>Do I need to know how to code?</h3><p class="muted">No. We start from zero and explain every step. If you can write a text message, you can do this.</p></div>
-<div class="rule"><h3>What tools do I need?</h3><p class="muted">Only Claude. No website builder, no plugins, no other subscriptions.</p></div>
-<div class="rule"><h3>Do I need a paid Claude plan?</h3><p class="muted">It's recommended, so you don't hit usage limits in the middle of the build.</p></div>
-<div class="rule"><h3>How do I join?</h3><p class="muted">Right after checkout you can add the session to your calendar, and your Google Meet link arrives by email.</p></div>
-<div class="rule"><h3>What if it's not for me?</h3><p class="muted">Email david@loogolabs.com within 7 days after the session and we refund your $29 in full.</p></div>
-<div><h3>Is it in Spanish?</h3><p class="muted">We build in English and answer questions in English or Spanish.</p></div>
+<h2 data-i18n="faq_h">Questions</h2>
+<div class="rule"><h3 data-i18n="q1">Who is this for?</h3><p class="muted" data-i18n="a1">Students and young adults who want to learn AI by doing it. If you're curious, you belong here. No business or experience needed.</p></div>
+<div class="rule"><h3 data-i18n="q2">Do I need to know how to code?</h3><p class="muted" data-i18n="a2">No. We start from zero and explain every step. If you can send a text message, you can do this.</p></div>
+<div class="rule"><h3 data-i18n="q3">What tools do I need?</h3><p class="muted" data-i18n="a3">Only Claude. No website builder, no plugins, no other subscriptions.</p></div>
+<div class="rule"><h3 data-i18n="q4">Do I need a paid Claude plan?</h3><p class="muted" data-i18n="a4">It's recommended, so you don't hit usage limits in the middle of the build.</p></div>
+<div class="rule"><h3 data-i18n="q5">How do I join?</h3><p class="muted" data-i18n="a5">Right after checkout you get your Google Meet link and a button to add the session to your calendar.</p></div>
+<div class="rule"><h3 data-i18n="q6">What if it's not for me?</h3><p class="muted" data-i18n="a6">Email david@loogolabs.com within 7 days after the session and we refund your $29 in full.</p></div>
+<div><h3 data-i18n="q7">Is it in Spanish?</h3><p class="muted" data-i18n="a7">We build in English and answer questions in English or Spanish. You can read this page in Spanish with the ES button at the top.</p></div>
 </section>
 
 <div class="panel" style="margin-top:40px;text-align:center;gap:16px">
-<h2 style="font-size:32px;line-height:1.12">January 8 comes either way. <span class="accent">Wake up with a new skill.</span></h2>
-<a class="btn js-buy" href="#seat">Save my seat · $29</a>
-<p class="small">Backed by our 7-day money-back guarantee</p>
+<h2 style="font-size:32px;line-height:1.12" data-i18n="final_h">January 8 comes either way. <span class="accent">Start something.</span></h2>
+<a class="btn js-buy" href="#seat" data-i18n="cta_final">Save my seat · $29</a>
+<p class="small" data-i18n="final_note">Backed by our 7-day money-back guarantee</p>
 </div>
 
-<div class="tape tape--reverse" role="img" aria-label="Topics we cover: AI, Marketing, How-to&#39;s, Build together in community, Claude, Prompting, Automation, Content creation, Research, Live Q&amp;A, English y español, Your first landing page, Claude skills from scratch, Your own AI assistant, One video into ten posts"><div class="tape-track" aria-hidden="true"><ul><li>AI</li><li>Marketing</li><li>How-to's</li><li>Build together in community</li><li>Claude</li><li>Prompting</li><li>Automation</li><li>Content creation</li><li>Research</li><li>Live Q&amp;A</li><li>English y español</li><li>Your first landing page</li><li>Claude skills from scratch</li><li>Your own AI assistant</li><li>One video into ten posts</li><li>30 days of content</li><li>Prompting that works</li><li>Documents and proposals</li><li>Your own tracker</li><li>Your first digital product</li><li>Research anything fast</li><li>Your own dashboard</li><li>Attendees' choice</li></ul><ul><li>AI</li><li>Marketing</li><li>How-to's</li><li>Build together in community</li><li>Claude</li><li>Prompting</li><li>Automation</li><li>Content creation</li><li>Research</li><li>Live Q&amp;A</li><li>English y español</li><li>Your first landing page</li><li>Claude skills from scratch</li><li>Your own AI assistant</li><li>One video into ten posts</li><li>30 days of content</li><li>Prompting that works</li><li>Documents and proposals</li><li>Your own tracker</li><li>Your first digital product</li><li>Research anything fast</li><li>Your own dashboard</li><li>Attendees' choice</li></ul></div></div>
-<section style="padding-top:44px">
-<h2>Next live builds</h2>
+<div class="tape tape--reverse" id="tape2" role="img" aria-label="Topics we cover"><div class="tape-track" aria-hidden="true"></div></div>
+
+<section style="padding-top:28px">
+<h2 data-i18n="next_h">Next live builds</h2>
 <div class="list">
-<div><p class="date">JAN 21 · 7 PM AST</p><p class="topic">Your first Claude skill, built from scratch</p></div>
-<div><p class="date">FEB 4 · 7 PM AST</p><p class="topic">Build your own AI assistant with Claude Projects</p></div>
-<div><p class="date">FEB 18 · 7 PM AST</p><p class="topic">Turn one video into ten posts with Claude</p></div>
+<div><p class="date" data-i18n="n1d">JAN 21 · 7 PM AST</p><p class="topic" data-i18n="n1">Your first Claude skill, built from scratch</p></div>
+<div><p class="date" data-i18n="n2d">FEB 4 · 7 PM AST</p><p class="topic" data-i18n="n2">Build your own AI assistant with Claude Projects</p></div>
+<div><p class="date" data-i18n="n3d">FEB 18 · 7 PM AST</p><p class="topic" data-i18n="n3">Turn one video into ten posts with Claude</p></div>
 </div>
-<p class="muted">Each session is $29. Seats open two weeks before.</p>
+<p class="muted" data-i18n="next_note">Each session is $29. Seats open two weeks before.</p>
 </section>
 
 <section id="idea" style="padding-top:48px">
-<h2>Have an idea? <span class="accent">Let's build it together.</span></h2>
-<p class="muted">Tell us what you want to learn to build with AI. The best ideas become live builds, and we'll reach out to you first.</p>
+<h2 data-i18n="idea_h">Got an idea? <span class="accent">Let's build it together.</span></h2>
+<p class="muted" data-i18n="idea_p">Tell us what you want to learn to build with AI. The best ideas become live builds, and we'll reach out to you first.</p>
 <form id="idea-form" novalidate>
-<label for="idea-name">Name</label>
-<input id="idea-name" name="full_name" type="text" autocomplete="name" placeholder="Your name" required>
-<label for="idea-phone">Phone</label>
+<label for="idea-name" data-i18n="f_name">Name</label>
+<input id="idea-name" name="full_name" type="text" autocomplete="name" placeholder="Your name" data-i18n-ph="f_name_ph" required>
+<label for="idea-phone" data-i18n="f_phone">Phone</label>
 <input id="idea-phone" name="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000">
-<label for="idea-email">Email</label>
-<input id="idea-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
-<label for="idea-text">Your idea</label>
-<textarea id="idea-text" name="idea" rows="4" placeholder="Example: an AI assistant that plans my week" required></textarea>
-<button class="btn" type="submit" style="margin-top:4px">Send my idea</button>
+<label for="idea-email" data-i18n="f_email">Email</label>
+<input id="idea-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" data-i18n-ph="f_email_ph" required>
+<label for="idea-text" data-i18n="f_idea">Your idea</label>
+<textarea id="idea-text" name="idea" rows="4" placeholder="Example: an AI assistant that plans my week" data-i18n-ph="f_idea_ph" required></textarea>
+<button class="btn" type="submit" style="margin-top:4px" data-i18n="f_send">Send my idea</button>
 <p class="status" id="idea-status" role="status" aria-live="polite"></p>
 </form>
 </section>
@@ -265,62 +271,190 @@ html,body{overflow-x:hidden}
 <footer>
 <div class="wrap">
 <img src="/logo-horizontal-cream.svg" alt="Loogo Labs" width="156" height="40">
-<span>Live builds by Loogo Labs LLC · Orlando and Puerto Rico</span>
-<span>Questions: <a href="mailto:david@loogolabs.com" style="font-size:16px">david@loogolabs.com</a></span>
+<span data-i18n="foot1">Live builds by Loogo Labs LLC · Orlando and Puerto Rico</span>
+<span><span data-i18n="foot2">Questions:</span> <a href="mailto:david@loogolabs.com" style="font-size:16px">david@loogolabs.com</a></span>
 <a href="https://www.loogolabs.com">www.loogolabs.com</a>
 </div>
 </footer>
 
 <div class="sticky">
-<p><b>Jan 7 · 7 PM AST</b><br>7-day money-back guarantee</p>
-<a class="btn js-buy" href="#seat">$29 · Get a seat</a>
+<p data-i18n="sticky_p"><b>Jan 7 · 7 PM AST</b><br>7-day money-back guarantee</p>
+<a class="btn js-buy" href="#seat" data-i18n="sticky_cta">$29 · Get a seat</a>
 </div>
 
 <script>
 (function () {
-  // Paste the $29 Stripe Payment Link for the January 7 seat here. In Stripe,
-  // set the link's confirmation to redirect to https://www.loogolabs.com/live/confirmed
-  // so buyers land on the add-to-calendar page. Until it is set, the seat
-  // buttons open an email to David instead of a dead link.
   var STRIPE_SEAT_URL = 'https://buy.stripe.com/5kQ9AM6zueNmeNZeSUa3u0f';
-  var fallback = 'mailto:david@loogolabs.com?subject=' + encodeURIComponent('Seat for the January 7 live build');
-  document.querySelectorAll('.js-buy').forEach(function (a) {
-    a.href = STRIPE_SEAT_URL || fallback;
-  });
+  document.querySelectorAll('.js-buy').forEach(function (a) { a.href = STRIPE_SEAT_URL; });
+
+  var TOPICS = {
+    en: {
+      one: ["Your first landing page","Claude skills from scratch","Your own AI assistant","One video into ten posts","30 days of content","Prompting that works","AI","Marketing","How-to's","Build together in community","Documents and proposals","Your own tracker","Your first digital product","Research anything fast","Your own dashboard","Attendees' choice"],
+      two: ["AI","Marketing","How-to's","Build together in community","Claude","Prompting","Automation","Content creation","Research","Live Q&A","English or Spanish","Your first landing page","Claude skills from scratch","Your own AI assistant","Your first digital product"],
+      label: "Topics we cover: AI, marketing, how-to's, building together in community, landing pages, Claude skills, AI assistants, content, prompting, research and more"
+    },
+    es: {
+      one: ["Tu primera landing page","Skills de Claude desde cero","Tu propio asistente de IA","Un video en diez posts","30 días de contenido","Prompts que funcionan","IA","Marketing","Cómo hacerlo","Construimos en comunidad","Documentos y propuestas","Tu propio tracker","Tu primer producto digital","Investiga lo que sea rápido","Tu propio dashboard","Lo elige el grupo"],
+      two: ["IA","Marketing","Cómo hacerlo","Construimos en comunidad","Claude","Prompts","Automatización","Creación de contenido","Investigación","Preguntas en vivo","Inglés o español","Tu primera landing page","Skills de Claude desde cero","Tu propio asistente de IA","Tu primer producto digital"],
+      label: "Temas que cubrimos: IA, marketing, cómo hacerlo, construir en comunidad, landing pages, skills de Claude, asistentes de IA, contenido, prompts, investigación y más"
+    }
+  };
+  function fillTape(id, items, label) {
+    var el = document.getElementById(id);
+    var track = el.querySelector('.tape-track');
+    var ul = function () {
+      var u = document.createElement('ul');
+      items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; u.appendChild(li); });
+      return u;
+    };
+    track.innerHTML = '';
+    track.appendChild(ul()); track.appendChild(ul());
+    el.setAttribute('aria-label', label);
+  }
+
+  var ES = {
+    nav_cta: 'Reservar',
+    h1: '¿Qué podrías crear si supieras usar la IA? <span class="accent">Descúbrelo en vivo.</span>',
+    ask1: '¿Te llama la atención la IA, pero no sabes por dónde empezar?',
+    ask2: '¿Cansado de ver videos de IA que nunca se convierten en nada real?',
+    ask3: '¿Alguna vez pensaste en empezar algo tuyo en línea, pero no sabías cuál era el primer paso?',
+    lead: 'Todo empieza con una destreza: saber construir con IA. En una hora en vivo creas tu primera landing page con Claude, paso a paso, junto a otras personas que también están empezando. Sales con una destreza real, una página en vivo con tu nombre y la primera pieza de algo más grande.',
+    cta_main: 'Reserva tu espacio · $29',
+    trust1: 'Garantía de devolución de 7 días', trust2: 'Pago seguro con Stripe', trust3: 'Jueves 7 de enero · 7 PM AST',
+    det_h: 'Detalles del evento',
+    det_what_k: 'Qué', det_what: 'Crea tu primera landing page con Claude',
+    det_for_k: 'Para', det_for: 'Estudiantes y jóvenes adultos aprendiendo IA. No necesitas programar, experiencia ni un negocio.',
+    det_when_k: 'Cuándo', det_when: 'Jueves, 7 de enero de 2027<br>7:00 a 8:00 PM AST (Puerto Rico)<br>6:00 a 7:00 PM ET',
+    det_where_k: 'Dónde', det_where: 'En vivo por Google Meet. Tu enlace privado llega después del pago.',
+    det_host_k: 'Anfitrión', det_host: 'David Selva, fundador de Loogo Labs',
+    det_lang_k: 'Idioma', det_lang: 'Construimos en inglés, preguntas en inglés o español',
+    det_price_k: 'Precio', det_price: '$29 por espacio, un solo pago',
+    det_guar_k: 'Garantía', det_guar: 'Reembolso completo dentro de 7 días después de la sesión si no valió la pena para ti',
+    real_h: 'Hablemos claro.',
+    real1: 'Todo el mundo dice que la IA es el futuro. Casi nadie te enseña a usarla de verdad.',
+    real2: 'La escuela todavía no enseña esto. Para cuando lo haga, quienes empezaron temprano estarán muy adelante.',
+    real3: 'No tienes que ser programador ni un genio. Necesitas a alguien que construya contigo la primera vez.',
+    real4: 'Las personas que empiezan ahora son las que <span class="accent">crean las oportunidades después.</span>',
+    pic_h: 'Ahora imagina el 8 de enero.',
+    pic_p: 'Te levantas con una página en vivo en internet, y la hiciste tú. Sabes cómo darle instrucciones a la IA, construir con ella y arreglar lo que hace. Y ya estás pensando en lo próximo: un portafolio, un proyecto aparte, tal vez tu propio negocito en línea. Eso es lo que puede empezar en una sola noche.',
+    ag_h: 'Lo que construimos juntos',
+    ag1: 'Bienvenida y un vistazo a la página terminada',
+    ag2: 'Cómo darle instrucciones a Claude: te entrevista y escribe tu página',
+    ag3: 'Claude la convierte en una página pensada para el celular',
+    ag4: 'Tus fotos, colores y enlaces',
+    ag5: 'Prueba en vivo en el celular y ajustes',
+    ag6: 'Preguntas en inglés o español',
+    get_h: 'Te llevas',
+    get1: '<b>Tu primera página, en vivo en internet,</b> con un enlace para compartir esa misma noche',
+    get2: '<b>Una destreza para siempre:</b> cómo darle instrucciones a Claude, construir con él y arreglar lo que hace',
+    get3: '<b>Los dos prompts que usamos,</b> por email en 24 horas para que vuelvas a construir por tu cuenta',
+    get4: '<b>Respuestas en vivo</b> a tus preguntas, en inglés o español',
+    bring_h: 'Qué traer',
+    bring1: 'Una laptop y una cuenta de Claude (se recomienda un plan pagado)',
+    bring2: 'Una idea para tu página: tú, un proyecto aparte, un portafolio, una causa o el negocio que sueñas',
+    bring3: 'Una o dos fotos y los enlaces que quieras incluir',
+    host_h: 'Tu anfitrión',
+    host_role: 'CEO y fundador, Loogo Labs LLC',
+    host_p: 'David fundó Loogo Labs, una compañía de IA, marketing y automatización en Orlando y Puerto Rico. Construye con IA para clientes reales, así que aprendes lo que de verdad funciona, no teoría de una presentación.',
+    proof_h: 'Lo que dicen los clientes de Loogo Labs',
+    seal1: 'Días', seal2: 'Garantía',
+    guar_h: 'Cero riesgo. En serio.',
+    guar_p: 'Llega, construye con nosotros, y si sientes que no valió tus $29, escribe a david@loogolabs.com dentro de 7 días después de la sesión. Te devolvemos cada dólar. Sin formularios, sin preguntas.',
+    offer_h: 'Tu espacio para el 7 de enero',
+    off1: 'Una sesión en vivo de 60 minutos por Google Meet',
+    off2: 'Tu primera página, en vivo al final de la sesión',
+    off3: 'Una destreza real de IA que puedes usar una y otra vez',
+    off4: 'Los dos prompts que usamos, enviados en 24 horas',
+    off5: 'Preguntas en vivo en inglés o español',
+    off6: 'Garantía de devolución de 7 días',
+    price_note: ' un solo pago',
+    cta_offer: 'Estoy dentro. Reserva mi espacio',
+    offer_note: 'Pago seguro con Stripe · Invitación al calendario y enlace de Meet justo después del pago',
+    faq_h: 'Preguntas',
+    q1: '¿Para quién es esto?', a1: 'Para estudiantes y jóvenes adultos que quieren aprender IA haciéndola. Si tienes curiosidad, este es tu lugar. No necesitas negocio ni experiencia.',
+    q2: '¿Necesito saber programar?', a2: 'No. Empezamos desde cero y explicamos cada paso. Si sabes enviar un mensaje de texto, puedes hacer esto.',
+    q3: '¿Qué herramientas necesito?', a3: 'Solo Claude. Sin constructores de páginas, sin plugins, sin otras suscripciones.',
+    q4: '¿Necesito un plan pagado de Claude?', a4: 'Se recomienda, para que no llegues al límite de uso en medio de la sesión.',
+    q5: '¿Cómo me uno?', a5: 'Justo después del pago recibes tu enlace de Google Meet y un botón para añadir la sesión a tu calendario.',
+    q6: '¿Y si no es para mí?', a6: 'Escribe a david@loogolabs.com dentro de 7 días después de la sesión y te devolvemos tus $29 completos.',
+    q7: '¿Es en español?', a7: 'Construimos en inglés y contestamos preguntas en inglés o español. Esta página está en español con el botón EN/ES de arriba.',
+    final_h: 'El 8 de enero llega de todas formas. <span class="accent">Empieza algo.</span>',
+    cta_final: 'Reserva tu espacio · $29',
+    final_note: 'Respaldado por nuestra garantía de devolución de 7 días',
+    next_h: 'Próximas sesiones en vivo',
+    n1d: '21 ENE · 7 PM AST', n1: 'Tu primer skill de Claude, desde cero',
+    n2d: '4 FEB · 7 PM AST', n2: 'Crea tu propio asistente de IA con Claude Projects',
+    n3d: '18 FEB · 7 PM AST', n3: 'Convierte un video en diez posts con Claude',
+    next_note: 'Cada sesión cuesta $29. Los espacios abren dos semanas antes.',
+    idea_h: '¿Tienes una idea? <span class="accent">Construyámosla juntos.</span>',
+    idea_p: 'Cuéntanos qué quieres aprender a construir con IA. Las mejores ideas se convierten en sesiones en vivo, y te avisamos primero.',
+    f_name: 'Nombre', f_phone: 'Teléfono', f_email: 'Email', f_idea: 'Tu idea', f_send: 'Enviar mi idea',
+    f_name_ph: 'Tu nombre', f_email_ph: 'tu@email.com', f_idea_ph: 'Ejemplo: un asistente de IA que organice mi semana',
+    foot1: 'Sesiones en vivo de Loogo Labs LLC · Orlando y Puerto Rico', foot2: 'Preguntas:',
+    sticky_p: '<b>7 ene · 7 PM AST</b><br>Garantía de 7 días', sticky_cta: '$29 · Reserva'
+  };
+  var MSG = {
+    en: { invalid: 'Add your name, a valid email and your idea.', sending: 'Sending…', ok: 'Got it. Thank you, we will be in touch.', fail: 'Something went wrong. Email david@loogolabs.com instead.' },
+    es: { invalid: 'Escribe tu nombre, un email válido y tu idea.', sending: 'Enviando…', ok: 'Recibido. Gracias, te contactaremos pronto.', fail: 'Algo salió mal. Escríbenos a david@loogolabs.com.' }
+  };
+  var EN = {}, EN_PH = {};
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.innerHTML; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { EN_PH[el.getAttribute('data-i18n-ph')] = el.placeholder; });
+  var current = 'en';
+  var toggle = document.getElementById('lang-toggle');
+  function setLang(lang) {
+    current = lang;
+    var dict = lang === 'es' ? ES : EN;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      el.placeholder = lang === 'es' ? ES[k] : EN_PH[k];
+    });
+    document.documentElement.lang = lang;
+    toggle.textContent = lang === 'es' ? 'EN' : 'ES';
+    toggle.setAttribute('aria-label', lang === 'es' ? 'View in English' : 'Ver en español');
+    fillTape('tape1', TOPICS[lang].one, TOPICS[lang].label);
+    fillTape('tape2', TOPICS[lang].two, TOPICS[lang].label);
+    try { localStorage.setItem('live_lang', lang); } catch (e) {}
+  }
+  toggle.addEventListener('click', function () { setLang(current === 'es' ? 'en' : 'es'); });
+  var start = 'en';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'es' || q === 'en') start = q;
+  else { try { start = localStorage.getItem('live_lang') || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'); } catch (e) {} }
+  setLang(start);
 
   var form = document.getElementById('idea-form');
   var status = document.getElementById('idea-status');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var m = MSG[current];
     var name = form.full_name.value.trim();
     var email = form.email.value.trim();
     var idea = form.idea.value.trim();
-    if (!name || !EMAIL_RE.test(email) || !idea) {
-      status.textContent = 'Add your name, a valid email and your idea.';
-      return;
-    }
+    if (!name || !EMAIL_RE.test(email) || !idea) { status.textContent = m.invalid; return; }
     var button = form.querySelector('button');
     button.disabled = true;
-    status.textContent = 'Sending…';
+    status.textContent = m.sending;
     fetch('/.netlify/functions/create-lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        full_name: name,
-        email: email,
-        phone: form.phone.value.trim(),
+        full_name: name, email: email, phone: form.phone.value.trim(),
         source: 'live_build_idea',
-        notes: 'Live build idea: ' + idea.slice(0, 4000),
+        notes: 'Live build idea (' + current + '): ' + idea.slice(0, 4000),
         attribution: { landing_page: location.pathname, referrer: document.referrer || '' }
       })
     }).then(function (res) {
       if (!res.ok) throw new Error('failed');
       form.reset();
-      status.textContent = 'Got it. Thank you, we will be in touch.';
-    }).catch(function () {
-      status.textContent = 'Something went wrong. Email david@loogolabs.com instead.';
-    }).finally(function () { button.disabled = false; });
+      status.textContent = m.ok;
+    }).catch(function () { status.textContent = m.fail; })
+      .finally(function () { button.disabled = false; });
   });
 })();
 </script>
