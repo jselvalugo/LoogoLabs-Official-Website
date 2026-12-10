@@ -11,6 +11,51 @@
 
 export const posts = [
   {
+    slug: `own-name-searches-flatter-ad-cost-per-lead`,
+    title: `Searches for Your Own Name Are Flattering Your Ad Numbers`,
+    excerpt: `Leads from people who already typed your business name cost very little, and counting them with everyone else hides what a brand-new customer really costs you.`,
+    tags: `AI for Paid Ads, Search Terms, Home Service Owners`,
+    content: `Forty leads for $1,200 is a $30 lead, and that's the number most owners I sit with quote when I ask how their search ads are doing. Then we open the search terms and find that eighteen of those forty came from people who typed the company's own name. Those eighteen cost $90 between them. The other twenty-two cost $1,110, which is just over $50 each.
+
+Same account, same month, same spend. One number says the ads are cheap. The other says what it costs to reach somebody who didn't already know you, and that second number is the one your budget decisions should rest on.
+
+## How your name gets into the total
+
+Some of it you set up on purpose. Plenty of owners add their business name as a keyword because someone told them to protect it, and that's a reasonable call. The trouble is that it usually lives in the same campaign as "furnace repair" and "AC not cooling," so every report blends the two.
+
+The rest sneaks in. If your keywords are set to broad matching, the account can show your "water heater repair" ad to someone who searched your name plus "phone number." It counts the call, files it under water heaters, and the cost per lead on that keyword looks better than it is.
+
+People searching your name are mostly past customers, neighbors who saw your truck, and folks a friend sent your way. They were already looking for you. Clicks like that are usually cheap because few other businesses bid on your name, and they turn into calls at a rate strangers rarely match.
+
+## Why a blended number costs you money
+
+When the blended number looks healthy, owners raise the budget. But the name searches don't grow when you spend more. There are only so many people typing your name each month, and you were probably getting most of them already. Every extra dollar goes to the strangers, at the $50 rate, not the $30 one.
+
+It also hides a slow decline. If your name searches climb because word of mouth is good, the blended number can hold steady while the non-name leads get more expensive every month. I've watched owners find that out in March, after a winter of spending on what they thought was a steady $30 lead.
+
+## Splitting it, with AI doing the sorting
+
+Export the search terms report for the last ninety days, with cost and conversions on every row. Paste it into an AI tool along with your business name, any old name you used to trade under, and your own name if customers search for you personally. Ask it to split the rows into two lists: searches that mention you, and everything else. Then have it total the cost and conversions for each list.
+
+This is the part AI is good at. It catches misspellings, your name followed by "reviews" or "hours," your name glued to a town, and half-typed versions you'd miss reading by eye. Check the first list anyway, because it can't tell that a name close to yours belongs to the shop across town and not to you.
+
+Once you have both totals, change the setup:
+
+- Move your name into its own campaign with its own small budget.
+- Add your name as a negative keyword in every other campaign, so they stop catching those searches.
+- Judge each campaign by its own cost per lead from now on, and set the budget for the non-name campaign on its own number.
+
+## The question AI can't settle
+
+Whether you should pay for your name at all is a different question, and no tool reading your export can answer it. That depends on what a person sees when they type your name. If a competitor's ad sits above your listing, the small spend on your own name is probably worth keeping. If nobody else shows up, some of those clicks would have reached you for free through your listing.
+
+The honest way to find out is to look. Search your name on your phone, in your service area, a few times this week at different hours. If you see only yourself, you can try pausing the name campaign for two weeks and watching your total calls, not just the ad account. If total calls drop, turn it back on. That's a decision about your market, and it's yours.
+
+## Two numbers before your next budget change
+
+Before you touch the budget again, run the sort on the last ninety days and write down both figures: what a lead costs from people who searched your name, and what it costs from everyone else. If the second one is more than you can afford for a new customer, that's the conversation to have this month, and it's a different conversation from the one the blended number was letting you skip.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
