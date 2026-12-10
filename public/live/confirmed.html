@@ -6,10 +6,12 @@
 <title>You're in: January 7 Live Build | Loogo Labs</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-600.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-700.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-800.woff2') format('woff2')}
+
 :root{--cream:#fffff8;--linen:#f5f1e6;--forest:#232619;--body:#3d4231;--sage:#6b7256;--amber:#c46618;--gold:#eb8226;--line:rgba(35,38,25,0.14)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--forest);font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:500;font-size:19px;line-height:1.5}
@@ -75,6 +77,29 @@ footer a{color:var(--gold);font-size:17px}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10}
 .sticky p{font-size:15px;line-height:1.25;color:var(--body)}
 .sticky .btn{width:auto;padding:12px 20px;font-size:17px;white-space:nowrap}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;font-size:17px;line-height:1.55}
+h1{font-size:38px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h2{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700}
+.lead{font-size:18px}
+.btn{font-size:18px;font-weight:800}
+.btn-sm{font-size:15px}
+.topic{font-size:18px;font-weight:700}
+.date{font-size:13px;font-weight:800;letter-spacing:.04em}
+.price{font-size:38px;font-weight:800}
+.price small{font-size:17px;font-weight:600}
+.drow{font-size:16px}
+.drow b{font-weight:800}
+.faq h3{font-size:18px;font-weight:800}
+.small,.trust{font-size:14px}
+.tape-track li{font-size:15px;font-weight:800}
+.hero-h{font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.hero-h .script{font-size:54px;letter-spacing:0;font-weight:400}
+.chips li{font-size:15px;font-weight:700}
+.hero-lead{font-size:19px;line-height:1.45}
+.seal b{font-weight:800}
+label{font-weight:700;font-size:16px}
+input,textarea{font-size:16px}
 </style>
 </head>
 <body>
@@ -89,20 +114,20 @@ footer a{color:var(--gold);font-size:17px}
 </section>
 
 <div class="panel" id="unpaid" style="margin-top:12px">
-<h2 style="font-size:26px">Haven't checked out yet?</h2>
+<h2 style="font-size:22px">Haven't checked out yet?</h2>
 <p class="muted">Your calendar invite and Google Meet link appear here right after you buy your seat.</p>
 <a class="btn" href="/live">Get your seat · $29</a>
 </div>
 
 <div class="panel" id="cal" style="margin-top:12px;display:none">
-<h2 style="font-size:28px">Add it to your calendar now</h2>
+<h2 style="font-size:24px">Add it to your calendar now</h2>
 <p class="muted">Thursday, January 7, 2027 · 7:00 to 8:00 PM AST (6:00 to 7:00 PM ET)</p>
 <a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
 <a class="btn" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" id="ics" href="#" download="live-build-2027-01-07.ics">Add to Apple or Outlook</a>
 </div>
 
 <div class="panel" id="meet" style="margin-top:20px;display:none">
-<h2 style="font-size:28px">Your Google Meet link</h2>
+<h2 style="font-size:24px">Your Google Meet link</h2>
 <p class="muted">Save this link. Join a few minutes before 7:00 PM AST on January 7.</p>
 <a class="btn" id="meet-link" href="#" target="_blank" rel="noopener">Join on Google Meet</a>
 <p class="muted" style="font-size:16px">No internet? Dial (PR) +1 787-333-6333, PIN 414 333 430 2248#</p>
@@ -117,7 +142,7 @@ footer a{color:var(--gold);font-size:17px}
 
 <div class="guarantee">
 <div class="seal" aria-hidden="true"><b>7</b><span>Day</span><span>Guarantee</span></div>
-<h2 style="font-size:26px">You're covered</h2>
+<h2 style="font-size:22px">You're covered</h2>
 <p class="muted">If the session isn't worth your $29, email david@loogolabs.com within 7 days after the live build for a full refund.</p>
 </div>
 

@@ -13,10 +13,12 @@
 <meta property="og:url" content="https://www.loogolabs.com/live">
 <meta property="og:image" content="https://www.loogolabs.com/og-image-loogo-labs.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-600.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-700.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-800.woff2') format('woff2')}
+
 @font-face{font-family:'Yellowtail';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/yellowtail-latin-400.woff2') format('woff2')}
 :root{--cream:#fffff8;--linen:#f5f1e6;--forest:#232619;--body:#3d4231;--sage:#6b7256;--amber:#c46618;--gold:#eb8226;--line:rgba(35,38,25,0.14)}
 *{box-sizing:border-box}
@@ -104,6 +106,29 @@ html,body{overflow-x:hidden}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{background:var(--linen);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:17px;font-weight:700;line-height:1.2}
 .hero-lead{font-size:22px;line-height:1.4;color:var(--forest)}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;font-size:17px;line-height:1.55}
+h1{font-size:38px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h2{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700}
+.lead{font-size:18px}
+.btn{font-size:18px;font-weight:800}
+.btn-sm{font-size:15px}
+.topic{font-size:18px;font-weight:700}
+.date{font-size:13px;font-weight:800;letter-spacing:.04em}
+.price{font-size:38px;font-weight:800}
+.price small{font-size:17px;font-weight:600}
+.drow{font-size:16px}
+.drow b{font-weight:800}
+.faq h3{font-size:18px;font-weight:800}
+.small,.trust{font-size:14px}
+.tape-track li{font-size:15px;font-weight:800}
+.hero-h{font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.hero-h .script{font-size:54px;letter-spacing:0;font-weight:400}
+.chips li{font-size:15px;font-weight:700}
+.hero-lead{font-size:19px;line-height:1.45}
+.seal b{font-weight:800}
+label{font-weight:700;font-size:16px}
+input,textarea{font-size:16px}
 </style>
 </head>
 <body>
@@ -149,11 +174,11 @@ html,body{overflow-x:hidden}
 <p class="rule" data-i18n="real1">Everyone says AI is the future. Almost nobody shows you how to actually use it.</p>
 <p class="rule" data-i18n="real2">School isn't teaching this yet. By the time it does, the people who started early will be way ahead.</p>
 <p class="rule" data-i18n="real3">You don't need to be a coder or a genius. You need someone to build with you the first time.</p>
-<p style="font-size:24px;font-weight:600;line-height:1.25" data-i18n="real4">The people who start now are the ones who <span class="accent">create the opportunities later.</span></p>
+<p style="font-size:21px;font-weight:600;line-height:1.25" data-i18n="real4">The people who start now are the ones who <span class="accent">create the opportunities later.</span></p>
 </section>
 
 <div class="panel" style="margin-top:36px">
-<h2 style="font-size:30px" data-i18n="pic_h">Now picture January 8.</h2>
+<h2 style="font-size:25px" data-i18n="pic_h">Now picture January 8.</h2>
 <p class="muted" data-i18n="pic_p">You wake up with a page that's live on the internet, and you built it. You know how to brief AI, build with it and fix what it makes. And you're already thinking about what's next: a portfolio, a side project, maybe your own little online business. That's what one evening can start.</p>
 </div>
 
@@ -203,13 +228,13 @@ html,body{overflow-x:hidden}
 
 <div class="guarantee">
 <div class="seal" aria-hidden="true"><b>7</b><span data-i18n="seal1">Day</span><span data-i18n="seal2">Guarantee</span></div>
-<h2 style="font-size:30px" data-i18n="guar_h">Zero risk. Seriously.</h2>
+<h2 style="font-size:25px" data-i18n="guar_h">Zero risk. Seriously.</h2>
 <p class="muted" data-i18n="guar_p">Show up, build with us, and if you don't feel it was worth your $29, email david@loogolabs.com within 7 days after the session. You get every dollar back. No forms, no questions.</p>
 </div>
 
 <section id="seat" style="padding-top:40px;gap:16px">
 <div class="offer">
-<h2 style="font-size:32px;font-weight:600" data-i18n="offer_h">Your seat for January 7</h2>
+<h2 style="font-size:26px;font-weight:800" data-i18n="offer_h">Your seat for January 7</h2>
 <ul>
 <li data-i18n="off1">One 60-minute live build on Google Meet</li>
 <li data-i18n="off2">Your first page, live by the end of the session</li>
@@ -238,7 +263,7 @@ html,body{overflow-x:hidden}
 </section>
 
 <div class="panel" style="margin-top:40px;text-align:center;gap:16px">
-<h2 style="font-size:32px;line-height:1.12" data-i18n="final_h">January 8 comes either way. <span class="accent">Start something.</span></h2>
+<h2 style="font-size:26px;line-height:1.12" data-i18n="final_h">January 8 comes either way. <span class="accent">Start something.</span></h2>
 <a class="btn js-buy" href="#seat" data-i18n="cta_final">Save my seat · $29</a>
 <p class="small" data-i18n="final_note">Backed by our 7-day money-back guarantee</p>
 </div>
