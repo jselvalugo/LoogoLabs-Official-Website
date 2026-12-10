@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:'Yellowtail';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/yellowtail-latin-400.woff2') format('woff2')}
 :root{--cream:#fffff8;--linen:#f5f1e6;--forest:#232619;--body:#3d4231;--sage:#6b7256;--amber:#c46618;--gold:#eb8226;--line:rgba(35,38,25,0.14)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--forest);font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:500;font-size:19px;line-height:1.5}
@@ -98,6 +99,11 @@ html,body{overflow-x:hidden}
 .asks li{font-size:20px;font-weight:600;line-height:1.3;padding-left:18px;position:relative}
 .asks li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--amber);transform:rotate(45deg)}
 .lang{font:inherit;font-weight:700;font-size:15px;min-width:44px;min-height:44px;border:1.5px solid var(--forest);background:var(--cream);color:var(--forest);border-radius:999px;cursor:pointer}
+.hero-h{font-size:50px;line-height:.98;font-weight:700;letter-spacing:-.01em}
+.hero-h .script{display:block;font-family:'Yellowtail',cursive;font-weight:400;font-size:58px;line-height:1.05;color:var(--amber);transform:rotate(-3deg);transform-origin:left center;margin-top:8px;letter-spacing:0}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--linen);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:17px;font-weight:700;line-height:1.2}
+.hero-lead{font-size:22px;line-height:1.4;color:var(--forest)}
 </style>
 </head>
 <body>
@@ -113,13 +119,13 @@ html,body{overflow-x:hidden}
 
 <main>
 <section style="padding-top:36px;padding-bottom:22px;gap:18px">
-<h1 data-i18n="h1">What could you build if you knew how to use AI? <span class="accent">Find out live.</span></h1>
-<ul class="asks">
-<li data-i18n="ask1">Curious about AI, but not sure where to start?</li>
-<li data-i18n="ask2">Tired of scrolling AI videos that never turn into anything real?</li>
-<li data-i18n="ask3">Ever thought about starting something of your own online, but didn't know the first step?</li>
+<h1 class="hero-h" data-i18n="h1">Learn AI by <span class="script">building it live.</span></h1>
+<ul class="chips">
+<li data-i18n="ask1">Curious about AI?</li>
+<li data-i18n="ask2">Done with tutorials?</li>
+<li data-i18n="ask3">Want to start something of your own?</li>
 </ul>
-<p class="lead" data-i18n="lead">It all starts with one skill: knowing how to build with AI. In one live hour you build your first landing page with Claude, step by step, next to other people who are just getting started too. You leave with a real skill, a live page with your name on it, and the first piece of something bigger.</p>
+<p class="lead hero-lead" data-i18n="lead">One live hour. Your first landing page, built with Claude. <b>A real skill you keep.</b></p>
 <a class="btn js-buy" href="#seat" data-i18n="cta_main">Save my seat · $29</a>
 <div class="trust"><span data-i18n="trust1">7-day money-back guarantee</span><span data-i18n="trust2">Secure checkout by Stripe</span><span data-i18n="trust3">Thu, Jan 7 · 7 PM AST</span></div>
 </section>
@@ -314,11 +320,11 @@ html,body{overflow-x:hidden}
 
   var ES = {
     nav_cta: 'Reservar',
-    h1: '¿Qué podrías crear si supieras usar la IA? <span class="accent">Descúbrelo en vivo.</span>',
-    ask1: '¿Te llama la atención la IA, pero no sabes por dónde empezar?',
-    ask2: '¿Cansado de ver videos de IA que nunca se convierten en nada real?',
-    ask3: '¿Alguna vez pensaste en empezar algo tuyo en línea, pero no sabías cuál era el primer paso?',
-    lead: 'Todo empieza con una destreza: saber construir con IA. En una hora en vivo creas tu primera landing page con Claude, paso a paso, junto a otras personas que también están empezando. Sales con una destreza real, una página en vivo con tu nombre y la primera pieza de algo más grande.',
+    h1: 'Aprende IA <span class="script">construyendo en vivo.</span>',
+    ask1: '¿Te llama la IA?',
+    ask2: '¿Cansado de tutoriales?',
+    ask3: '¿Quieres empezar algo tuyo?',
+    lead: 'Una hora en vivo. Tu primera landing page, creada con Claude. <b>Una destreza real que te llevas.</b>',
     cta_main: 'Reserva tu espacio · $29',
     trust1: 'Garantía de devolución de 7 días', trust2: 'Pago seguro con Stripe', trust3: 'Jueves 7 de enero · 7 PM AST',
     det_h: 'Detalles del evento',
