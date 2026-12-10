@@ -129,6 +129,28 @@ h3{font-size:19px;font-weight:700}
 .seal b{font-weight:800}
 label{font-weight:700;font-size:16px}
 input,textarea{font-size:16px}
+.g-card{margin:40px 20px 0;background:var(--linen);border:1px solid var(--line);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:18px}
+.g-top{display:flex;align-items:center;gap:16px}
+.g-top h2{font-size:24px;line-height:1.15}
+.g-sub{font-size:14px;font-weight:700;color:var(--sage);margin-top:2px}
+.g-badge{flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--linen),0 0 0 6px var(--amber)}
+.g-badge b{font-size:30px;line-height:1;font-weight:800}
+.g-badge span{font-size:10px;font-weight:800;letter-spacing:.12em;margin-top:3px}
+.g-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.g-steps li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.g-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--forest);color:var(--cream);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.o-card{background:var(--forest);color:var(--cream);border-radius:22px;padding:26px 20px;display:flex;flex-direction:column;gap:16px}
+.o-card h2{font-size:26px;color:var(--cream)}
+.o-when{font-size:15px;font-weight:600;color:var(--linen);margin-top:-8px}
+.o-price{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,248,0.14);border-bottom:1px solid rgba(255,255,248,0.14)}
+.o-price p{display:flex;align-items:baseline;gap:8px}
+.o-price b{font-size:44px;line-height:1;font-weight:800}
+.o-price p span{font-size:15px;font-weight:600;color:var(--linen)}
+.o-pill{font-size:13px;font-weight:800;color:var(--forest);background:var(--gold);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.o-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.o-list li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}
+.o-list svg{flex:0 0 20px;margin-top:1px}
+.o-note{font-size:13px;color:var(--linen);text-align:center}
 </style>
 </head>
 <body>
@@ -226,28 +248,32 @@ input,textarea{font-size:16px}
 <img src="/testimonial-kristin-pitts.png" alt="5-star Facebook recommendation from Kristin Pitts for Loogo Labs" width="1390" height="458">
 </section>
 
-<div class="guarantee">
-<div class="seal" aria-hidden="true"><b>7</b><span data-i18n="seal1">Day</span><span data-i18n="seal2">Guarantee</span></div>
-<h2 style="font-size:25px" data-i18n="guar_h">Zero risk. Seriously.</h2>
-<p class="muted" data-i18n="guar_p">Show up, build with us, and if you don't feel it was worth your $29, email david@loogolabs.com within 7 days after the session. You get every dollar back. No forms, no questions.</p>
+<div class="g-card">
+<div class="g-top">
+<div class="g-badge" aria-hidden="true"><b>7</b><span data-i18n="seal1">DAYS</span></div>
+<div><h2 data-i18n="guar_h">Zero risk. Seriously.</h2><p class="g-sub" data-i18n="guar_sub">Money-back guarantee</p></div>
+</div>
+<ol class="g-steps">
+<li><span class="g-num">1</span><span data-i18n="g1">Show up and build with us, live.</span></li>
+<li><span class="g-num">2</span><span data-i18n="g2">Not worth it? Email <b>david@loogolabs.com</b> within 7 days after the session.</span></li>
+<li><span class="g-num">3</span><span data-i18n="g3">Get your full $29 back. No forms, no questions.</span></li>
+</ol>
 </div>
 
-<section id="seat" style="padding-top:40px;gap:16px">
-<div class="offer">
-<h2 style="font-size:26px;font-weight:800" data-i18n="offer_h">Your seat for January 7</h2>
-<ul>
-<li data-i18n="off1">One 60-minute live build on Google Meet</li>
-<li data-i18n="off2">Your first page, live by the end of the session</li>
-<li data-i18n="off3">A real AI skill you can use again and again</li>
-<li data-i18n="off4">The two prompts we use, sent within 24 hours</li>
-<li data-i18n="off5">Live Q&amp;A in English or Spanish</li>
-<li data-i18n="off6">7-day money-back guarantee</li>
+<section id="seat" style="padding-top:28px;gap:16px">
+<div class="o-card">
+<h2 data-i18n="offer_h">Your seat for January 7</h2>
+<p class="o-when" data-i18n="offer_when">Thu, Jan 7 · 7 to 8 PM AST · Google Meet</p>
+<div class="o-price"><p><b>$29</b><span data-i18n="price_note">one-time</span></p><span class="o-pill" data-i18n="offer_pill">7-day guarantee</span></div>
+<ul class="o-list">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off1">60-minute live build on Google Meet</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off2">Your first page, live by the end</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off3">A real AI skill you can use again and again</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off4">The two prompts, emailed within 24 hours</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off5">Live Q&amp;A in English or Spanish</span></li>
 </ul>
-<div style="border-top:1px solid rgba(255,255,248,0.12);padding-top:14px">
-<p class="price">$29<small data-i18n="price_note"> one-time</small></p>
-</div>
 <a class="btn btn-light js-buy" href="#seat" data-i18n="cta_offer">I'm in. Save my seat</a>
-<p style="font-size:15px;color:var(--linen);text-align:center" data-i18n="offer_note">Secure checkout by Stripe · Calendar invite and Meet link right after checkout</p>
+<p class="o-note" data-i18n="offer_note">Secure checkout by Stripe · Meet link and calendar invite right after</p>
 </div>
 </section>
 
@@ -388,19 +414,19 @@ input,textarea{font-size:16px}
     host_role: 'CEO y fundador, Loogo Labs LLC',
     host_p: 'David fundó Loogo Labs, una compañía de IA, marketing y automatización en Orlando y Puerto Rico. Construye con IA para clientes reales, así que aprendes lo que de verdad funciona, no teoría de una presentación.',
     proof_h: 'Lo que dicen los clientes de Loogo Labs',
-    seal1: 'Días', seal2: 'Garantía',
+    seal1: 'DÍAS', guar_sub: 'Garantía de devolución', g1: 'Llega y construye con nosotros, en vivo.', g2: '¿No valió la pena? Escribe a <b>david@loogolabs.com</b> dentro de 7 días después de la sesión.', g3: 'Te devolvemos tus $29 completos. Sin formularios, sin preguntas.',
     guar_h: 'Cero riesgo. En serio.',
     guar_p: 'Llega, construye con nosotros, y si sientes que no valió tus $29, escribe a david@loogolabs.com dentro de 7 días después de la sesión. Te devolvemos cada dólar. Sin formularios, sin preguntas.',
     offer_h: 'Tu espacio para el 7 de enero',
-    off1: 'Una sesión en vivo de 60 minutos por Google Meet',
-    off2: 'Tu primera página, en vivo al final de la sesión',
+    off1: 'Sesión en vivo de 60 minutos por Google Meet', offer_when: 'Jue 7 ene · 7 a 8 PM AST · Google Meet', offer_pill: 'Garantía de 7 días',
+    off2: 'Tu primera página, en vivo al final',
     off3: 'Una destreza real de IA que puedes usar una y otra vez',
-    off4: 'Los dos prompts que usamos, enviados en 24 horas',
+    off4: 'Los dos prompts, por email en 24 horas',
     off5: 'Preguntas en vivo en inglés o español',
     off6: 'Garantía de devolución de 7 días',
-    price_note: ' un solo pago',
-    cta_offer: 'Estoy dentro. Reserva mi espacio',
-    offer_note: 'Pago seguro con Stripe · Invitación al calendario y enlace de Meet justo después del pago',
+    price_note: 'pago único',
+    cta_offer: 'Reservar mi espacio',
+    offer_note: 'Pago seguro con Stripe · Enlace de Meet e invitación al calendario justo después',
     faq_h: 'Preguntas',
     q1: '¿Para quién es esto?', a1: 'Para estudiantes y jóvenes adultos que quieren aprender IA haciéndola. Si tienes curiosidad, este es tu lugar. No necesitas negocio ni experiencia.',
     q2: '¿Necesito saber programar?', a2: 'No. Empezamos desde cero y explicamos cada paso. Si sabes enviar un mensaje de texto, puedes hacer esto.',

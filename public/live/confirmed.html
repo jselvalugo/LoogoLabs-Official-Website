@@ -100,6 +100,16 @@ h3{font-size:19px;font-weight:700}
 .seal b{font-weight:800}
 label{font-weight:700;font-size:16px}
 input,textarea{font-size:16px}
+.g-card{margin:40px 20px 0;background:var(--linen);border:1px solid var(--line);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:18px}
+.g-top{display:flex;align-items:center;gap:16px}
+.g-top h2{font-size:24px;line-height:1.15}
+.g-sub{font-size:14px;font-weight:700;color:var(--sage);margin-top:2px}
+.g-badge{flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--linen),0 0 0 6px var(--amber)}
+.g-badge b{font-size:30px;line-height:1;font-weight:800}
+.g-badge span{font-size:10px;font-weight:800;letter-spacing:.12em;margin-top:3px}
+.g-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.g-steps li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.g-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--forest);color:var(--cream);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 </style>
 </head>
 <body>
@@ -140,10 +150,12 @@ input,textarea{font-size:16px}
 <div class="step"><span aria-hidden="true">03</span><div><h3>Show up and build</h3><p class="muted">Join a few minutes early. By 8 PM your landing page is live.</p></div></div>
 </section>
 
-<div class="guarantee">
-<div class="seal" aria-hidden="true"><b>7</b><span>Day</span><span>Guarantee</span></div>
-<h2 style="font-size:22px">You're covered</h2>
-<p class="muted">If the session isn't worth your $29, email david@loogolabs.com within 7 days after the live build for a full refund.</p>
+<div class="g-card">
+<div class="g-top">
+<div class="g-badge" aria-hidden="true"><b>7</b><span>DAYS</span></div>
+<div><h2>You're covered</h2><p class="g-sub">Money-back guarantee</p></div>
+</div>
+<p style="font-size:16px;line-height:1.5">If the session isn't worth your $29, email <b>david@loogolabs.com</b> within 7 days after the live build for a full refund.</p>
 </div>
 
 <section style="padding-top:40px;text-align:center">
