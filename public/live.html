@@ -152,6 +152,11 @@ input,textarea{font-size:16px}
 .o-list li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}
 .o-list svg{flex:0 0 20px;margin-top:1px}
 .o-note{font-size:13px;color:var(--linen);text-align:center}
+.ex-card{margin:36px 20px 0;background:var(--forest);color:var(--cream);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:10px}
+.ex-card h2{color:var(--cream);font-size:26px}
+.ex-card p{color:var(--linen);font-size:16px;line-height:1.55}
+.ex-card b{color:var(--gold)}
+.ex-tag{align-self:flex-start;background:var(--gold);color:var(--forest);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
 </style>
 </head>
 <body>
@@ -205,10 +210,16 @@ input,textarea{font-size:16px}
 <p class="muted" data-i18n="pic_p">You wake up with a page that's live on the internet, and you built it. You know how to brief AI, build with it and fix what it makes. And you're already thinking about what's next: a portfolio, a side project, maybe your own little online business. That's what one evening can start.</p>
 </div>
 
+<div class="ex-card">
+<span class="ex-tag" data-i18n="ex_tag">Real example, real value</span>
+<h2 data-i18n="ex_h">We build a real business, live.</h2>
+<p data-i18n="ex_p">I walk you through a real business example on the call, from a blank chat to a finished page, so you see exactly how it's done in the real world. Then you build yours with me. <b>No fluff. One hour packed with value.</b></p>
+</div>
+
 <section style="padding-top:44px">
 <h2 data-i18n="ag_h">What we build together</h2>
 <div class="list">
-<div><p class="date">0:00</p><p class="topic" data-i18n="ag1">Welcome and a look at the finished page</p></div>
+<div><p class="date">0:00</p><p class="topic" data-i18n="ag1">Welcome and a real business example, built live</p></div>
 <div><p class="date">0:12</p><p class="topic" data-i18n="ag2">How to brief Claude: it interviews you and writes your page</p></div>
 <div><p class="date">0:22</p><p class="topic" data-i18n="ag3">Claude turns it into a mobile-first page</p></div>
 <div><p class="date">0:32</p><p class="topic" data-i18n="ag4">Your photos, colors and links</p></div>
@@ -268,6 +279,7 @@ input,textarea{font-size:16px}
 <div class="o-price"><p><b>$29</b><span data-i18n="price_note">one-time</span></p><span class="o-pill" data-i18n="offer_pill">7-day guarantee</span></div>
 <ul class="o-list">
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off1">60-minute live build on Google Meet</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off1b">A real business example, built step by step</span></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off2">Your first page, live by the end</span></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off3">A real AI skill you can use again and again</span></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb8226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="off4">The two prompts, emailed within 24 hours</span></li>
@@ -396,7 +408,7 @@ input,textarea{font-size:16px}
     pic_h: 'Ahora imagina la mañana siguiente.',
     pic_p: 'Te levantas con una página en vivo en internet, y la hiciste tú. Sabes cómo darle instrucciones a la IA, construir con ella y arreglar lo que hace. Y ya estás pensando en lo próximo: un portafolio, un proyecto aparte, tal vez tu propio negocito en línea. Eso es lo que puede empezar en una sola noche.',
     ag_h: 'Lo que construimos juntos',
-    ag1: 'Bienvenida y un vistazo a la página terminada',
+    ag1: 'Bienvenida y un ejemplo de negocio real, construido en vivo', ex_tag: 'Ejemplo real, valor real', ex_h: 'Construimos un negocio real, en vivo.', ex_p: 'Te muestro un ejemplo de negocio real en la llamada, desde un chat en blanco hasta una página terminada, para que veas exactamente cómo se hace en el mundo real. Después construyes la tuya conmigo. <b>Sin relleno. Una hora llena de valor.</b>',
     ag2: 'Cómo darle instrucciones a Claude: te entrevista y escribe tu página',
     ag3: 'Claude la convierte en una página pensada para el celular',
     ag4: 'Tus fotos, colores y enlaces',
@@ -419,7 +431,7 @@ input,textarea{font-size:16px}
     guar_h: 'Cero riesgo. En serio.',
     guar_p: 'Llega, construye con nosotros, y si sientes que no valió tus $29, escribe a david@loogolabs.com dentro de 7 días después de la sesión. Te devolvemos cada dólar. Sin formularios, sin preguntas.',
     offer_h: 'Tu espacio para el 7 de enero',
-    off1: 'Sesión en vivo de 60 minutos por Google Meet', offer_when: 'Jue 7 ene · 7 a 8 PM EST · Google Meet', offer_pill: 'Garantía de 7 días',
+    off1: 'Sesión en vivo de 60 minutos por Google Meet', off1b: 'Un ejemplo de negocio real, paso a paso', offer_when: 'Jue 7 ene · 7 a 8 PM EST · Google Meet', offer_pill: 'Garantía de 7 días',
     off2: 'Tu primera página, en vivo al final',
     off3: 'Una destreza real de IA que puedes usar una y otra vez',
     off4: 'Los dos prompts, por email en 24 horas',
