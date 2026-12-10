@@ -88,16 +88,29 @@ footer a{color:var(--gold);font-size:17px}
 <p class="lead">Thank you for grabbing your seat. Your receipt from Stripe is on its way to your email.</p>
 </section>
 
-<div class="panel" style="margin-top:12px">
+<div class="panel" id="unpaid" style="margin-top:12px">
+<h2 style="font-size:26px">Haven't checked out yet?</h2>
+<p class="muted">Your calendar invite and Google Meet link appear here right after you buy your seat.</p>
+<a class="btn" href="/live">Get your seat · $29</a>
+</div>
+
+<div class="panel" id="cal" style="margin-top:12px;display:none">
 <h2 style="font-size:28px">Add it to your calendar now</h2>
 <p class="muted">Thursday, January 7, 2027 · 7:00 to 8:00 PM AST (6:00 to 7:00 PM ET)</p>
-<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Loogo+Labs+Live+Build%3A+Build+Your+Business+Landing+Page+with+Claude&amp;dates=20270107T230000Z%2F20270108T000000Z&amp;details=Live+on+Google+Meet.+Your+Meet+link+arrives+by+email.+Bring+a+laptop%2C+a+Claude+account%2C+your+logo+and+two+photos.+Questions%3A+david%40loogolabs.com&amp;location=Google+Meet+%28link+sent+by+email%29" target="_blank" rel="noopener">Add to Google Calendar</a>
-<a class="btn" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" href="/live/live-build-2027-01-07.ics" download>Add to Apple or Outlook</a>
+<a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+<a class="btn" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" id="ics" href="#" download="live-build-2027-01-07.ics">Add to Apple or Outlook</a>
+</div>
+
+<div class="panel" id="meet" style="margin-top:20px;display:none">
+<h2 style="font-size:28px">Your Google Meet link</h2>
+<p class="muted">Save this link. Join a few minutes before 7:00 PM AST on January 7.</p>
+<a class="btn" id="meet-link" href="#" target="_blank" rel="noopener">Join on Google Meet</a>
+<p class="muted" style="font-size:16px">No internet? Dial (PR) +1 787-333-6333, PIN 414 333 430 2248#</p>
 </div>
 
 <section style="padding-top:40px">
 <h2>What happens next</h2>
-<div class="step"><span aria-hidden="true">01</span><div><h3>Watch your email</h3><p class="muted">Your private Google Meet link and a reminder arrive before the session. Check your spam folder just in case.</p></div></div>
+<div class="step"><span aria-hidden="true">01</span><div><h3>Watch your email</h3><p class="muted">We also email you the Google Meet link and a reminder before the session. Check your spam folder just in case.</p></div></div>
 <div class="step"><span aria-hidden="true">02</span><div><h3>Get your things ready</h3><p class="muted">A laptop, your Claude account, your logo, two photos, your phone number, email and booking link.</p></div></div>
 <div class="step"><span aria-hidden="true">03</span><div><h3>Show up and build</h3><p class="muted">Join a few minutes early. By 8 PM your landing page is live.</p></div></div>
 </section>
@@ -120,5 +133,33 @@ footer a{color:var(--gold);font-size:17px}
 <a href="https://www.loogolabs.com">www.loogolabs.com</a>
 </div>
 </footer>
+<script>
+(function () {
+  // Buyers arrive from Stripe with ?session_id=cs_live_... Only then show the
+  // Meet link and put it into the calendar invites.
+  var params = new URLSearchParams(location.search);
+  var sid = params.get('session_id') || '';
+  if (sid.indexOf('cs_live_') !== 0) return;
+  var MEET = 'https://meet.google.com/rwn-qcat-bbg';
+  document.getElementById('meet').style.display = 'flex';
+  document.getElementById('cal').style.display = 'flex';
+  document.getElementById('unpaid').style.display = 'none';
+  document.getElementById('meet-link').href = MEET;
+  var title = 'Loogo Labs Live Build: Build Your Business Landing Page with Claude';
+  var details = 'Join on Google Meet: ' + MEET + '\nOr dial (PR) +1 787-333-6333, PIN 414 333 430 2248#\nBring a laptop, a Claude account, your logo and two photos. Questions: david@loogolabs.com';
+  var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(title)
+    + '&dates=20270107T230000Z%2F20270108T000000Z'
+    + '&details=' + encodeURIComponent(details)
+    + '&location=' + encodeURIComponent(MEET);
+  document.getElementById('gcal').href = g;
+  var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Loogo Labs LLC//Live Builds//EN','METHOD:PUBLISH','BEGIN:VEVENT',
+    'UID:live-build-2027-01-07@loogolabs.com','DTSTAMP:20261210T210000Z','DTSTART:20270107T230000Z','DTEND:20270108T000000Z',
+    'SUMMARY:' + title, 'DESCRIPTION:' + details.replace(/,/g, '\\,'), 'LOCATION:' + MEET, 'URL:' + MEET,
+    'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Loogo Labs Live Build starts in 1 hour','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+})();
+</script>
 </body>
 </html>

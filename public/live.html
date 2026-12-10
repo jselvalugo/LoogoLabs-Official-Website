@@ -259,7 +259,7 @@ body{padding-bottom:76px}
   // set the link's confirmation to redirect to https://www.loogolabs.com/live/confirmed
   // so buyers land on the add-to-calendar page. Until it is set, the seat
   // buttons open an email to David instead of a dead link.
-  var STRIPE_SEAT_URL = '';
+  var STRIPE_SEAT_URL = 'https://buy.stripe.com/5kQ9AM6zueNmeNZeSUa3u0f';
   var fallback = 'mailto:david@loogolabs.com?subject=' + encodeURIComponent('Seat for the January 7 live build');
   document.querySelectorAll('.js-buy').forEach(function (a) {
     a.href = STRIPE_SEAT_URL || fallback;
