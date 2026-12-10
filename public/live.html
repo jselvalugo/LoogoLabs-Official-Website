@@ -64,6 +64,25 @@ footer{background:var(--forest);color:var(--linen);margin-top:48px}
 footer .wrap{padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:16px}
 footer img{height:40px;width:auto}
 footer a{color:var(--gold);font-size:17px}
+.trust{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;color:var(--sage);text-align:center}
+.trust span{white-space:nowrap}
+.details{margin:0 20px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.details h2{font-size:26px;padding:20px 20px 12px}
+.drow{display:flex;gap:12px;padding:12px 20px;border-top:1px solid var(--line);font-size:18px}
+.drow b{min-width:92px;font-weight:700}
+.guarantee{margin:40px 20px 0;border:2px solid var(--forest);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.seal{width:96px;height:96px;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-weight:700}
+.seal b{font-size:30px}.seal span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.host{display:flex;gap:16px;align-items:center}
+.host img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 96px}
+.proof img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{flex:0 0 22px;margin-top:4px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10}
+.sticky p{font-size:15px;line-height:1.25;color:var(--body)}
+.sticky .btn{width:auto;padding:12px 20px;font-size:17px;white-space:nowrap}
+body{padding-bottom:76px}
 </style>
 </head>
 <body>
@@ -75,35 +94,41 @@ footer a{color:var(--gold);font-size:17px}
 </header>
 
 <main>
-<section style="padding-top:40px;padding-bottom:28px;gap:18px">
+<section style="padding-top:36px;padding-bottom:28px;gap:18px">
 <h1>Your customers check your link before they call. <span class="accent">Make it sell.</span></h1>
-<p class="lead">If they find an old post, a broken site or nothing at all, they leave. In one live hour we build your business landing page together, using only Claude. You leave with a working page and a link for your Instagram bio tonight.</p>
-<a class="btn js-buy" href="#seat">Get your seat · $29</a>
-<p class="small">Thursday, January 7 · 7:00 PM AST · Live on Google Meet</p>
+<p class="lead">Right now someone is looking you up, finding an old post or a broken site, and moving on to a competitor. In one live hour we build your business landing page together, using only Claude. You leave with a working page and a link for your Instagram bio that night.</p>
+<a class="btn js-buy" href="#seat">Save my seat · $29</a>
+<div class="trust"><span>7-day money-back guarantee</span><span>Secure checkout by Stripe</span><span>Thu, Jan 7 · 7 PM AST</span></div>
 </section>
 
-<div class="panel" id="when">
-<h2 style="font-size:30px">Build Your Business Landing Page with Claude</h2>
-<p class="rule">Thursday, January 7, 2027<br>7:00 to 8:00 PM AST (Puerto Rico) · 6:00 to 7:00 PM ET<br>Live on Google Meet, hosted by David Selva</p>
-<p style="font-weight:700">Save the date</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="btn btn-sm" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Loogo+Labs+Live+Build%3A+Build+Your+Business+Landing+Page+with+Claude&amp;dates=20270107T230000Z%2F20270108T000000Z&amp;details=Live+on+Google+Meet.+Your+Meet+link+arrives+by+email+after+checkout.+Bring+a+Claude+account%2C+your+logo+and+two+photos.+Details%3A+https%3A%2F%2Fwww.loogolabs.com%2Flive&amp;location=Google+Meet+%28link+sent+by+email%29" target="_blank" rel="noopener">Google Calendar</a>
-<a class="btn btn-sm" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" href="/live/live-build-2027-01-07.ics" download>Apple or Outlook</a>
-</div>
+<div class="details" id="details">
+<h2>Event details</h2>
+<div class="drow"><b>What</b><span>Build Your Business Landing Page with Claude</span></div>
+<div class="drow"><b>When</b><span>Thursday, January 7, 2027<br>7:00 to 8:00 PM AST (Puerto Rico)<br>6:00 to 7:00 PM ET</span></div>
+<div class="drow"><b>Where</b><span>Live on Google Meet. Your private link is emailed after checkout.</span></div>
+<div class="drow"><b>Host</b><span>David Selva, founder of Loogo Labs</span></div>
+<div class="drow"><b>Language</b><span>Built in English, Q&amp;A in English y español</span></div>
+<div class="drow"><b>Price</b><span>$29 per seat, one-time</span></div>
+<div class="drow"><b>Guarantee</b><span>Full refund within 7 days after the session if it wasn't worth it to you</span></div>
 </div>
 
 <section style="padding-top:44px">
 <h2>Sound familiar?</h2>
 <p class="rule">You know you need a website, but it keeps getting pushed to "next month."</p>
-<p class="rule">Website builders feel slow, technical and expensive.</p>
-<p>People DM you asking for prices because there's nowhere to send them.</p>
-<p style="font-size:24px;font-weight:600;line-height:1.25">One hour, built together, <span class="accent">and it's live tonight.</span></p>
+<p class="rule">Website builders feel slow, technical and expensive, and you don't have a weekend to waste.</p>
+<p class="rule">People DM you asking for prices because there's nowhere to send them.</p>
+<p>Every week without a page that sells is a week of customers you never hear from.</p>
 </section>
 
-<section style="padding-top:40px">
+<div class="panel" style="margin-top:36px">
+<h2 style="font-size:30px">Now picture January 8.</h2>
+<p class="muted">A customer asks for your prices. You send one link. They see what you offer, why you're the right choice and a button to call or text you. You didn't hire a designer, learn a website builder or pay for another subscription. You built it yourself, the night before, with a room full of business owners doing the same.</p>
+</div>
+
+<section style="padding-top:44px">
 <h2>What we build together</h2>
 <div class="list">
-<div><p class="date">0:00</p><p class="topic">Welcome and the finished page</p></div>
+<div><p class="date">0:00</p><p class="topic">Welcome and a look at the finished page</p></div>
 <div><p class="date">0:12</p><p class="topic">Claude interviews you and writes your page copy</p></div>
 <div><p class="date">0:22</p><p class="topic">Claude turns it into a mobile-first page</p></div>
 <div><p class="date">0:32</p><p class="topic">Your logo, colors and call, text or WhatsApp buttons</p></div>
@@ -112,36 +137,78 @@ footer a{color:var(--gold);font-size:17px}
 </div>
 </section>
 
-<section style="padding-top:40px">
+<section style="padding-top:44px">
+<h2>You walk away with</h2>
+<ul class="ticks">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Your landing page, live</b> with a link you can share that night</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Copy that sells:</b> headline, problem, solution, offer and FAQs written for your business</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>The two prompts we use,</b> emailed within 24 hours so you can build more pages anytime</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c46618" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Live answers</b> to your own questions, in English or Spanish</span></li>
+</ul>
+</section>
+
+<section style="padding-top:44px">
 <h2>What to bring</h2>
-<p class="rule">A Claude account (a paid plan is recommended)</p>
+<p class="rule">A laptop and a Claude account (a paid plan is recommended)</p>
 <p class="rule">Your logo and two photos of your business</p>
 <p>Your phone number, email and booking link</p>
 </section>
 
-<section id="seat" style="padding-top:44px;gap:16px">
+<section style="padding-top:44px">
+<h2>Your host</h2>
+<div class="host">
+<img src="/founder-david-selva.jpg" alt="David Selva" width="96" height="96">
+<div><h3>David Selva</h3><p class="muted" style="font-size:17px">CEO &amp; Founder, Loogo Labs LLC</p></div>
+</div>
+<p class="muted">David helps small businesses in Orlando and Puerto Rico grow with AI, marketing and automation. He holds a business degree in marketing from the University of Puerto Rico and builds these systems for real clients, so you learn from someone who does the work, not someone reading slides.</p>
+</section>
+
+<section class="proof" style="padding-top:40px">
+<h2>What business owners say about Loogo Labs</h2>
+<img src="/testimonial-sally-butler.png" alt="5-star Facebook recommendation from Sally Butler for Loogo Labs" width="1388" height="576">
+<img src="/testimonial-kristin-pitts.png" alt="5-star Facebook recommendation from Kristin Pitts for Loogo Labs" width="1390" height="458">
+</section>
+
+<div class="guarantee">
+<div class="seal" aria-hidden="true"><b>7</b><span>Day</span><span>Guarantee</span></div>
+<h2 style="font-size:30px">Try it with zero risk</h2>
+<p class="muted">Show up, build with us, and if you don't feel the session was worth your $29, email david@loogolabs.com within 7 days after the live build. You get a full refund. No forms, no questions.</p>
+</div>
+
+<section id="seat" style="padding-top:40px;gap:16px">
 <div class="offer">
-<h2 style="font-size:32px;font-weight:600">Your seat</h2>
+<h2 style="font-size:32px;font-weight:600">Your seat for January 7</h2>
 <ul>
 <li>One 60-minute live build on Google Meet</li>
 <li>Your landing page, live by the end of the session</li>
+<li>Page copy written for your business</li>
 <li>The two prompts we use, sent within 24 hours</li>
 <li>Live Q&amp;A in English and Spanish</li>
+<li>7-day money-back guarantee</li>
 </ul>
 <div style="border-top:1px solid rgba(255,255,248,0.12);padding-top:14px">
-<p class="price">$29<small> / seat</small></p>
+<p class="price">$29<small> one-time</small></p>
 </div>
-<a class="btn btn-light js-buy" href="#seat">Get your seat</a>
-<p style="font-size:15px;color:var(--linen);text-align:center">Secure checkout by Stripe · Your Meet link arrives by email</p>
+<a class="btn btn-light js-buy" href="#seat">Save my seat now</a>
+<p style="font-size:15px;color:var(--linen);text-align:center">Secure checkout by Stripe · Calendar invite and Meet link after checkout</p>
 </div>
 </section>
 
 <section class="faq" style="padding-top:44px;gap:12px">
 <h2>Questions</h2>
-<div class="rule"><h3>Do I need to know how to code?</h3><p class="muted">No. We start from zero and explain each step.</p></div>
+<div class="rule"><h3>Do I need to know how to code?</h3><p class="muted">No. We start from zero and explain every step. If you can write a text message, you can do this.</p></div>
 <div class="rule"><h3>What tools do I need?</h3><p class="muted">Only Claude. No website builder, no plugins, no other subscriptions.</p></div>
-<div><h3>How do I join?</h3><p class="muted">After checkout you get the Google Meet link and a reminder by email.</p></div>
+<div class="rule"><h3>Do I need a paid Claude plan?</h3><p class="muted">It's recommended, so you don't hit usage limits in the middle of the build.</p></div>
+<div class="rule"><h3>How do I join?</h3><p class="muted">Right after checkout you can add the session to your calendar, and your Google Meet link arrives by email.</p></div>
+<div class="rule"><h3>What if it's not for me?</h3><p class="muted">Email david@loogolabs.com within 7 days after the session and we refund your $29 in full.</p></div>
+<div><h3>Is it in Spanish?</h3><p class="muted">We build in English and answer questions in English or Spanish.</p></div>
 </section>
+
+<div class="panel" style="margin-top:40px;text-align:center;gap:16px">
+<h2 style="font-size:32px;line-height:1.12">January 8 comes either way. <span class="accent">Have a page that sells by then.</span></h2>
+<a class="btn js-buy" href="#seat">Save my seat · $29</a>
+<p class="small">Backed by our 7-day money-back guarantee</p>
+</div>
 
 <section style="padding-top:44px">
 <h2>Next live builds</h2>
@@ -181,10 +248,17 @@ footer a{color:var(--gold);font-size:17px}
 </div>
 </footer>
 
+<div class="sticky">
+<p><b>Jan 7 · 7 PM AST</b><br>7-day money-back guarantee</p>
+<a class="btn js-buy" href="#seat">$29 · Get a seat</a>
+</div>
+
 <script>
 (function () {
-  // Paste the $29 Stripe Payment Link for the January 7 seat here. Until it is
-  // set, the seat buttons open an email to David instead of a dead link.
+  // Paste the $29 Stripe Payment Link for the January 7 seat here. In Stripe,
+  // set the link's confirmation to redirect to https://www.loogolabs.com/live/confirmed
+  // so buyers land on the add-to-calendar page. Until it is set, the seat
+  // buttons open an email to David instead of a dead link.
   var STRIPE_SEAT_URL = '';
   var fallback = 'mailto:david@loogolabs.com?subject=' + encodeURIComponent('Seat for the January 7 live build');
   document.querySelectorAll('.js-buy').forEach(function (a) {
