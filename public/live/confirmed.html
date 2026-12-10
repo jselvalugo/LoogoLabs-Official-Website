@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in: January 7 Live Build | Loogo Labs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
+<style>
+:root{--cream:#fffff8;--linen:#f5f1e6;--forest:#232619;--body:#3d4231;--sage:#6b7256;--amber:#c46618;--gold:#eb8226;--line:rgba(35,38,25,0.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--forest);font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:500;font-size:19px;line-height:1.5}
+a{color:var(--forest)}a:hover{color:var(--amber)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto}
+header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+header img{height:38px;width:auto;display:block}
+section{padding:40px 20px 8px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:44px;line-height:1.04;font-weight:500}
+h2{font-size:34px;line-height:1.1;font-weight:500}
+h3{font-size:23px;font-weight:600}
+.accent{color:var(--amber)}
+.label{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+.lead{font-size:20px;color:var(--body)}
+.muted{color:var(--body)}
+.small{font-size:16px;color:var(--sage);text-align:center}
+.btn{display:block;text-decoration:none;background:var(--forest);color:var(--cream);padding:17px 20px;border-radius:999px;font-size:20px;font-weight:700;text-align:center;border:0;font-family:inherit;cursor:pointer;width:100%}
+.btn:hover{color:var(--cream);background:#303228}
+.btn-sm{display:inline-block;width:auto;padding:11px 18px;font-size:16px}
+.btn-light{background:var(--cream);color:var(--forest)}
+.btn-light:hover{background:var(--linen);color:var(--forest)}
+.panel{margin:0 20px;background:var(--linen);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+.rule{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step span{font-size:30px;color:var(--amber);line-height:1;min-width:36px}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px}
+.list div{padding:18px 20px;border-bottom:1px solid var(--line)}
+.list div:last-child{border-bottom:0}
+.date{font-size:15px;font-weight:700;color:var(--sage)}
+.topic{font-size:21px;font-weight:600;line-height:1.25}
+.offer{background:var(--forest);color:var(--cream);border-radius:22px;padding:28px 22px;display:flex;flex-direction:column;gap:14px}
+.offer .label{color:var(--gold)}
+.offer ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.price{font-size:40px;font-weight:700;line-height:1.1}
+.price small{font-size:19px;font-weight:500}
+.faq h3{font-size:22px;font-weight:700}
+form{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+label{font-weight:700}
+input,textarea{font:inherit;font-size:18px;padding:13px 14px;border:1px solid rgba(35,38,25,0.35);border-radius:12px;background:var(--cream);color:var(--forest);width:100%}
+textarea{resize:vertical}
+.status{font-size:17px;min-height:1.5em}
+footer{background:var(--forest);color:var(--linen);margin-top:48px}
+footer .wrap{padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:16px}
+footer img{height:40px;width:auto}
+footer a{color:var(--gold);font-size:17px}
+.trust{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;color:var(--sage);text-align:center}
+.trust span{white-space:nowrap}
+.details{margin:0 20px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.details h2{font-size:26px;padding:20px 20px 12px}
+.drow{display:flex;gap:12px;padding:12px 20px;border-top:1px solid var(--line);font-size:18px}
+.drow b{min-width:92px;font-weight:700}
+.guarantee{margin:40px 20px 0;border:2px solid var(--forest);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.seal{width:96px;height:96px;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-weight:700}
+.seal b{font-size:30px}.seal span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.host{display:flex;gap:16px;align-items:center}
+.host img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 96px}
+.proof img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{flex:0 0 22px;margin-top:4px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10}
+.sticky p{font-size:15px;line-height:1.25;color:var(--body)}
+.sticky .btn{width:auto;padding:12px 20px;font-size:17px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="https://www.loogolabs.com" aria-label="Loogo Labs home"><img src="/logo-horizontal.svg" alt="Loogo Labs" width="148" height="38"></a>
+</header>
+<main>
+<section style="padding-top:40px;gap:16px">
+<h1>You're in. <span class="accent">See you January 7.</span></h1>
+<p class="lead">Thank you for grabbing your seat. Your receipt from Stripe is on its way to your email.</p>
+</section>
+
+<div class="panel" style="margin-top:12px">
+<h2 style="font-size:28px">Add it to your calendar now</h2>
+<p class="muted">Thursday, January 7, 2027 · 7:00 to 8:00 PM AST (6:00 to 7:00 PM ET)</p>
+<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Loogo+Labs+Live+Build%3A+Build+Your+Business+Landing+Page+with+Claude&amp;dates=20270107T230000Z%2F20270108T000000Z&amp;details=Live+on+Google+Meet.+Your+Meet+link+arrives+by+email.+Bring+a+laptop%2C+a+Claude+account%2C+your+logo+and+two+photos.+Questions%3A+david%40loogolabs.com&amp;location=Google+Meet+%28link+sent+by+email%29" target="_blank" rel="noopener">Add to Google Calendar</a>
+<a class="btn" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" href="/live/live-build-2027-01-07.ics" download>Add to Apple or Outlook</a>
+</div>
+
+<section style="padding-top:40px">
+<h2>What happens next</h2>
+<div class="step"><span aria-hidden="true">01</span><div><h3>Watch your email</h3><p class="muted">Your private Google Meet link and a reminder arrive before the session. Check your spam folder just in case.</p></div></div>
+<div class="step"><span aria-hidden="true">02</span><div><h3>Get your things ready</h3><p class="muted">A laptop, your Claude account, your logo, two photos, your phone number, email and booking link.</p></div></div>
+<div class="step"><span aria-hidden="true">03</span><div><h3>Show up and build</h3><p class="muted">Join a few minutes early. By 8 PM your landing page is live.</p></div></div>
+</section>
+
+<div class="guarantee">
+<div class="seal" aria-hidden="true"><b>7</b><span>Day</span><span>Guarantee</span></div>
+<h2 style="font-size:26px">You're covered</h2>
+<p class="muted">If the session isn't worth your $29, email david@loogolabs.com within 7 days after the live build for a full refund.</p>
+</div>
+
+<section style="padding-top:40px;text-align:center">
+<p class="muted">Questions before the session? <a href="mailto:david@loogolabs.com">david@loogolabs.com</a></p>
+</section>
+</main>
+</div>
+<footer>
+<div class="wrap">
+<img src="/logo-horizontal-cream.svg" alt="Loogo Labs" width="156" height="40">
+<span>Live builds by Loogo Labs LLC · Orlando and Puerto Rico</span>
+<a href="https://www.loogolabs.com">www.loogolabs.com</a>
+</div>
+</footer>
+</body>
+</html>
