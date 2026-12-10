@@ -93,6 +93,14 @@
   to = "/crm.html"
   status = 200
 
+# The Build Club membership page became the single-seat live build page
+# (Dec 2026). Old /community links land on /live.
+[[redirects]]
+  from = "/community"
+  to = "/live"
+  status = 301
+  force = true
+
 # Pricing is withdrawn while plans are reworked; send old links home rather
 # than to a 404.
 [[redirects]]
