@@ -131,14 +131,14 @@ input,textarea{font-size:16px}
 
 <div class="panel" id="cal" style="margin-top:12px;display:none">
 <h2 style="font-size:24px">Add it to your calendar now</h2>
-<p class="muted">Thursday, January 7, 2027 · 7:00 to 8:00 PM AST (6:00 to 7:00 PM ET)</p>
+<p class="muted">Thursday, January 7, 2027 · 7:00 to 8:00 PM EST (8:00 PM in Puerto Rico)</p>
 <a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
 <a class="btn" style="background:var(--cream);color:var(--forest);border:1.5px solid var(--forest)" id="ics" href="#" download="live-build-2027-01-07.ics">Add to Apple or Outlook</a>
 </div>
 
 <div class="panel" id="meet" style="margin-top:20px;display:none">
 <h2 style="font-size:24px">Your Google Meet link</h2>
-<p class="muted">Save this link. Join a few minutes before 7:00 PM AST on January 7.</p>
+<p class="muted">Save this link. Join a few minutes before 7:00 PM EST (8:00 PM in Puerto Rico) on January 7.</p>
 <a class="btn" id="meet-link" href="#" target="_blank" rel="noopener">Join on Google Meet</a>
 <p class="muted" style="font-size:16px">No internet? Dial (PR) +1 787-333-6333, PIN 414 333 430 2248#</p>
 </div>
@@ -186,12 +186,12 @@ input,textarea{font-size:16px}
   var details = 'Join on Google Meet: ' + MEET + '\nOr dial (PR) +1 787-333-6333, PIN 414 333 430 2248#\nBring a laptop, a Claude account, an idea for your page and a photo or two. Questions: david@loogolabs.com';
   var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent(title)
-    + '&dates=20270107T230000Z%2F20270108T000000Z'
+    + '&dates=20270108T000000Z%2F20270108T010000Z'
     + '&details=' + encodeURIComponent(details)
     + '&location=' + encodeURIComponent(MEET);
   document.getElementById('gcal').href = g;
   var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Loogo Labs LLC//Live Builds//EN','METHOD:PUBLISH','BEGIN:VEVENT',
-    'UID:live-build-2027-01-07@loogolabs.com','DTSTAMP:20261210T210000Z','DTSTART:20270107T230000Z','DTEND:20270108T000000Z',
+    'UID:live-build-2027-01-07@loogolabs.com','DTSTAMP:20261210T210000Z','DTSTART:20270108T000000Z','DTEND:20270108T010000Z',
     'SUMMARY:' + title, 'DESCRIPTION:' + details.replace(/,/g, '\\,'), 'LOCATION:' + MEET, 'URL:' + MEET,
     'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Loogo Labs Live Build starts in 1 hour','END:VALARM',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
