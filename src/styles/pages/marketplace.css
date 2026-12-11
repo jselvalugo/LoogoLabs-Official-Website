@@ -626,3 +626,8 @@
 }
 .ms-banner__wait .mk-gate__row { flex-direction: column; }
 .ms-banner__wait .mk-gate__row .ll-btn { justify-content: center; }
+
+/* AdSense units (src/components/ads/AdSlot.jsx) */
+.ms-ad { display: block; margin-top: 28px; margin-bottom: 0; min-height: 90px; }
+.ms-ad__label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted, #7a7368); margin-bottom: 6px; }
+.ms-ad--grid { grid-column: 1 / -1; margin-top: 4px; margin-bottom: 4px; }
