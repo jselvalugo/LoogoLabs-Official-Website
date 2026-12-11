@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `customer-stories-before-details-fade`,
+    title: `Get This Year's Customer Stories Before the Details Fade`,
+    excerpt: `A customer can still describe in December the water stain that made them call you last spring, and that detail is worth more than anything an AI could invent about them.`,
+    tags: `AI Content Workflow, Customer Stories, Home Services`,
+    content: `The proof section on most service-business websites I look at is a row of five-star quotes that could belong to anyone. "Great communication, very professional." "Would definitely use again." They're real, and they still do almost nothing, because the next three companies a shopper checks have the same row with the same words in it.
+
+What a nervous shopper wants is a story close to their own: a house and a problem that look like theirs, and how it turned out. You did dozens of those jobs this year. Almost none of them exist anywhere a stranger can read them.
+
+## Why this month and not in spring
+
+Memory is the deadline. A customer whose roof you replaced in May can still tell you, today, what the old leak did to the bedroom ceiling and why they picked you over the second quote. By spring that same job will have shrunk to "it went fine." The details that make a story believable are the first ones to go.
+
+December also has a few slower afternoons in it for a lot of trades, and January is when many owners rebuild their website or start new ads. Stories gathered now are ready for both. In my experience, the ones planned for after the holidays don't get gathered at all.
+
+## What the shortcut gets wrong
+
+The tempting move is to give an AI tool the job details and ask for a case study. It will hand back something smooth. The homeowner was "thrilled," the project came in "on time and on budget," and there may even be a line in quotation marks that nobody ever said. A tool writing from a job ticket has to fill the gaps with something, and what it fills them with is the plausible version of a happy customer.
+
+That's a problem twice over. A made-up quote put in a real customer's mouth is fabricated proof, whatever you meant by it. And it reads like every other company's polished page, which is the exact problem you set out to fix.
+
+## The part AI is good at
+
+AI earns its keep one step later, on the transcript. A ten-minute call with a customer wanders. It drifts to the weather and to a long aside about their brother-in-law. Buried in it are maybe four sentences that matter. Finding those and putting them in order is slow work for a person, and it's something these tools handle well, as long as the instruction is strict.
+
+The instruction I give goes roughly like this: use only sentences the customer actually said; you may cut words but never add them; keep their phrasing even when it's clumsy; flag anything you're unsure of instead of smoothing it over. Then I check every line of the draft against the transcript myself. If a sentence isn't in there, it comes out.
+
+## Five stories before the year ends
+
+- Pick five jobs from this year that a future customer would recognize as their own situation. Not your five biggest, the five most typical of the work you want more of.
+- Call each customer, ask if they'd spend ten minutes telling you how the job went, and ask permission before you record.
+- Ask them to start before you were involved: what they noticed first and what they were afraid it would turn into. Then let them walk you through the day of the job and what's different at home now.
+- Get a transcript, have the AI pull out the customer's own words under the rules above, and trim it to about 150 words.
+- Send the finished story back and ask the customer to approve it and to say how they'd like to be named. First name and town is usually enough.
+
+The part before you showed up does the most work. Someone searching right now is standing exactly where that customer stood, staring at the stain or listening to the noise, and a story that opens there is one they recognize as theirs. Most service pages skip that moment entirely, because by the time the company arrives it's already over.
+
+## Where the stories go
+
+Put each story on the service page it matches, not on a testimonials page nobody opens. The leaking-roof story belongs on the roof-replacement page; the one about a cramped crawlspace belongs on the insulation page. A single sentence from one can carry an ad, as long as the customer approved that sentence too.
+
+Keep the recordings and the approvals in a folder. If anyone ever asks where a quote came from, you can play it back.
+
+## Make the first call this week
+
+Open your list of this year's finished jobs and write down five customers whose work looks like what you want more of next year. Call the first one this week, while they can still describe exactly what that ceiling looked like.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
