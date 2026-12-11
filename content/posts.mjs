@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `gift-ads-after-last-shipping-day`,
+    title: `Your Gift Ads Don't Know Your Last Shipping Day Has Passed`,
+    excerpt: `After your last shipping day, a gift ad is either selling a late present or nothing at all, unless you decide in advance what it should sell instead.`,
+    tags: `AI for Paid Ads, Shipping Cutoff, Online Shop Owners`,
+    content: `The last parcel that can reach a doorstep by Christmas will leave your shop within the next week or two, and your ads won't notice. The same video of the same gift box keeps running. The headline still says "wrapped and ready for the 25th." The ad account sees steady sales and keeps bidding, because it has no idea that every order placed from that afternoon on will arrive on the 27th.
+
+I see two reactions to this in small shops, and both cost money. One owner leaves everything running and spends the last week of December answering "where is my order" messages and refunding gifts that showed up late. The other switches every ad off the moment the cutoff passes and walks away from the most motivated buyers of the year: people who still need something for someone and have run out of time.
+
+There's a third option. It has to be set up before the cutoff, not on the day.
+
+## Your date is earlier than the carrier's
+
+The carrier's published last day isn't your last day. Yours is that date minus however long an order sits before it's packed, and in December that gap is longer than most owners admit. If the carrier says the 18th for standard delivery and you're running two days behind, your real cutoff is the 16th.
+
+Write down one date for each shipping option you actually offer: standard, faster, and local pickup if you do it. Then add one more, the day you'd stop trusting even the fastest option. Those are the days your ads change.
+
+An AI tool can lay those dates out as a list with weekdays next to them, which is handy when you're juggling three options. Check each weekday against a real calendar before you trust it. What it can't give you is your carrier's dates or an honest read of how far behind your packing table is.
+
+## Decide what the ads sell after that day
+
+Someone shopping on December 21 still wants to hand a person something on the 25th. Your job is to give them something true to buy. Which option fits depends on your shop:
+
+- A digital gift card that arrives by email within minutes, with a printable version that fits in a card.
+- The real product, sold plainly as arriving after Christmas, with a printable picture of what's coming so there's something to unwrap.
+- Local pickup, if you can staff it, with the pickup days written into the ad itself.
+
+Each one needs its own ad, its own page or page section, and its own line at checkout. A gift card ad that opens a product page still wearing a "get it by Christmas" banner breaks the promise too, just more quietly.
+
+## Write the second set of ads now
+
+Here an AI tool is genuinely useful. Give it your best-performing gift ad and the after-cutoff offer you picked, and ask for versions that say plainly what the buyer gets and when. Tell it to keep the tone of your current ad and not to add any delivery promise you didn't give it. Then read every line it hands back for any date or delivery promise you didn't put there.
+
+It's also good at the dull search. Paste in your ad text, the banners on your product pages, your checkout notes and the answers your chat assistant gives, and ask it to list every sentence that implies arrival before the 25th. That's your change list for cutoff day. It can only search what you paste, so any headlines your ad account wrote for itself from your pages need a look of their own.
+
+Choosing the offer is the part it can't do. Whether a gift card suits what you sell, or whether your customers would be happy with a late parcel and a printed picture, comes from knowing them.
+
+## Schedule it rather than remember it
+
+Set end dates on the gift-shipping ads so they stop on their own, and start dates on the after-cutoff set so it begins that same morning. Don't count on doing it by hand during the busiest packing week of the year. Give the new set a smaller budget, too. It's selling a smaller thing to a smaller crowd, and it should prove itself for a few days before it gets more money.
+
+The cost of leaving it alone is easy to work out. If your gift ads spend $40 a day and run five days past your real cutoff, that's $200 spent selling a promise you can't keep, before you count the refunds and the reviews from people who had nothing to hand over on Christmas morning.
+
+## Put the real date on the wall
+
+This week, look up your carrier's last standard delivery date, subtract your packing backlog, and write the result on the wall above your packing table. Then open your ad account and set that date as the end date on every ad that promises a gift in time. The replacement ads can wait a day. The end date can't.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
