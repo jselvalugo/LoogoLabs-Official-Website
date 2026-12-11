@@ -11,6 +11,63 @@
 
 export const posts = [
   {
+    slug: `med-spa-rebooking-texts-lock-screen`,
+    title: `Your AI Rebooking Texts Put the Treatment on the Lock Screen`,
+    excerpt: `When an AI tool personalizes a med spa follow-up with the treatment name, it shows that detail to anyone who glances at the client's phone.`,
+    tags: `Lead Follow-Up, Client Privacy, Med Spas`,
+    content: `A rebooking text that names the client's treatment gets read by whoever is holding her phone when it arrives. That might be her. It might be her teenager borrowing it for a game, or the coworker sitting beside her when the preview lights up on the desk. "Hi Dana, it's been 12 weeks since your forehead lines treatment, time to book your touch-up!" is a friendly message to send. It is not a friendly message to have read aloud by someone else.
+
+I see this more now that med spa owners are letting AI tools write their follow-up. The tools are told to personalize, and the most personal thing in the client record is the treatment. So the tool puts it front and center, in the first line, which is exactly the part a locked phone shows.
+
+## Why the AI keeps doing it
+
+Nobody told it not to. When you ask for a warmer, more personal rebooking text and hand over the client record, the tool reaches for the most specific detail it can find. For a dental cleaning or an oil change, that instinct is harmless. For injectables, body contouring, hair removal or a weight-loss program, it turns a reminder into a disclosure.
+
+The tool has no way to know which of your services a client would happily post about and which she has told nobody about. Some clients bring a friend to every appointment. Others pay in cash. The record doesn't say which is which, and the AI can't guess.
+
+That part is your call, and it has to be made once, in writing, before the tool sends anything else.
+
+## Write the field list before the next message goes out
+
+Open your client record and sort every field into two piles: what any message may use, and what stays out of messages entirely.
+
+For most med spas I'd start the "may use" pile with:
+
+- First name
+- Your business name
+- The provider's first name
+- The date and time of the appointment
+- A general word like "appointment," "visit" or "follow-up"
+
+And the "stays out" pile with:
+
+- Treatment or product names
+- Body areas
+- Units, syringes or session counts
+- Before-and-after notes
+- Anything about weight, skin conditions or medical history
+
+Then put that list into the instructions your AI tool works from, in plain words: "Never mention treatment names, body areas or results in a text or email subject line. Refer to the visit as an appointment." Find the place your tool keeps standing instructions and put it there. If it has no such place, that's worth knowing before you renew it.
+
+## Give clients a way to opt into detail
+
+Some clients want the specifics. A client on a package wants to know she has two sessions left. You can still tell her, just not in the preview.
+
+The pattern I set up for clients is simple. The text stays neutral: "Hi Dana, you're due for a follow-up with Maria. Reply BOOK and we'll find a time." The detail lives behind a tap, in a secure link, or on the call when she books. If a client tells you she doesn't mind seeing it all in the text, note that on her record and let her messages say more. Make it her choice, not the default.
+
+## Where AI is still useful here
+
+AI is good at the part that comes after this decision. Give it your field list and your current templates, and ask it to flag every line that breaks the list. It's quick at spotting the subject line that says "your filler results," especially across thirty old templates nobody has opened in a year.
+
+It's also good at keeping a neutral message warm. "You're due for a follow-up" can sound cold, and a tool can give you five versions that sound like your front desk without naming a single service.
+
+What it can't do is decide where the line sits for your clients. And it can't judge your legal obligations. If you handle medical records, ask whoever advises you on patient privacy what your messages may contain, and make the field list match their answer, not the tool's default.
+
+## Read your texts the way a stranger would
+
+This week, book a fake client in your own system with your own phone number, give her your most private-feeling service, and let the next automated rebooking text and email go out to you. Lock your phone. Read only what shows on the screen and in the inbox preview, and ask one question: would your quietest client be fine with someone else reading that? If the answer is no, the field list goes into your tool before Monday.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
