@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `faq-from-real-customer-questions`,
+    title: `Your FAQ Answers Questions Nobody Asked You This Year`,
+    excerpt: `The questions that decide whether a stranger hires you are already sitting in this year's texts and forms, and your FAQ should be built from those, not from a list a tool made up.`,
+    tags: `AI Search Visibility, FAQ Pages, Home Service Owners`,
+    content: `Most of the FAQ pages I open on small business websites were written to fill a page, not to answer anyone. "Are you licensed and insured?" "What areas do you serve?" "Why choose us?" They read fine, but none of them sounds like a real person typing into a phone. Often somebody asked an AI tool for ten frequently asked questions about a company in their trade, got ten, and pasted them in.
+
+Meanwhile the questions people really ask are sitting in your phone. Every first text, every web form, every "quick question" email from this year is a record of what a stranger needed to know before they would hire you. December is the one month when you have twelve months of them in one place, and maybe a few slow afternoons to read them.
+
+## What the made-up questions cost
+
+A customer who can't find their question answered on your site does one of two things. They message you and wait, or they go back and try the next company. If you reply fast, the first is fine. In January, when the phone picks up again and you're behind, it often isn't.
+
+There's a second reader now, too. When someone asks an AI assistant whether a local company does a certain job, or how that job usually works, the assistant can only repeat what it can find written down somewhere. "Why choose us?" gives it nothing to repeat. A plain sentence saying whether you'll replace just the springs on a twenty-year-old garage door gives it something it can actually use.
+
+## Collect the questions in the customer's words
+
+Set aside an hour. Go through this year's first messages: texts to the business line, form submissions, emails, and any notes you jot down after calls. Only the first message from each new person matters, because that's where the deciding questions live.
+
+Copy every question into one document exactly as it was written, typos included. "do u do just the springs or the whole door". "can someone come after 5". "is the estimate free or is there a trip charge". Don't tidy them up yet. The wording is part of what you're collecting, because it's how the next customer will phrase it.
+
+If you take three new inquiries a week, that's around 150 first messages for the year. Not all of them contain a question, and you don't need all of them. A hundred lines is plenty to work with.
+
+## Let AI sort the pile, then take the pen back
+
+Sorting is the part AI does well. Paste the list in and ask it to group the questions that are asking the same thing, count how many land in each group, and keep two or three of the original wordings under each one. Then spend ten minutes checking its groups against your list, because it will sometimes merge two questions that only look alike.
+
+Don't let it write the answers. Ask it to, and it will answer the way a typical company in your trade would, which is exactly where it goes wrong. It doesn't know your trip charge, whether you work Saturdays, or that you stopped taking commercial jobs in March. It will give a confident answer anyway, and a wrong answer on your own site is worse than no answer, because now an assistant can repeat it to the next person who asks.
+
+So the answers are yours. Two to four sentences each, the way you'd say it on the phone. If the honest answer is "it depends," say what it depends on.
+
+## Rebuild the page from the top group down
+
+Put the groups in order of how often they came up, the most asked first. Use the customer's wording for each question, cleaned up only enough to read well. "Can you replace only the springs?" is a better question than "Spring Replacement Services."
+
+Delete every old question that nobody asked you this year. If you can't remember a single person asking it, it goes.
+
+A few questions will deserve more than a line at the bottom of a page. If a quarter of this year's inquiries asked whether you work on one particular kind of system, that belongs near the top of the matching service page, where people land, not only in the FAQ.
+
+## One hour, twenty messages
+
+Open your texts this week and scroll back to January. Copy the first message from your first twenty new customers into a note, word for word. Then open your FAQ page and count how many of those twenty would have found their answer there. If the count is low, you know what the next free afternoon is for.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
