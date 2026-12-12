@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight, Bell, BookOpenText, Brain, Browser, CalendarBlank, CaretDown, ChartLineUp, ChatsCircle, Check, ClipboardText,
   CookingPot, Crosshair, DownloadSimple, EnvelopeSimple, Eye, FileText, FilmSlate, LinkSimple, LockSimple,
-  CaretLeft, CaretRight, MagnifyingGlass, Megaphone, Notebook, ShieldCheck, Storefront, PenNib, Printer, RocketLaunch, SlidersHorizontal, Sparkle, Star, Student, Table, X,
+  CaretLeft, CaretRight, MagnifyingGlass, Megaphone, Newspaper, Notebook, ShieldCheck, Storefront, PenNib, Printer, RocketLaunch, SlidersHorizontal, Sparkle, Star, Student, Table, X,
 } from '@phosphor-icons/react';
 import Button from '../components/core/Button';
 import { openBooking } from '../lib/booking';
@@ -19,7 +19,7 @@ import { AD_SLOTS, loadAdSense } from '../lib/ads';
 const ICONS = {
   Megaphone, ClipboardText, LinkSimple, EnvelopeSimple, RocketLaunch, MagnifyingGlass, Brain, CalendarBlank,
   FilmSlate, PenNib, ChartLineUp, Browser, ChatsCircle, Star, Crosshair, FileText,
-  Sparkle, DownloadSimple, BookOpenText, Notebook, Table, Printer, CookingPot, Student,
+  Sparkle, DownloadSimple, BookOpenText, Notebook, Table, Printer, CookingPot, Student, Newspaper,
 };
 // Digital downloads, shaped like skills so the same card and detail panel show them.
 const DL_CAT = Object.fromEntries(DOWNLOAD_CATEGORIES.map((c) => [c.key, c]));

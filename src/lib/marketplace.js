@@ -118,6 +118,28 @@ export const SKILLS = [
     prompt: 'Write a 14-day trial-to-paid sequence. Activation is connecting the first ad account.',
   },
   {
+    slug: 'newsletter-builder',
+    name: 'Monthly Newsletter Builder',
+    category: 'Email',
+    tier: 'free',
+    added: '2026-12-12',
+    leadMagnet: true,
+    icon: 'Newspaper',
+    tagline: 'Turn this month’s news into a newsletter your customers actually open.',
+    description:
+      'Your list goes quiet because nobody knows what to write, so the newsletter never goes out. Give Claude whatever happened this month, messy notes are fine, and it picks the one story your customers care about, then writes the full issue with subject lines, preview text, one clear call to action and a plain-text version. A year-in-review mode is built in for December and January, and it never invents news, numbers or reviews.',
+    outputs: [
+      'Five subject lines and three preview texts',
+      'The full newsletter with image and alt-text markers',
+      'Plain-text version and a tagged link list',
+      'Pre-send checklist',
+      'Two social posts that point to the lead story',
+      'Three topic ideas for next month',
+    ],
+    inside: ['Step-by-step newsletter skill with a year-in-review mode', 'Pre-send checklist you can reuse every month'],
+    prompt: 'Write our December newsletter. We finished 40 heater tune-ups, hired a new tech, and our tune-up offer ends Dec 31.',
+  },
+  {
     slug: 'saas-launch-playbook',
     name: 'SaaS Launch Playbook',
     category: 'Strategy',
