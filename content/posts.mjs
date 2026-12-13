@@ -11,6 +11,55 @@
 
 export const posts = [
   {
+    slug: `ai-emails-false-last-chance`,
+    title: `Every December Email Says Last Chance. The Real One Won't Land.`,
+    excerpt: `When every email this month says something is ending, customers stop believing it just before the one deadline that is real: your last shipping day.`,
+    tags: `Follow-Up and Email, Holiday Promotions, Online Shop Owners`,
+    content: `There is a sentence in this month's drafts that you never decided on. "Ends at midnight." "Only a few left." "Final hours to order." You asked an AI tool for a cheerful email about your gift sets, it handed back something with a pulse, and the pulse came from a deadline that doesn't exist. The sale runs through the 20th. There are forty gift sets on the shelf in the back room.
+
+It reads well, so it goes out. Then the next draft does the same thing, and so does the one after that.
+
+## Why the tool keeps doing it
+
+A drafting tool learned from a great many sales emails, and a lot of them lean on a clock or a shrinking pile. Ask it for something persuasive and it reaches for those handles, because that's what a persuasive sales email usually looks like. It isn't lying on purpose. It has no idea when your sale ends or how many you have, and nobody told it those details are facts rather than decoration.
+
+So it fills the gap with whatever sounds most like a sale. In a draft, "only a few left" and "comes in navy and sage" look like the same kind of sentence. Only one of them is a claim you can be held to.
+
+## What it costs you by the 18th
+
+Picture a shop that emails its list twice a week in December. By the middle of the month, readers have been told four or five times that something is ending. Each time, they came back a few days later and found it still running. Nobody felt cheated, exactly. They just learned that your "last chance" doesn't mean anything.
+
+Then your real deadline arrives: the last day you can pack an order and still get it there before Christmas. It's the one email this month that has to be believed, and it goes out in the same voice as the four that weren't true. The people who would have ordered that afternoon assume there's another week. They find out otherwise on the 23rd.
+
+There's a plainer problem too. Telling customers stock is low when it isn't, or that a price ends when it doesn't, is exactly the kind of claim consumer protection rules exist for. I'm not a lawyer, and I don't need to be to tell you to keep it out of writing.
+
+## Give it the facts before it writes
+
+The fix starts before the draft. Keep a short note for each promotion and paste it in every time you ask for an email or a text about it. For the gift sets, mine would look like this:
+
+- Offer: 15% off gift sets, no code needed
+- Real end: December 20, 11:59 p.m.
+- Stock: about 40, not worth mentioning
+- Last day to order for delivery by the 24th: December 17
+- Allowed urgency: the order-by date and the real end date, nothing else
+
+Then add one line to the request: "Don't mention any deadline, quantity or time pressure that isn't in this note." In my experience a drafting tool follows a plain instruction like that most of the time. Not every time, which is why there's a second step.
+
+## Sweep for clocks and piles before you send
+
+Before anything goes out, search the draft for the words that carry a time or a quantity: last, final, ends, tonight, midnight, hours, only, left, few, hurry, gone, limited. Each one either matches the note or comes out. It takes two minutes, and they're the two minutes that keep your word.
+
+AI can help with this part too, as long as it has the note. Paste the draft and the note together and ask it to list every sentence that promises something about time, stock or price, with the matching line from the note beside it, or "none" when there isn't one. It's good at finding those sentences. Deciding whether each one is true stays with you, because only you know what's on that shelf.
+
+## Spend the word "last" once
+
+The deadline worth protecting this month is your real shipping cutoff. Let it be the only email with "last" in the subject line, and write it as plainly as you can: the date, the hour, and what happens after. "Order by Thursday at 2 p.m. and it arrives by the 24th. After that we'll still ship, but it will land after Christmas." That reads as believable because it's ordinary, and because nothing you sent before it made the same claim.
+
+## Count your endings before the next send
+
+Open the promotional emails and texts you've sent since December 1 and count how many said something was ending, running out or nearly gone. Next to each, write down what actually happened. If the count is higher than the number of real deadlines you had, write the facts note for your next promotion before you ask for another draft.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
