@@ -17,6 +17,33 @@ const Wrap = ({ children, style, className, id }) => (
 
 // ── What we do, in plain words ─────────────────────────────────────────────
 // Four service lines. Each says what it is, then exactly what the client gets.
+// Real creative from our Geros Studio partnership, shown on the social and ads cards.
+const GS = '/work/geros-studio/';
+const SHOTS_SOCIAL = [
+  { src: GS + 'social-bendita-holiday-story.webp', en: 'Holiday story for Bendita', es: 'Historia navideña para Bendita' },
+  { src: GS + 'social-bendita-strawberry-cups.webp', en: 'Product post for Bendita', es: 'Publicación de producto para Bendita' },
+  { src: GS + 'social-agua-de-limon-beach.webp', en: 'Lifestyle post for Agua de Limón', es: 'Publicación de estilo de vida para Agua de Limón' },
+];
+const SHOTS_ADS = [
+  { src: GS + 'ads-sandals-offer.webp', en: 'Footwear ad with a direct-message call to action', es: 'Anuncio de calzado con llamada a mensaje directo' },
+  { src: GS + 'ads-agua-de-limon-bag.webp', en: 'Brand ad creative for Agua de Limón', es: 'Creatividad de anuncio para Agua de Limón' },
+  { src: GS + 'ads-denim-jacket.webp', en: 'Product ad creative for apparel', es: 'Creatividad de anuncio para ropa' },
+];
+
+function WorkStrip({ shots, es }) {
+  if (!shots) return null;
+  return (
+    <figure className="hm-shots">
+      <div className="hm-shots__row">
+        {shots.map(s => (
+          <img key={s.src} src={s.src} alt={es ? s.es : s.en} width="480" height="853" loading="lazy" decoding="async" />
+        ))}
+      </div>
+      <figcaption>{es ? 'Trabajo real con Geros Studio' : 'Real work with Geros Studio'}</figcaption>
+    </figure>
+  );
+}
+
 const SERVICES = [
   {
     title: 'Marketing strategy',
@@ -29,12 +56,14 @@ const SERVICES = [
     summary: 'Show up every week with content that sounds like you: short-form video, carousels and posts made to get attention and turn followers into customers.',
     gets: ['Short-form video and Reels editing', 'UGC and creator content', 'Monthly content calendar, hooks and captions', 'Instagram, Facebook, TikTok and LinkedIn'],
     price: '$500–$2,000/mo, based on industry and volume',
+    shots: SHOTS_SOCIAL,
   },
   {
     title: 'Paid ads',
     summary: 'Google, Facebook, Instagram and YouTube ads aimed at the people most likely to buy, with tracking so you see which dollars bring customers.',
     gets: ['Campaign setup, targeting and ad creative', 'Landing pages that match the ad', 'Conversion tracking set up first', 'Results explained in plain English'],
     price: '$500/mo minimum, or 20% of ad spend (whichever is higher)',
+    shots: SHOTS_ADS,
   },
   {
     title: 'Websites, CRM & automation',
@@ -55,12 +84,14 @@ const SERVICES_ES = [
     summary: 'Aparece cada semana con contenido que suena a ti: videos cortos, carruseles y publicaciones hechos para captar atención y convertir seguidores en clientes.',
     gets: ['Edición de videos cortos y Reels', 'Contenido UGC y de creadores', 'Calendario mensual, ganchos y textos', 'Instagram, Facebook, TikTok y LinkedIn'],
     price: '$500–$2,000/mes, según industria y volumen',
+    shots: SHOTS_SOCIAL,
   },
   {
     title: 'Anuncios pagados',
     summary: 'Anuncios en Google, Facebook, Instagram y YouTube dirigidos a quienes tienen más probabilidad de comprar, con medición para ver qué dólares traen clientes.',
     gets: ['Configuración, segmentación y creatividades', 'Páginas de destino que coinciden con el anuncio', 'Medición de conversiones desde el inicio', 'Resultados explicados en palabras simples'],
     price: '$500/mes mínimo, o 20% de la inversión (lo que sea mayor)',
+    shots: SHOTS_ADS,
   },
   {
     title: 'Sitios web, CRM y automatización',
@@ -222,7 +253,7 @@ function Carousel({ es, items }) {
             <h3>{s.title}</h3>
             <p>{s.summary}</p>
             <ul className="hm-gets">{s.gets.map(g => <li key={g}>{g}</li>)}</ul>
-            
+            <WorkStrip shots={s.shots} es={es} />
           </article>
         ))}
       </div>
@@ -284,7 +315,7 @@ function Scene({ es, items, onNavigate }) {
                 <h3>{s.title}</h3>
                 <p>{s.summary}</p>
                 <ul className="hm-gets">{s.gets.map(g => <li key={g}>{g}</li>)}</ul>
-                  
+                <WorkStrip shots={s.shots} es={es} />
               </motion.div>
             </AnimatePresence>
           </div>
