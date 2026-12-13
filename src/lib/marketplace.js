@@ -48,6 +48,28 @@ export const CATEGORIES = ['All', 'Brand', 'Social', 'Paid ads', 'Conversion', '
 
 export const SKILLS = [
   {
+    slug: 'year-end-marketing-scorecard',
+    name: 'Year-End Marketing Scorecard',
+    category: 'Tracking',
+    tier: 'free',
+    added: '2026-12-13',
+    leadMagnet: true,
+    icon: 'PresentationChart',
+    tagline: 'Know which channels earned their money this year, and where next year’s budget should go.',
+    description:
+      'Most owners end the year with a feeling about their marketing, not an answer. Hand Claude your ad exports, a spreadsheet or rough numbers and it builds a channel-by-channel scorecard (cost per lead, cost per customer, return on spend, profit after ad cost), gives every channel a Scale, Keep, Fix, Cut or Test verdict, finds the leaks, and works next year’s budget and Q1 plan back from your revenue goal. Every estimate is labeled, and nothing is invented.',
+    outputs: [
+      'Channel scorecard table plus CSV',
+      'Scale / Keep / Fix / Cut / Test verdict for every channel',
+      'Leaks and tracking fixes, most costly first',
+      'Next year’s budget worked back from your goal',
+      'Three Q1 bets with pass/fail numbers',
+      'A one-page summary for your partner or bookkeeper',
+    ],
+    inside: ['SKILL.md with the full review method and a worked HVAC example', 'Blank scorecard template (scorecard-template.md)'],
+    prompt: 'Here are our 2026 numbers from Google Ads, Meta and the CRM. What worked, what should we cut, and how do we hit $500K next year?',
+  },
+  {
     slug: 'brand-brain',
     name: 'Brand Brain',
     category: 'Brand',
