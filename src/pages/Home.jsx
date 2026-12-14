@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import Button from '../components/core/Button';
 import SectionHeading from '../components/surfaces/SectionHeading';
 import { openBooking } from '../lib/booking';
@@ -20,26 +21,102 @@ const Wrap = ({ children, style, className, id }) => (
 // Real creative from our Geros Studio partnership, shown on the social and ads cards.
 const GS = '/work/geros-studio/';
 const SHOTS_SOCIAL = [
-  { src: GS + 'social-bendita-holiday-story.webp', en: 'Holiday story for Bendita', es: 'Historia navideña para Bendita' },
-  { src: GS + 'social-bendita-strawberry-cups.webp', en: 'Product post for Bendita', es: 'Publicación de producto para Bendita' },
-  { src: GS + 'social-agua-de-limon-beach.webp', en: 'Lifestyle post for Agua de Limón', es: 'Publicación de estilo de vida para Agua de Limón' },
+  { file: 'social-bendita-holiday-story', w: 9, h: 16, tag: 'Story', en: 'Holiday story for Bendita', es: 'Historia navideña para Bendita' },
+  { file: 'social-bendita-strawberry-cups', w: 950, h: 1655, tag: 'Post', en: 'Product post for Bendita', es: 'Publicación de producto para Bendita' },
+  { file: 'social-agua-de-limon-beach', w: 9, h: 16, tag: 'Post', en: 'Lifestyle post for Agua de Limón', es: 'Publicación de estilo de vida para Agua de Limón' },
 ];
 const SHOTS_ADS = [
-  { src: GS + 'ads-sandals-offer.webp', en: 'Footwear ad with a direct-message call to action', es: 'Anuncio de calzado con llamada a mensaje directo' },
-  { src: GS + 'ads-agua-de-limon-bag.webp', en: 'Brand ad creative for Agua de Limón', es: 'Creatividad de anuncio para Agua de Limón' },
-  { src: GS + 'ads-denim-jacket.webp', en: 'Product ad creative for apparel', es: 'Creatividad de anuncio para ropa' },
+  { file: 'ads-sandals-offer', w: 9, h: 16, tag: 'Ad', en: 'Footwear ad with a direct-message call to action', es: 'Anuncio de calzado con llamada a mensaje directo' },
+  { file: 'ads-agua-de-limon-bag', w: 9, h: 16, tag: 'Ad', en: 'Brand ad creative for Agua de Limón', es: 'Creatividad de anuncio para Agua de Limón' },
+  { file: 'ads-denim-jacket', w: 1122, h: 1402, tag: 'Ad', en: 'Product ad creative for apparel', es: 'Creatividad de anuncio para ropa' },
 ];
+const shotSrc = (s, large) => `${GS}${s.file}${large ? '-large' : ''}.webp`;
+
+// Full-screen viewer: the whole image, never cropped. Arrows, keys and swipe move between shots.
+function ShotViewer({ shots, index, es, onClose, onMove }) {
+  const s = shots[index];
+  const reduce = useReducedMotion();
+  const [dir, setDir] = React.useState(0);
+  const move = React.useCallback((d) => { setDir(d); onMove((index + d + shots.length) % shots.length); }, [index, shots.length, onMove]);
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') move(1);
+      else if (e.key === 'ArrowLeft') move(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [move, onClose]);
+  return createPortal(
+    <motion.div className="hm-viewer" role="dialog" aria-modal="true" aria-label={es ? s.es : s.en}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
+      onClick={onClose}>
+      <div className="hm-viewer__stage" onClick={(e) => e.stopPropagation()}>
+        <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+          <motion.img key={s.file} src={shotSrc(s, true)} alt={es ? s.es : s.en}
+            className="hm-viewer__img" style={{ aspectRatio: `${s.w} / ${s.h}` }}
+            layoutId={reduce ? undefined : `shot-${s.file}`}
+            custom={dir}
+            initial={(d) => ({ opacity: 0, x: d * 80, scale: 0.96 })}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={(d) => ({ opacity: 0, x: d * -80, scale: 0.96 })}
+            transition={{ duration: 0.4, ease: EASE }}
+            drag={shots.length > 1 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.5}
+            onDragEnd={(e, info) => { if (info.offset.x < -60) move(1); else if (info.offset.x > 60) move(-1); }} />
+        </AnimatePresence>
+        <div className="hm-viewer__meta">
+          <span className="hm-viewer__count">0{index + 1} <i>/ 0{shots.length}</i></span>
+          <p>{es ? s.es : s.en}<span>{es ? 'Trabajo real con Geros Studio' : 'Real work with Geros Studio'}</span></p>
+          <div className="hm-viewer__nav">
+            <button type="button" onClick={() => move(-1)} aria-label={es ? 'Anterior' : 'Previous'}>←</button>
+            <button type="button" onClick={() => move(1)} aria-label={es ? 'Siguiente' : 'Next'}>→</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" className="hm-viewer__close" onClick={onClose} aria-label={es ? 'Cerrar' : 'Close'}>×</button>
+    </motion.div>,
+    document.body,
+  );
+}
 
 function WorkStrip({ shots, es }) {
+  const [open, setOpen] = React.useState(null);
+  const reduce = useReducedMotion();
+  const mounted = useMounted();
   if (!shots) return null;
+  const live = mounted && !reduce;
+  // Widths follow each image's shape so the row fills the card at one shared height, never cropped or overflowing.
+  const sum = shots.reduce((a, s) => a + s.w / s.h, 0);
   return (
     <figure className="hm-shots">
-      <div className="hm-shots__row">
-        {shots.map(s => (
-          <img key={s.src} src={s.src} alt={es ? s.es : s.en} width="480" height="853" loading="lazy" decoding="async" />
+      <motion.div className="hm-shots__row"
+        style={{ maxWidth: `calc(var(--shot-h) * ${sum.toFixed(4)} + ${(shots.length - 1) * 14}px)` }}
+        initial={live ? 'hide' : false} animate="show"
+        variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}>
+        {shots.map((s, i) => (
+          <motion.button key={s.file} type="button" className="hm-shot"
+            style={{ aspectRatio: `${s.w} / ${s.h}`, flex: `${(s.w / s.h).toFixed(4)} 1 0` }}
+            onClick={() => setOpen(i)}
+            aria-label={`${es ? 'Ver' : 'View'}: ${es ? s.es : s.en}`}
+            variants={{ hide: { opacity: 0, y: 22, rotate: (i - 1) * 3 }, show: { opacity: 1, y: 0, rotate: 0, transition: { duration: 0.55, ease: EASE } } }}
+            whileHover={live ? { y: -10, scale: 1.05, rotate: (i - 1) * 1.5, transition: { type: 'spring', stiffness: 300, damping: 20 } } : undefined}
+            whileTap={live ? { scale: 0.97 } : undefined}>
+            <motion.img src={shotSrc(s)} alt="" width={s.w} height={s.h} loading="lazy" decoding="async"
+              layoutId={live && open === null ? `shot-${s.file}` : undefined} />
+            <span className="hm-shot__tag">{s.tag}</span>
+            <span className="hm-shot__zoom" aria-hidden="true">+</span>
+          </motion.button>
         ))}
-      </div>
-      <figcaption>{es ? 'Trabajo real con Geros Studio' : 'Real work with Geros Studio'}</figcaption>
+      </motion.div>
+      <figcaption>
+        <span>{es ? 'Trabajo real con Geros Studio' : 'Real work with Geros Studio'}</span>
+        <span className="hm-shots__hint">{es ? 'Toca para ver completo' : 'Tap to view full size'}</span>
+      </figcaption>
+      <AnimatePresence>
+        {open !== null && <ShotViewer shots={shots} index={open} es={es} onClose={() => setOpen(null)} onMove={setOpen} />}
+      </AnimatePresence>
     </figure>
   );
 }
