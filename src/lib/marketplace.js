@@ -118,6 +118,32 @@ export const SKILLS = [
     prompt: 'Write a 14-day trial-to-paid sequence. Activation is connecting the first ad account.',
   },
   {
+    slug: 'case-study-builder',
+    name: 'Case Study Builder',
+    category: 'Brand',
+    tier: 'free',
+    added: '2026-12-14',
+    leadMagnet: true,
+    icon: 'Trophy',
+    tagline: 'Turn one happy customer into a case study, a post and a sales email, all approved.',
+    description:
+      'Your best results are buried in text threads and reviews nobody reads, so prospects never see them. Give Claude the before, the after and what the customer said. It sorts every fact into confirmed or not, writes a one-page case study plus a website blurb, social post and sales-email paragraph in the customer’s own words, and drafts the approval email so nothing goes live without their yes.',
+    outputs: [
+      'One-page case study with an at-a-glance results box',
+      'Short website version and pull quote',
+      'Social post that opens on the customer’s pain',
+      'Sales-email paragraph for follow-ups and proposals',
+      'Customer approval email and a fact-check table',
+    ],
+    inside: [
+      'Step-by-step SKILL.md with a worked example',
+      '10-question customer interview guide',
+      'Case study template',
+      'Approval request email template',
+    ],
+    prompt: 'Turn this into a case study: Orlando HVAC client went from 3 to 11 booked calls a week after we rebuilt their landing page. Here’s the owner’s text.',
+  },
+  {
     slug: 'saas-launch-playbook',
     name: 'SaaS Launch Playbook',
     category: 'Strategy',
