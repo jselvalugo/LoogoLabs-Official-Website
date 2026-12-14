@@ -11,6 +11,58 @@
 
 export const posts = [
   {
+    slug: `opt-out-replies-in-plain-words`,
+    title: `Customers Who Say No in Their Own Words Are Still on Your List`,
+    excerpt: `Your texting system hears STOP, but plenty of people write a full sentence asking to be left alone, and an AI reply assistant may answer it with a sales pitch.`,
+    tags: `Follow-Up and Email, Opt-Out Replies, Local Service Businesses`,
+    content: `Your texting system knows one word for no. A customer replies STOP, and the system takes them off the list, confirms it, and never sends them a promotion again. A customer who replies "please quit sending me these, I moved out of state last spring" gets treated as the start of a conversation.
+
+That second customer is the one I worry about. They asked plainly, in a full sentence, and nothing changed. Next month they get the January offer, then the spring tune-up reminder, and somewhere around the third text they stop asking and start reporting your number as spam, or they mention it in a review.
+
+## Where the sentence ends up
+
+In most accounts I open, a reply that isn't a keyword lands in a shared inbox and waits for a person. In December, waiting can mean a week.
+
+If you've added an AI assistant to answer replies, it often doesn't wait at all, and that can be worse. It was set up to be helpful and keep the conversation going, so it reads "I don't need this anymore" as an objection and answers it: "Totally understand! Just so you know, our winter special runs through Friday."
+
+Nobody writes that reply on purpose. The assistant was handed an offer to talk about and no rule for when to stop talking.
+
+## How people actually say stop
+
+Read a few months of replies and the wording is all over the place. "Unsubscribe me." "Wrong number." "We sold the house." "Not interested, thanks." "My husband passed, please stop."
+
+That last kind is the one that should bother you most, because the next automated birthday or service text to that number is a small cruelty with your name on it.
+
+None of these contain the keyword. All of them mean the same thing for your marketing list, even though a couple, like "we sold the house," also tell you something worth noting on the record.
+
+## This is a job AI does well
+
+The same kind of tool that writes the bad reply is good at catching the request. Reading a sentence and deciding whether the person wants to be left alone is a judgment a language model handles better than any keyword list, because it doesn't care how the sentence was phrased. It will still get some wrong, in both directions, so you check its work rather than trusting it.
+
+Here's how I'd run it:
+
+- Export the replies to your marketing texts and emails from the last ninety days.
+- Replace names and numbers with a row number you can match back later, so no customer details go into the tool.
+- Ask a chat assistant to sort every reply into three piles: clearly asking to stop, maybe asking to stop, and everything else.
+- Ask it to quote the exact words that put each reply in the first two piles.
+
+Then do the part it can't. Match each row in the first two piles back to the customer and check whether that person is still on your marketing list. Remove the clear ones. Read every maybe yourself.
+
+## Where it stops being the tool's call
+
+Some replies need a decision only you can make. "Stop the sale texts but keep my appointment reminders" asks you to separate marketing from service messages, and only you know which of your automations are which.
+
+A reply about a death needs the record changed everywhere, not just the list, and a short note back from a person. "Wrong number" means the contact detail itself is bad and should come off every automation, not just the promotions.
+
+Going forward, give your reply assistant one hard rule: if a reply sounds like a request to stop, it never mentions an offer. It confirms the person won't get marketing messages, flags the record for removal, and hands anything unusual to you. If your assistant can't be set up to follow that rule, switch it off for replies to marketing sends and let those wait for a person.
+
+I won't tell you what the rules on this are where you operate, because they differ by place and by channel, and that's a question for whoever advises you on compliance. Acting quickly on a plain request is the safe side of every version I've come across.
+
+## Four words to search before January
+
+Before the January send is scheduled, open your text inbox and search the replies to your last two promotions for "please," "stop," "remove" and "number." Read what comes back. If even one person who asked to be left alone is still on your list, run the ninety-day sort before it goes out.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
