@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import Button from '../components/core/Button';
 import SectionHeading from '../components/surfaces/SectionHeading';
 import { openBooking } from '../lib/booking';
@@ -17,6 +18,109 @@ const Wrap = ({ children, style, className, id }) => (
 
 // ── What we do, in plain words ─────────────────────────────────────────────
 // Four service lines. Each says what it is, then exactly what the client gets.
+// Real creative from our Geros Studio partnership, shown on the social and ads cards.
+const GS = '/work/geros-studio/';
+const SHOTS_SOCIAL = [
+  { file: 'social-bendita-holiday-story', w: 9, h: 16, tag: 'Story', en: 'Holiday story for Bendita', es: 'Historia navideña para Bendita' },
+  { file: 'social-bendita-strawberry-cups', w: 950, h: 1655, tag: 'Post', en: 'Product post for Bendita', es: 'Publicación de producto para Bendita' },
+  { file: 'social-agua-de-limon-beach', w: 9, h: 16, tag: 'Post', en: 'Lifestyle post for Agua de Limón', es: 'Publicación de estilo de vida para Agua de Limón' },
+];
+const SHOTS_ADS = [
+  { file: 'ads-sandals-offer', w: 9, h: 16, tag: 'Ad', en: 'Footwear ad with a direct-message call to action', es: 'Anuncio de calzado con llamada a mensaje directo' },
+  { file: 'ads-agua-de-limon-bag', w: 9, h: 16, tag: 'Ad', en: 'Brand ad creative for Agua de Limón', es: 'Creatividad de anuncio para Agua de Limón' },
+  { file: 'ads-denim-jacket', w: 1122, h: 1402, tag: 'Ad', en: 'Product ad creative for apparel', es: 'Creatividad de anuncio para ropa' },
+];
+const shotSrc = (s, large) => `${GS}${s.file}${large ? '-large' : ''}.webp`;
+
+// Full-screen viewer: the whole image, never cropped. Arrows, keys and swipe move between shots.
+function ShotViewer({ shots, index, es, onClose, onMove }) {
+  const s = shots[index];
+  const reduce = useReducedMotion();
+  const [dir, setDir] = React.useState(0);
+  const move = React.useCallback((d) => { setDir(d); onMove((index + d + shots.length) % shots.length); }, [index, shots.length, onMove]);
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') move(1);
+      else if (e.key === 'ArrowLeft') move(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [move, onClose]);
+  return createPortal(
+    <motion.div className="hm-viewer" role="dialog" aria-modal="true" aria-label={es ? s.es : s.en}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
+      onClick={onClose}>
+      <div className="hm-viewer__stage" onClick={(e) => e.stopPropagation()}>
+        <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+          <motion.img key={s.file} src={shotSrc(s, true)} alt={es ? s.es : s.en}
+            className="hm-viewer__img" style={{ aspectRatio: `${s.w} / ${s.h}` }}
+            layoutId={reduce ? undefined : `shot-${s.file}`}
+            custom={dir}
+            initial={(d) => ({ opacity: 0, x: d * 80, scale: 0.96 })}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={(d) => ({ opacity: 0, x: d * -80, scale: 0.96 })}
+            transition={{ duration: 0.4, ease: EASE }}
+            drag={shots.length > 1 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.5}
+            onDragEnd={(e, info) => { if (info.offset.x < -60) move(1); else if (info.offset.x > 60) move(-1); }} />
+        </AnimatePresence>
+        <div className="hm-viewer__meta">
+          <span className="hm-viewer__count">0{index + 1} <i>/ 0{shots.length}</i></span>
+          <p>{es ? s.es : s.en}<span>{es ? 'Trabajo real con Geros Studio' : 'Real work with Geros Studio'}</span></p>
+          <div className="hm-viewer__nav">
+            <button type="button" onClick={() => move(-1)} aria-label={es ? 'Anterior' : 'Previous'}>←</button>
+            <button type="button" onClick={() => move(1)} aria-label={es ? 'Siguiente' : 'Next'}>→</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" className="hm-viewer__close" onClick={onClose} aria-label={es ? 'Cerrar' : 'Close'}>×</button>
+    </motion.div>,
+    document.body,
+  );
+}
+
+function WorkStrip({ shots, es }) {
+  const [open, setOpen] = React.useState(null);
+  const reduce = useReducedMotion();
+  const mounted = useMounted();
+  if (!shots) return null;
+  const live = mounted && !reduce;
+  // Widths follow each image's shape so the row fills the card at one shared height, never cropped or overflowing.
+  const sum = shots.reduce((a, s) => a + s.w / s.h, 0);
+  return (
+    <figure className="hm-shots">
+      <motion.div className="hm-shots__row"
+        style={{ maxWidth: `calc(var(--shot-h) * ${sum.toFixed(4)} + ${(shots.length - 1) * 14}px)` }}
+        initial={live ? 'hide' : false} animate="show"
+        variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}>
+        {shots.map((s, i) => (
+          <motion.button key={s.file} type="button" className="hm-shot"
+            style={{ aspectRatio: `${s.w} / ${s.h}`, flex: `${(s.w / s.h).toFixed(4)} 1 0` }}
+            onClick={() => setOpen(i)}
+            aria-label={`${es ? 'Ver' : 'View'}: ${es ? s.es : s.en}`}
+            variants={{ hide: { opacity: 0, y: 22, rotate: (i - 1) * 3 }, show: { opacity: 1, y: 0, rotate: 0, transition: { duration: 0.55, ease: EASE } } }}
+            whileHover={live ? { y: -10, scale: 1.05, rotate: (i - 1) * 1.5, transition: { type: 'spring', stiffness: 300, damping: 20 } } : undefined}
+            whileTap={live ? { scale: 0.97 } : undefined}>
+            <motion.img src={shotSrc(s)} alt="" width={s.w} height={s.h} loading="lazy" decoding="async"
+              layoutId={live && open === null ? `shot-${s.file}` : undefined} />
+            <span className="hm-shot__tag">{s.tag}</span>
+            <span className="hm-shot__zoom" aria-hidden="true">+</span>
+          </motion.button>
+        ))}
+      </motion.div>
+      <figcaption>
+        <span>{es ? 'Trabajo real con Geros Studio' : 'Real work with Geros Studio'}</span>
+        <span className="hm-shots__hint">{es ? 'Toca para ver completo' : 'Tap to view full size'}</span>
+      </figcaption>
+      <AnimatePresence>
+        {open !== null && <ShotViewer shots={shots} index={open} es={es} onClose={() => setOpen(null)} onMove={setOpen} />}
+      </AnimatePresence>
+    </figure>
+  );
+}
+
 const SERVICES = [
   {
     title: 'Marketing strategy',
@@ -29,12 +133,14 @@ const SERVICES = [
     summary: 'Show up every week with content that sounds like you: short-form video, carousels and posts made to get attention and turn followers into customers.',
     gets: ['Short-form video and Reels editing', 'UGC and creator content', 'Monthly content calendar, hooks and captions', 'Instagram, Facebook, TikTok and LinkedIn'],
     price: '$500–$2,000/mo, based on industry and volume',
+    shots: SHOTS_SOCIAL,
   },
   {
     title: 'Paid ads',
     summary: 'Google, Facebook, Instagram and YouTube ads aimed at the people most likely to buy, with tracking so you see which dollars bring customers.',
     gets: ['Campaign setup, targeting and ad creative', 'Landing pages that match the ad', 'Conversion tracking set up first', 'Results explained in plain English'],
     price: '$500/mo minimum, or 20% of ad spend (whichever is higher)',
+    shots: SHOTS_ADS,
   },
   {
     title: 'Websites, CRM & automation',
@@ -55,12 +161,14 @@ const SERVICES_ES = [
     summary: 'Aparece cada semana con contenido que suena a ti: videos cortos, carruseles y publicaciones hechos para captar atención y convertir seguidores en clientes.',
     gets: ['Edición de videos cortos y Reels', 'Contenido UGC y de creadores', 'Calendario mensual, ganchos y textos', 'Instagram, Facebook, TikTok y LinkedIn'],
     price: '$500–$2,000/mes, según industria y volumen',
+    shots: SHOTS_SOCIAL,
   },
   {
     title: 'Anuncios pagados',
     summary: 'Anuncios en Google, Facebook, Instagram y YouTube dirigidos a quienes tienen más probabilidad de comprar, con medición para ver qué dólares traen clientes.',
     gets: ['Configuración, segmentación y creatividades', 'Páginas de destino que coinciden con el anuncio', 'Medición de conversiones desde el inicio', 'Resultados explicados en palabras simples'],
     price: '$500/mes mínimo, o 20% de la inversión (lo que sea mayor)',
+    shots: SHOTS_ADS,
   },
   {
     title: 'Sitios web, CRM y automatización',
@@ -222,7 +330,7 @@ function Carousel({ es, items }) {
             <h3>{s.title}</h3>
             <p>{s.summary}</p>
             <ul className="hm-gets">{s.gets.map(g => <li key={g}>{g}</li>)}</ul>
-            
+            <WorkStrip shots={s.shots} es={es} />
           </article>
         ))}
       </div>
@@ -284,7 +392,7 @@ function Scene({ es, items, onNavigate }) {
                 <h3>{s.title}</h3>
                 <p>{s.summary}</p>
                 <ul className="hm-gets">{s.gets.map(g => <li key={g}>{g}</li>)}</ul>
-                  
+                <WorkStrip shots={s.shots} es={es} />
               </motion.div>
             </AnimatePresence>
           </div>

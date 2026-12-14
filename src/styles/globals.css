@@ -1667,3 +1667,33 @@ main:focus, [role="main"]:focus { outline: none; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Geros Studio work strip on the social and ads service cards.
+   Every image keeps its own shape (no cropping); height is set, width follows. */
+.hm-shots { margin: 0; display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--border-hair); }
+.hm-shots__row { --shot-h: 210px; display: flex; align-items: flex-end; gap: 14px; width: 100%; }
+.hm-shot { position: relative; min-width: 0; height: auto; padding: 0; border: 0; border-radius: 10px; background: var(--paper-200); cursor: zoom-in; overflow: hidden; box-shadow: 0 1px 2px rgba(20,30,20,.08), 0 8px 24px -12px rgba(20,30,20,.35); transform-origin: 50% 100%; will-change: transform; }
+.hm-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hm-shot:focus-visible { outline: 2px solid var(--amber-500); outline-offset: 3px; }
+.hm-shot__tag { position: absolute; left: 8px; top: 8px; padding: 3px 7px; border-radius: 999px; background: rgba(250,247,240,.88); backdrop-filter: blur(6px); font-family: var(--font-label); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-900); }
+.hm-shot__zoom { position: absolute; right: 8px; bottom: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ink-900); color: var(--paper-000); font-size: 16px; line-height: 1; opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .25s ease; }
+.hm-shot:hover .hm-shot__zoom, .hm-shot:focus-visible .hm-shot__zoom { opacity: 1; transform: scale(1); }
+.hm-shots figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-400); }
+.hm-shots__hint { color: var(--amber-500); }
+/* In the pinned desktop scene the strip grows with the window height so the card always fits on screen. */
+@media (min-width: 961px) { .hm-scene__card .hm-shots__row { --shot-h: clamp(120px, calc(100vh - 680px), 280px); } }
+@media (max-width: 960px) { .hm-shots__row { --shot-h: 220px; gap: 8px; } .hm-shot { border-radius: 8px; } .hm-shot__tag { display: none; } .hm-shot__zoom { opacity: .9; transform: scale(1); width: 20px; height: 20px; font-size: 13px; right: 5px; bottom: 5px; } }
+
+.hm-viewer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(16,22,16,.86); backdrop-filter: blur(14px); }
+.hm-viewer__stage { display: grid; justify-items: center; gap: 18px; max-width: 100%; }
+.hm-viewer__img { display: block; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); max-width: min(92vw, 720px); width: auto; height: auto; object-fit: contain; border-radius: 14px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+.hm-viewer__img:active { cursor: grabbing; }
+.hm-viewer__meta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; width: min(92vw, 560px); color: var(--paper-000); }
+.hm-viewer__meta p { margin: 0; font-size: 15px; line-height: 1.4; display: grid; gap: 4px; }
+.hm-viewer__meta p span { font-family: var(--font-label); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .6; }
+.hm-viewer__count { font-family: var(--font-label); font-size: 12px; letter-spacing: .16em; }
+.hm-viewer__count i { font-style: normal; opacity: .5; }
+.hm-viewer__nav { display: flex; gap: 8px; }
+.hm-viewer__nav button, .hm-viewer__close { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(250,247,240,.35); background: transparent; color: var(--paper-000); font-size: 18px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.hm-viewer__nav button:hover, .hm-viewer__close:hover { background: var(--paper-000); color: var(--ink-900); }
+.hm-viewer__close { position: absolute; top: 20px; right: 20px; font-size: 24px; }
