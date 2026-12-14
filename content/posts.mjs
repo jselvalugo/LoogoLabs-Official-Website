@@ -11,6 +11,57 @@
 
 export const posts = [
   {
+    slug: `ad-budget-follows-booked-calendar`,
+    title: `Your Ad Budget Splits the Year Evenly. Your Calendar Doesn't.`,
+    excerpt: `A flat monthly ad budget pays full price for calls in the weeks you can't take them, and gives the slow months, when you need the work most, no more than any other.`,
+    tags: `AI for Paid Ads, Budget Planning, Home Service Owners`,
+    content: `Twelve equal slices is the easiest ad budget to write, and for most home service businesses it is the wrong shape. You pick a number for the year, divide it by twelve and type the result into the account. The money then goes out at the same pace in the month your crew is booked three weeks deep and in the month the phone barely rings.
+
+I see this budget a lot in December, because December is when it gets written. More of the drafts I'm shown now come from an AI tool. The owner pastes in this year's ad spend, asks for a plan for next year, and gets back a tidy table with the same figure in every row, or this year's figures nudged up a little. It looks finished. It answers a question nobody really had, which is how to spread a number evenly.
+
+## What an even month costs
+
+Say you set aside $18,000 for search ads next year. Twelve equal months is $1,500 each.
+
+Now picture a heating and cooling company with two trucks. In July and January its schedule fills by Tuesday for the next three weeks. In April and October there are open afternoons most days.
+
+In July, that $1,500 buys calls from people whose air conditioning just quit. They want someone today. Offer them a slot eighteen days out and most of them will thank you politely and call the next name on the list. You paid for the call, and a competitor got the job.
+
+In October, the same $1,500 is all you have for the month you most need to fill: tune-ups, the replacement someone has been putting off, the furnace check before the first cold night. People are searching for that work, and you're spending exactly what you spent in the month you couldn't answer them.
+
+## Why the draft comes back flat
+
+A tool can only plan from what you hand it. If you paste in spend and nothing else, it has no way to know July was full and October was quiet. An even split, or a copy of this year's pattern, is a sensible guess from something that can't see your schedule.
+
+The ad account won't catch it either. It spends the daily budget you set whether or not a truck is free. It knows how many people searched. It has no idea whether you could have shown up.
+
+## Build next year from this year's schedule
+
+You need one table with twelve rows and an hour with this year's job records. For each month, write down:
+
+- how many jobs you booked
+- roughly how many your crew could have handled if the phone had rung enough
+- whether you turned work away or pushed people more than a week out
+
+The gap between the first two numbers is where ad money does the most good. A month where you booked 60 jobs against room for 90 has 30 jobs of open space. A month where you booked 95 against room for 90 has none, and money spent there mostly buys disappointed callers.
+
+Then move the money. Take some of it out of the booked-out months, but not all of it, because people with an emergency still need to find you then. Put it into the months with open space. For planned work like tune-ups and replacements, a call often turns into a booked job a week or two later, so if you want October full, the extra spend starts in the second half of September.
+
+Last, put each change in your own calendar as a dated reminder: "September 20: raise search budget to $2,200." A plan that lives in a spreadsheet changes nothing until somebody types the new number into the account on the right day.
+
+## The part a tool does well
+
+Once the thinking is done, AI is useful here. Export this year's jobs, paste them in, and ask it to count jobs by month and by type of work. That's slow, fiddly counting, and a tool is good at it. Spot-check two or three months against your own records before you trust the rest.
+
+Then give it your finished table and ask for a monthly split that puts more money where the gap is widest. Ask it to push back too: which slow month might only look slow because you took two weeks off? It can't know the answer, but the question makes you check.
+
+What no tool can fill in is the capacity column. Only you know that two people were out in March or that you plan to hire a third tech in spring. That column is the whole plan, and it's the one part you can't paste in.
+
+## Mark the full months
+
+This week, before you approve next year's numbers, open your job records and mark each month of this year with a yes or a no: were you turning work away? If your draft budget puts the same money into a yes month as a no month, it isn't finished yet.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
