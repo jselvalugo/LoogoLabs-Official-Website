@@ -118,6 +118,32 @@ export const SKILLS = [
     prompt: 'Write a 14-day trial-to-paid sequence. Activation is connecting the first ad account.',
   },
   {
+    slug: 'slow-season-offer-builder',
+    name: 'Slow-Season Offer Builder',
+    category: 'Conversion',
+    tier: 'free',
+    added: '2026-12-15',
+    leadMagnet: true,
+    icon: 'Sparkle',
+    tagline: 'Fill a quiet calendar with an offer that still makes you money.',
+    description:
+      'The phone goes quiet in January, so you knock 20% off and end up working harder for the same money. Give Claude your price, your costs and your open slots. It compares a discount, an added-value offer and a package side by side, shows how many sales each one needs to break even, recommends one, then writes the offer sheet, the launch messages and a two-week plan.',
+    outputs: [
+      'Three offers compared, with break-even sales for each',
+      'One clear recommendation and the math behind it',
+      'Offer sheet with price, dates and limits',
+      'Email, text, social post, website banner and phone script',
+      'Two-week launch plan and a simple scoreboard',
+    ],
+    inside: [
+      'Step-by-step SKILL.md with a worked example',
+      'Offer math worksheet',
+      'Offer idea menu by business type',
+      'Offer sheet template',
+    ],
+    prompt: 'January is dead for my Orlando AC company. I was going to do 20% off tune-ups ($189, costs me $74). Is that smart, or is there a better offer?',
+  },
+  {
     slug: 'saas-launch-playbook',
     name: 'SaaS Launch Playbook',
     category: 'Strategy',
