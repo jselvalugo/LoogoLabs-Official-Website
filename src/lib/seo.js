@@ -438,7 +438,7 @@ export const ROUTES = [
     path: '/marketplace',
     title: `Digital Marketplace | ${SITE.name}`,
     description:
-      'Shop Claude skills for your business and digital downloads for everyday life: ad copy, content plans and launch playbooks, plus eBooks, guides and templates. Instant download.',
+      'Free Claude skills for your business, unlocked with just your email and new ones added daily: ad copy, content plans, launch playbooks and more. Plus eBooks, guides and templates.',
     priority: '0.6',
     changefreq: 'weekly',
     englishOnly: true,
