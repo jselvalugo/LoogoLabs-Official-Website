@@ -11,6 +11,52 @@
 
 export const posts = [
   {
+    slug: `year-end-recap-email-for-customers`,
+    title: `Your Year-End Recap Email Has Nothing in It for the Customer`,
+    excerpt: `A year-end email built from your milestones gives customers nothing to do, and the first January email you send pays for that.`,
+    tags: `Follow-Up and Email, Year-End Recap, Repeat-Customer Businesses`,
+    content: `The year-end email I see most often from small service businesses, sent in the last two weeks of December, is a letter about the business. It counts the jobs finished, welcomes the new hire, mentions the second van, thanks the community and wishes everyone a restful break. If an AI tool drafted it, it reads smoothly, and that's part of the trouble. You gave it your milestones, so it wrote about your milestones.
+
+Your customers will probably open it. A recap doesn't look like a sale, and in my experience people give it a few seconds they wouldn't give a promotion. What they find in those seconds decides whether your first January email gets the same few seconds or gets swiped away unread.
+
+## Why the draft comes out this way
+
+When you ask a tool for a year in review, you hand it what you know: dates, totals, the things you're proud of. It arranges them into a warm letter because that's the only material it has. It has no way of knowing that your regulars want to know whether you're open the week of the 29th, or whether the spring booking crunch is going to happen again.
+
+So the draft isn't wrong. It's written for the wrong reader. The person opening a recap is scanning for one line about their own dog, house, car or calendar. A list of your achievements has no such line in it.
+
+## Start with something you saw on the job
+
+The center of the email should be one pattern you kept running into this year that a customer can do something about. Not your proudest moment. The thing you'd mention at the counter if a regular asked how the year went.
+
+Take a dog groomer I'll invent for this. Her draft opened with the shop's anniversary. Her rewrite opens with this: "Almost every dog I had to shave down this February had skipped its December visit. If yours is due, winter coats tend to mat fastest where a sweater rubs." That's a sentence about the reader's dog, and nobody else in town can send it, because it came off her own table.
+
+If you can't name a pattern like that, the email isn't the real problem. Spend an hour with your own job notes before you plan anything for next year.
+
+## Then the January change and one ask
+
+After the observation, give customers the facts that touch them in January: new hours, a booking change, a service you dropped, a week that's already filling. Dates, not adjectives. If nothing changes, say so plainly, because someone will ask.
+
+Close with one request a person can act on from their phone. Book the first January visit, or reply with the week that suits them. One request, not a row of buttons. Your thanks and the milestones can sit at the bottom in two lines. They're welcome there. They just can't be the whole letter.
+
+Because the email asks for one thing, you'll be able to count what it did. If 400 customers get it, count the replies and the January bookings that came from those replies. However small, that's your number to beat next year. I'm not going to promise you a figure, because it depends on your list.
+
+## Where the AI tool earns its place
+
+The tool is useful once you've written the observation yourself, even roughly.
+
+- Paste in a bookings or job-notes export with names and phone numbers removed, and ask it to count what came up most often by month. It tallies faster than you do. Check a few rows against your own records before you trust the totals.
+- Give it your draft and ask it to flag every sentence that's about you rather than the reader, and any sentence a customer couldn't act on.
+
+It can also cut the January change down to a text message, as long as you check that every date survived the trip.
+
+Where it doesn't help is deciding what you noticed. Ask it what trends a groomer would see this year and it will hand you a list that fits any groomer anywhere, which is the generic letter again under a new subject line. And don't let it add a milestone, a number or a holiday hour you didn't give it. Read every figure in the final draft against your own records before it goes out.
+
+## Write the first sentence before you open the tool
+
+This week, before you ask any AI for a draft, write one sentence that starts "This year I kept seeing..." and ends with something a customer can do about it. If you can write it, build the recap around that sentence. If you can't, skip the recap and send a short note with your holiday hours and your first open January date instead.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
