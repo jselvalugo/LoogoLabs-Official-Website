@@ -11,6 +11,54 @@
 
 export const posts = [
   {
+    slug: `maintenance-plan-names-say-what-you-get`,
+    title: `Your Maintenance Plan's Name Should Say What the Customer Gets`,
+    excerpt: `A tier name an AI tool came up with can sound polished and still leave the homeowner, your techs and every AI assistant unable to say what the plan includes.`,
+    tags: `Positioning and Offers, Service Plan Names, Home Service Owners`,
+    content: `Ask an AI tool to name your heating and cooling maintenance plan and you'll have twenty options in a few seconds, most of them built from the same parts: a comfort word, a protection word and a metal. Comfort Guard. Total Care Shield. Silver, Gold, Platinum. They sound finished, and that is the trouble. Not one of them tells a homeowner what happens to their furnace, how often, or what it costs.
+
+I see this most in January, when owners rename an old plan or add tiers before the spring push. The new names go on the website, the invoice, the truck magnet and the script the techs use at the door. Then the plan sells about as well as it did before, and nobody can quite say why.
+
+## Who has to repeat the name
+
+A plan name gets said out loud far more often than it gets read. Your tech says it in a kitchen after a repair. The homeowner says it to their partner that night while they decide. Your office says it on the phone when someone calls back asking what they signed up for.
+
+Every one of those people has to explain the plan using only the name and whatever they remember. A name built from a metal and a comfort word gives them nothing to hold. "Two tune-ups a year, first in line when it breaks, no after-hours charge" does, and it is exactly what the partner at the kitchen table wants to know.
+
+There is a newer listener too. When someone asks an AI assistant whether any local company offers a yearly furnace and AC check, the assistant can only repeat what your pages say in words. If the page says "Comfort Shield Elite" over a row of icons, it has very little to repeat.
+
+## Lead with the plain version
+
+The fix is not to ban brand names. It is to put the plain description first and let the name ride along behind it, if you still want one.
+
+For each plan or tier, write one line that answers three things in the customer's own words: what you do, how often, and what it costs. Something like:
+
+- Furnace and AC tune-up, spring and fall, $19 a month
+- The same two visits, plus no after-hours charge and the first open slot when it's cold, $29 a month
+
+That line becomes the heading on the page, the first line on the invoice and the sentence the tech opens with. If you're attached to a brand name for the whole program, it goes underneath, in smaller type.
+
+Tiers need one more check. If the only difference between Gold and Platinum is the word, a customer has nothing to choose between, and the easy answer is the cheaper one or neither. Name each tier by the thing it adds. "With after-hours coverage" explains itself in a way "Platinum" never will.
+
+## Where the customer's words come from
+
+The words have to be the ones your customers use, and that is the part an AI tool cannot know. Left alone, it will reach for "HVAC system optimization" because that phrase is everywhere in the trade. Your customers say "the furnace check" or "the guy who comes in the fall."
+
+You already have the real phrases. Pull the last twenty or thirty call notes, booking requests or texts where someone asked about a tune-up or a plan, and copy out the exact words they used. Give that list to the AI tool along with your plan details, and ask it to write each one-line description using only words from the list, plus the price and the frequency. Then read the result aloud. It usually needs a word or two changed, but it starts from your customers' vocabulary instead of the trade's.
+
+AI is also good at the reverse check. Paste in your current plan page and ask it what a homeowner would think each plan includes, judging only by the names. If its answer is vague, so is your page.
+
+## Try it at the kitchen table
+
+Before anything gets printed, hand a tech the new one-liners and ask them to explain the plans to you as if you were a homeowner in a hurry. If each plan takes more than a sentence, or they slide back to the old names halfway through, the wording isn't done.
+
+Then try it on someone outside the business. Read them a single plan line, talk about something else for a minute, and ask what's included. If they can tell you the visits, the timing and the price, the line is doing its job.
+
+## Cover the names with your thumb
+
+Open your plan page and cover every plan name. Read only what's left. If a homeowner couldn't tell from that text what they get, how often and for how much, rewrite the first line of each plan this week, before the new names go onto anything you'd have to reprint.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
