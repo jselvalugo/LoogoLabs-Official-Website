@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `january-rebrand-wont-fix-slow-leads`,
+    title: `The January Rebrand Won't Fix What Slowed Your Leads`,
+    excerpt: `AI makes a new name and logo a twenty-minute job, but the customers who already know you find you by the old ones, and that recognition is the expensive part to replace.`,
+    tags: `Marketing Myths, Rebranding, Local Service Businesses`,
+    content: `A new logo is about a twenty-minute job now. Type the business name into an image tool, ask for something cleaner, and you'll have forty options in less time than it takes to return a phone call. Ask a chat tool for a new company name and it will hand you fifty, each with a tagline attached. So every December a few of the owners I work with show up with a folder of mockups and the same plan: leads were soft this fall, the brand feels dated, and January is the time to change it.
+
+It's an easy plan to like. The look of the business is the one part of your marketing you can replace completely in an afternoon, and it feels like doing something. But I have yet to open an account where a tired logo was the reason the phone went quiet.
+
+## What the myth gets wrong
+
+The belief goes like this: people judge you by how you look, so a sharper look brings more of them in. The first half is partly true. The second half skips over how a local service business actually gets chosen.
+
+Most of your work comes from people who already know the name. A neighbor mentioned it. They saw it on a truck parked on their street. They read a page of reviews with it at the top. They asked an AI assistant who to call, and the assistant repeated what your listings, site and reviews say about that name. None of that recognition lives in the logo file. It lives in the name, the color people half-remember, and details that match from one place to the next.
+
+Change the name and you start over on all of it. The reviews sit under a business that no longer seems to exist. The van and the yard signs say something the website doesn't. Your listings disagree with each other for weeks while you track them down, and an assistant reading them has no reliable way to know the two names are the same company. You paid for that recognition over years. A rebrand can spend it in a week.
+
+## Where AI fits and where it doesn't
+
+The tools aren't the problem here. They're good at the cheap part: cleaning up a logo, matching one color across your flyer and your invoice, drafting the announcement once you've made the decision. If your current logo is a blur on a phone screen or unreadable from across the street, a refresh is reasonable, and a tool will get you options faster than a week of emails with a designer.
+
+What a tool can't tell you is why the leads slowed. It has never seen your call log or the quotes that didn't book. Ask it whether you need a rebrand and it will probably tell you a rebrand can refresh how customers see you, because that's the most likely-sounding answer, not because it knows anything about your fall.
+
+## Find the actual leak first
+
+Before anything changes, spend an hour on where the work went. These are the checks I run, roughly in this order:
+
+- Count inquiries from September through November against the same months last year. If inquiries held and bookings dropped, the problem is after the first contact, and no logo reaches that far.
+- Read the last ten quotes that didn't book and write one word next to each: price, timing, slow reply, never chased.
+- Search your trade and town on your phone and compare what shows up for you with the businesses listed above you. Look at review counts and whether your hours and services match everywhere.
+
+If that hour turns up a slow reply time, a review count that stopped growing in the summer, or quotes nobody followed up, that's your January project. It's less fun than a new logo, and it's the one that pays.
+
+## When the look really is the problem
+
+Sometimes it is. The name sounds like a different trade, or it carries a former partner's name, or the logo was made in a hurry and nobody can read it from the curb. Then refresh it, but keep the name if you possibly can, and keep one thing people already recognize, usually the main color.
+
+If the name has to change, change it everywhere in the same week, working from a written list: listings, website, invoices, email signature, review profiles, vehicles, and the greeting on your phone line. Add "formerly" with the old name to your website, and to listing descriptions where the listing allows it, for at least a year, so customers and assistants can connect the two.
+
+## Before you open the mockup folder
+
+This week, text five customers from the last two months and ask them one thing: "What made you call us instead of someone else?" Put their answers next to the mockups. If none of the five mention how you look, the folder can wait until spring.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
