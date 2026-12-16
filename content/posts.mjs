@@ -11,6 +11,56 @@
 
 export const posts = [
   {
+    slug: `ai-answers-repeat-what-you-stopped-doing`,
+    title: `AI Assistants Still Describe the Business You Were Last Year`,
+    excerpt: `Whatever you stopped doing this year is still written down somewhere, and an assistant asked about you in January will read that page as readily as your new one.`,
+    tags: `Found in AI Answers, Outdated Business Details, Local Service Owners`,
+    content: `Your business changed this year, and most of the internet didn't notice. You stopped doing the small jobs that ate your Saturdays and pulled back from the town forty minutes out. Maybe the phone number changed too, or the call-out fee went up. Inside the business, everyone knows. Outside it, the old version is still sitting in listings, directory profiles and pages you forgot you made, and AI assistants are happy to repeat it to anyone who asks.
+
+## Where the old version lives
+
+When a customer asks an assistant whether you do a certain job in their town, it doesn't call you to check. It puts together an answer from whatever it can find, and some of that was written years ago. Your own listing might be current. The directory profile you set up when you opened, the page for the service you dropped and never deleted, and the old social bio that still names your first town might not be.
+
+I see this most with owners who narrowed their offer on purpose. A painter I'll invent for this, who quit cabinet refinishing in the spring, could still be getting a couple of cabinet calls a month by winter. Each one is a polite no, a wasted few minutes and a customer who walks away thinking you were the wrong pick. Spread over a year, that's a lot of friendly conversations that were never going to turn into work.
+
+## Why December is the time to fix it
+
+Two things make this a December job.
+
+First, the year's changes are still fresh. By March you won't remember that the old number is still on a supplier's referral page, or that you renamed a service in June. Right now you can list them from memory in ten minutes.
+
+Second, a lot of owners make more changes on January 1: new prices, a new package, a service retired for good. If those land on top of this year's unfixed changes, you start January with two layers of wrong information instead of one, and whatever is still wrong when the new year's first calls come in is what those callers hear.
+
+## Write the change list first
+
+Before you open a single listing, write one page titled with this year's date. On it, put every fact about the business that's different now from what it was a year or two ago:
+
+- services you added, dropped or renamed
+- towns or areas you now cover or no longer cover
+- phone number, address, email or website address
+- hours, including any day you no longer open
+- prices or fees you state publicly
+- anything you used to promise and no longer do, such as free estimates or weekend calls
+
+Keep the old version next to the new one on each line. The old wording is what you'll be searching for.
+
+## Search for the old wording, not your name
+
+This is where the cleanups I see usually stop short. Owners search their business name, see their main listing looks fine and stop there. Search the old facts instead: the old phone number in quotes, the dropped service with your town, the old street address. Each result is a place still describing last year's business.
+
+Sort what you find into two piles. The places you control, like your website, your main listings and your social profiles, get fixed the same day. The places you don't control, like directories, supplier pages and old local association listings, get an edit request or an email asking them to update or remove you. Keep the second pile on the same page as the change list, with the date you asked, so you know who to chase in January.
+
+## Where AI helps, and where it can't
+
+AI is useful in two spots here. Paste your website's page text into an assistant along with your change list and ask it to point out every sentence that still matches an old line. It's quicker than rereading twenty pages yourself, and it will often flag the passing mention on the About page that you'd skim right over. You can also ask an assistant directly what services you offer and where, then compare its answer to your list.
+
+What it usually can't tell you is the full story of where an answer came from. If it says you still refinish cabinets, it may point to one page or to none, and the old wording can sit in several places at once, so the search is still your job. And once you fix things, don't expect the answers to change by the next morning. Fix the sources, check again in a few weeks, and keep the list.
+
+## Ten minutes before the week is out
+
+Write your change list today. Then take the single change that costs you the most calls, usually a dropped service or a lost town, and search for its old wording in quotes. Fix every result you control before Friday.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
