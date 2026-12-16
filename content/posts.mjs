@@ -11,6 +11,55 @@
 
 export const posts = [
   {
+    slug: `restaurant-menu-as-text-for-ai-answers`,
+    title: `A Menu Posted as a Photo Gives AI Assistants Nothing to Quote`,
+    excerpt: `People now ask AI assistants about dishes, not restaurants, and a menu that only exists as a picture leaves older, wrong copies to answer for you.`,
+    tags: `AI Search Visibility, Menus, Independent Restaurants`,
+    content: `A menu that lives on your website as a photo of the printed card, or as a PDF in the footer, serves one kind of visitor well: the person who has already picked you and wants to see what's on tonight. It does very little for the person who hasn't picked anywhere yet and types "good vegetarian lunch near the river, under $20" into an AI assistant.
+
+That second person is asking about dishes, not restaurants. To put you in the answer, the assistant needs your dishes written somewhere it can read. Some assistants can pull words out of a picture or a PDF. Some can't, and the ones that can still misread a price set in a curly font or skip a footnote. I wouldn't bet the lunch trade on that working.
+
+## Who answers when your page can't
+
+When I ask an assistant those questions with a restaurant owner sitting beside me, the answer leans on whatever plain text it can find. A dish named in an old review. A line from a local article about the opening. A delivery listing still showing last spring's prices.
+
+If your own menu is a picture, those other sources speak for you. The owner usually recognizes the problem in the first answer: a dish they dropped in the summer, described as a house favorite.
+
+## Turn the card into a page
+
+The fix is mostly typing. Your menu goes on your site as words:
+
+- One page called Menu, at an address that stays the same all year. New season, same page, new text.
+- Each dish on its own line: the name, one plain sentence about what's in it, the price.
+- Dietary notes written out in words, not only as small symbols beside the dish.
+- The date you last updated it, near the top.
+- Anything served only at lunch or only on weekends, said in a sentence.
+
+Keep the PDF if guests like printing it. Just make it the extra copy, not the only one.
+
+## Let AI do the typing, then check every line
+
+This is a job an AI assistant does well. Take a clear photo of the current printed menu, hand it over, and ask for the text back as a simple list of dish, description and price. For a one-page menu that's a few minutes instead of an evening at the laptop.
+
+Then read every line against the card yourself, because this is where it goes wrong quietly. A $14 that comes back as $41, or an "add grilled chicken" line that ends up under the wrong salad. The diner who arrives expecting the price your site gave them won't blame the software.
+
+## The notes only your kitchen can write
+
+The tool will happily tag a dish "gluten-free" because nothing in its name suggests flour. It doesn't know your fries share oil with the battered fish, or that the house dressing has anchovy in it. Those are the notes a diner with an allergy is searching for, and they're the ones where a confident wrong answer does real harm.
+
+So write the dietary notes yourself, with whoever runs the kitchen, and only claim what the line can keep promising on a busy Friday. "Can be made vegetarian, ask your server" is a perfectly good note. It's honest, and it still gives the assistant something true to repeat.
+
+## Pick one master copy
+
+Most restaurants I look at have three or four versions of the menu out in the world: the website, the maps listing, each delivery app, a pinned post from the summer. When they disagree, an assistant has to choose one, and you don't get a vote.
+
+Make the page on your own site the master. When a price changes or a dish comes off, change it there first, then work down the other copies the same day. If that list feels too long to keep current, retire one of the copies rather than leaving it stale.
+
+## Try to copy one dish name
+
+This week, open your own website on your phone, go to the menu, and press on a dish name as if you wanted to copy it. If the words won't highlight, or the menu opens as a download instead of a page, that's the menu to type out before your next price change.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
