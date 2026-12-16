@@ -11,6 +11,57 @@
 
 export const posts = [
   {
+    slug: `guarantee-from-your-callback-list`,
+    title: `Write Your Guarantee Around What Actually Goes Wrong`,
+    excerpt: `An AI-drafted satisfaction guarantee reads like the one on your competitors' pages, while a promise that names your customer's real worry, and what you'll do about it, wins the call.`,
+    tags: `Positioning and Offers, Guarantees, Home Service Owners`,
+    content: `"100% satisfaction guaranteed" is a line I keep crossing out when I review a home service owner's ads and service pages for the new year. Lately it's often there because someone asked an AI tool to add a guarantee, and that's the kind of sentence these tools reach for first. It sounds generous. It also sits, nearly word for word, on plenty of the competitor pages the customer has open in other tabs, so it does no work at all.
+
+A guarantee is part of the offer. Its job is to take one specific worry off the table at the moment someone decides whether to call you. A promise that covers everything doesn't name any worry, so the reader never feels the relief it was supposed to give.
+
+## Why the tool writes the vague one
+
+Asked to write your guarantee, an AI tool has nothing to go on except what businesses like yours tend to say. It doesn't know which of your jobs come back, what customers complain about, or what a free return trip costs you. So it writes the average guarantee of your trade, in friendly wording.
+
+That average carries a risk, too. "Satisfaction" isn't defined, so the customer gets to define it. The rare customer who wants money back for a job done properly now has your own website to point at. Most owners I ask have never decided what they'd do in that case, because they never really wrote the sentence.
+
+## Start from your callback list
+
+The guarantee that wins jobs comes out of your own records. Before you write a word, pull the last six months of jobs where you went back, gave money back, or took an unhappy phone call. In the businesses I work with, that list is short, and it bunches up around one or two problems.
+
+A drain cleaner's list might be clogs that came back within a few weeks. A house cleaner's might be rooms that got skipped. A handyman's might be jobs that ran past the quoted price. Those are the things your next customer is already nervous about, often because it happened to them with somebody else.
+
+Write the promise around the biggest one, in three parts:
+
+- **The worry, in the customer's words.** "If the drain backs up again..."
+- **What you'll do, specifically.** "...we come back and clear it at no charge..."
+- **The limit, stated plainly.** "...within 30 days of the visit, same drain."
+
+"If the same drain backs up within 30 days, we come back and clear it free" is a promise a customer can picture. It also shows you've thought about it, and that's a big part of why it gets believed.
+
+## Price it before you print it
+
+A guarantee you can't afford to keep turns into an argument, which is worse than having none. Work out the cost with your own numbers. Say you do 60 drain jobs a month and, going by your list, about three come back inside a month. If a return visit costs you roughly an hour of a tech's time plus the drive, call it $80, so the promise costs you about $240 a month.
+
+Set that against what one extra booked job is worth to you. If the guarantee only has to win one or two more jobs a month to pay for itself, the decision is easy. If your comeback rate is high enough that the math hurts, the guarantee isn't the first thing to fix.
+
+## Where AI helps once the promise is yours
+
+Once you've decided what you'll promise, an AI tool is worth opening again, as a critic rather than the author.
+
+Paste your guarantee in and ask it to read it as a difficult customer and list every way someone could stretch it. Does "same drain" cover the one in the basement? Do the 30 days start at booking or at the visit? It will find gaps quickly, and you decide which ones to close. Then ask for three shorter versions that keep every limit, and keep whichever you could say to a caller without stumbling.
+
+Choosing the promise is beyond it. It doesn't know your comeback list, your margins, or which worry customers raise on the first call. That choice is the whole job, and it stays with you.
+
+## Put it where people decide
+
+A guarantee tucked into the footer does nothing. Put it in the ad, near the top of the service page it protects, and in the text that confirms a booking. Make sure whoever answers your phone can say it word for word, because the first customer who tests it will ask them, not you.
+
+## Six months of comebacks
+
+Block out an hour before Friday and mark every job from the last six months that cost you a second trip or a refund. Write down the problem that shows up most. If your current guarantee doesn't name that problem, rewrite it so it does, with a limit you've priced.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
