@@ -11,6 +11,43 @@
 
 export const posts = [
   {
+    slug: `january-gym-offer-from-last-years-joiners`,
+    title: `Last January's Members Should Write This January's Gym Offer`,
+    excerpt: `Most January gym offers are built to win the day someone signs up, when the moment that decides whether they stay comes about six weeks later.`,
+    tags: `Positioning & Offers, January Promotions, Gyms & Fitness Studios`,
+    content: `A January joining offer is usually written to win one moment: the day someone signs up. The joining fee is waived, the first month is cheap, and the ad says the year starts here. It works, in the sense that January gets busy. Then the floor thins out in February, and by spring a good share of those new members are paying for a card they don't use, or have cancelled.
+
+An AI tool asked for this year's offer will produce a polished version of the same thing. It has seen plenty of gym promotions and knows what one is supposed to sound like. It has never seen your member list, which is the only place that shows what last January's offer actually bought you.
+
+## Last January is a finished test
+
+When I sit down with a studio owner in December, the first thing I ask for isn't the draft ad. It's last January's sign-up list, because every January offer you've run was an experiment and the results are sitting in your software. Before anyone writes a word of copy, export everyone who joined between January 1 and the end of February last year. For each person, note two things: are they still an active member, and if not, roughly which week they stopped showing up. Check-in history usually tells you the second one, even when the cancellation came months later.
+
+Say forty people joined and fourteen are still coming. That number on its own isn't the useful part. The useful part is when the other twenty-six drifted. If most of them faded somewhere between week three and week eight, your offer's problem isn't the price of getting in. It's that nothing in it helps anyone through the stretch where the novelty has worn off and the habit isn't there yet.
+
+## Read why they stopped, in their words
+
+Next, gather whatever reasons you have: cancellation notes, replies to your win-back messages, things members told the front desk that someone wrote down. Here AI is genuinely handy. Paste the notes in with names removed and have it group them by reason, with a count beside each group. It's quick at that, and it doesn't get defensive about what it reads.
+
+Deciding which of those reasons you can fix is not a job to hand over. "Didn't know what to do on my own" is one you can answer. "Moved away" isn't. "Felt like everyone else already knew each other" sits in between, and only you know whether your coaches have the hours to change it. Make that call yourself, then pick the one fixable reason that shows up most often.
+
+## Build the offer around week six
+
+Now build the offer around that reason instead of around the front door. If people stopped because they didn't know what to do, the offer might be a set four-week plan plus two coach check-ins in February, booked on the day they join. If they stopped because they felt like outsiders, it might be a small new-member group that trains together at the same hour each week until March.
+
+Whatever you choose goes in the headline and the first line of the ad. "No joining fee" tells someone what January costs. "Your first eight weeks are planned, and a coach checks in on you" tells them what February will look like, which is the part they're quietly worried about. The waived fee can stay. It just stops being the reason to pick you over the gym down the road.
+
+AI is useful again here, as a drafting partner. Give it the promise in one plain sentence, the reason behind it and a couple of real comments from members, then ask for ad and email versions that lead with that promise. Read every draft and cut anything you can't deliver with the staff you'll actually have in February. A tool will cheerfully promise weekly check-ins. It won't be the one making them.
+
+## Put the March count on the calendar now
+
+Decide today how you'll know whether this worked. January sign-ups only tell you the ad was seen. The number that matters is how many January joiners are still checking in during the second week of March, set against the same count for last year's group. Put that date in your calendar before the first ad runs, so the comparison doesn't get skipped once spring gets busy.
+
+## Pull the list before the copy
+
+This week, before anyone drafts a January ad, export last year's January and February joiners and mark each one as still active or gone, with the week the gone ones stopped coming. If getting that list out of your system takes more than an hour, sort that out first, because you'll want the same list again next December.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
