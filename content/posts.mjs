@@ -11,6 +11,55 @@
 
 export const posts = [
   {
+    slug: `repurposing-tool-unanswered-inboxes`,
+    title: `AI Can Post You Everywhere. You Can't Answer Everywhere.`,
+    excerpt: `A repurposing tool can put every video on seven apps in a minute, but each app is also an inbox, and the questions that land there wait for a person, not the tool.`,
+    tags: `Marketing Myths, Content Repurposing, Local Service Businesses`,
+    content: `A homeowner asks, under one of your short videos, whether you do metal roofs and could look at theirs before the new year. The question sits there for eleven days, because it's on an app you never open. The video only got there because a repurposing tool cut it from a longer clip, wrote the caption, resized it and sent it to seven places at once.
+
+The owners I've seen this happen to believed the tool was making them look busy and reachable. On most of those seven apps, it was doing the first and quietly undoing the second.
+
+## Why posting on every app sounds free now
+
+The advice to post on every platform used to come with a catch: somebody had to make all those versions. Repurposing tools took that catch away. One recorded video turns into a vertical clip, a square clip, a captioned post and a short text post, and a scheduler sends each one out without you touching it.
+
+The cost didn't disappear, though. It moved. Every place a post lands is also a place a customer can comment or send a message, and those replies arrive in seven separate inboxes. The tool posts to all of them. Reading them is still your job.
+
+## What an unwatched channel tells a customer
+
+A customer who comments on your video and hears nothing for a week doesn't think "they must not check this app." They think you're slow, or not interested in their job. The post told them you were active, because it went up yesterday. The silence under it tells them something else.
+
+That's the part owners tend to miss. A profile with no recent posts reads as one you don't use. A profile with fresh posts and unanswered questions reads as a business that doesn't answer. The second is worse, and automatic posting is what produces it.
+
+There's a quieter cost too. When you sit down to see where this year's work came from, the questions that died on a forgotten app don't show up anywhere. That channel looks like it brought in nothing, when it may have brought in a few leads nobody picked up.
+
+## Where AI helps, and where it stops
+
+I'm not against repurposing tools. Cutting a long video into short clips and reworking captions for each app is tedious, and a tool does it well enough that I'd rather spend that hour recording the next one. Some tools also pull messages from several apps into one place, which helps if somebody actually opens it.
+
+What no tool does is notice that a stranger's question about a metal roof deserves an answer today. AI can draft a decent reply once you hand it the question and tell it what you'd say. A person still has to see the question first, and every extra app is one more place that person has to look.
+
+The tool also doesn't know which apps your buyers use to reach you. It's built to get things posted, and getting posted is a different goal from getting hired.
+
+## Count the inboxes before the views
+
+Here's the check I run with owners. List every place your posts go. For each one, open its comments and messages from the last sixty days and write down three things:
+
+- How many questions could have turned into a job
+- How many of those got a reply
+- How long the slowest reply took
+
+Then ask one question of each line: will someone open this inbox every working day from now on? If you're the only person doing your marketing, the honest answer is usually yes for two or three apps, not seven.
+
+Keep posting where the answer is yes. Everywhere else, switch off the automatic posting and put one plain line in the profile saying where you do answer: your main app and your phone number. Leave the old posts up. A profile that points somewhere is better than one that goes silent in the middle of a conversation.
+
+If you want a channel back later, add it when someone is ready to watch it, not when the tool offers it.
+
+## The app you open least
+
+Pick the app you post to but check least. Before the end of this week, read every comment and message on it from the last sixty days, answer anything still worth answering, and decide: either it gets a daily look from now on, or it gets a profile line sending people to somewhere you do look.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
