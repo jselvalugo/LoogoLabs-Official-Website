@@ -11,6 +11,54 @@
 
 export const posts = [
   {
+    slug: `ai-follow-up-reads-internal-crm-notes`,
+    title: `Your AI Follow-Up Is Reading the Notes You Wrote for the Crew`,
+    excerpt: `Years of contact records hold blunt notes meant for your team, and a tool that writes to customers from those records can't tell which lines were never meant to leave the office.`,
+    tags: `Lead Follow-Up, Customer Records, Home Service Owners`,
+    content: `"Will haggle, go in high" is a useful note for whoever writes the estimate. It is a terrible thing to hand to a tool whose job is writing to that customer.
+
+That's where a lot of home service owners have ended up this year. They switched on AI-drafted follow-up, the kind that reads a contact's record and writes a check-in text or an annual service reminder that sounds like it knows the person. The drafts beat the old template. They beat it because the tool read everything in the record, and everything includes the notes field.
+
+## What's sitting in your notes field
+
+Open twenty contact records from the last few years and read the notes as if you were the customer. In most of the accounts I've opened, a handful make the owner wince. "Husband says yes, wife decides." "Complained about the last tech, don't send him." "Slow to pay, get a deposit." "House was a mess."
+
+None of that is wrong to write down. Your crew needs to know who signs off and which tech to keep away from that driveway.
+
+The trouble is that nobody wrote those lines expecting them to be read back. They were typed in shorthand, by tired people, for a teammate. Now there's a reader in the loop whose whole job is turning what's in the record into friendly words for the customer.
+
+## How a private note turns into a friendly sentence
+
+It rarely comes out word for word. The tool is trying to be helpful, so it softens. "Slow to pay" becomes "As always, we're happy to take a deposit to make things easier." "Complained about the last tech" becomes "We've made sure you'll see a different technician this time."
+
+Each of those reads fine on its own. To the customer, the second one says you keep a file on their complaints, and the first one says you think they don't pay their bills.
+
+Telling the tool "never mention internal notes" in its instructions helps, and I'd still add it. It isn't a wall, though. The tool decides on every draft what counts as an internal note, and a softened version of a note doesn't look like the note anymore. The only reliable way to keep a line out of a customer message is to make sure the thing writing customer messages can't read that line.
+
+## Give every contact two kinds of notes
+
+The fix is dull, and it works. Each contact gets two places to write things:
+
+- **Customer notes:** facts the customer told you or would be glad you remembered. The dog's name, that they prefer texts after five, the model of the unit in the attic, that the last job was the upstairs bathroom.
+- **Internal notes:** anything about how to handle them. Who decides, payment history, complaints, your read on their budget.
+
+Then point the AI follow-up at the customer notes and the job history, and nothing else. Adding a field usually takes minutes. The slow part is deciding where each existing note belongs.
+
+It also changes how your team writes from here on, and one rule covers it: if you wouldn't say it with the customer standing next to you, it goes in the internal field.
+
+## Where AI helps with the cleanup, and where it doesn't
+
+Sorting years of old notes by hand is where this usually stalls, and it's a job AI does well. Export the notes, ask a tool to mark each one as either a fact about the home and the work or a judgment about the person, and you have a first sort in minutes.
+
+I wouldn't let that sort flow straight back into the records. The tool will call "prefers mornings" a fact and "difficult" a judgment without trouble. It can't know that "ask for Linda" is there because Linda's husband once turned down a repair she wanted done. Someone who knows the customers reads the marked list before anything moves.
+
+Before any AI-written message goes out without a person reading it first, pick the ten contacts with the bluntest internal notes and have the tool draft a follow-up for each. Read every draft as the customer. If one of them hints at something from the internal field, the tool can still see it somewhere else: a job description, a call summary, an old email thread. Find that spot and move it too.
+
+## The count to run before Friday
+
+Open ten contact records at random, read every note on them as if you were that customer, and count how many lines you'd hate to see quoted back in a friendly text. If the count is above zero, split the notes field before the next automated message goes out.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
