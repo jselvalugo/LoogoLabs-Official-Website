@@ -11,6 +11,56 @@
 
 export const posts = [
   {
+    slug: `ai-tool-annual-plan-leaving-test`,
+    title: `Before You Prepay a Year of an AI Tool, Try Leaving It`,
+    excerpt: `A December price on a year of an AI marketing tool is only a bargain if the work you pour into it in January can come back out when the tool stops fitting.`,
+    tags: `Evaluating AI Tools, Annual Plans, Owners and Solo Marketers`,
+    content: `Most of the year-end offers owners have forwarded me this month ask for the same thing: pay for twelve months of an AI marketing tool now and get a couple of them free. Whether that's a good deal has less to do with the price than with something no demo shows you, which is what you can take with you if you walk away in May.
+
+## The setup is the expensive part
+
+The subscription is the small cost. The big one is the work you'll do in January to make the tool useful. You'll write instructions so the assistant sounds like you, give it your prices and the towns you cover, build tags to sort your contacts, save templates, and let it collect months of conversations with people asking about your work.
+
+That's weeks of your thinking, stored somewhere you don't control. I've helped owners move off tools where the assistant's instructions lived only inside the tool, and the first week of the move went on rewriting them from memory and from whatever the old assistant used to say back.
+
+Here is the arithmetic on an invented example. Say the tool costs $100 a month, or $960 if you pay for the year today. Paying monthly, you'd reach $960 during month ten. Start in January and the annual price only comes out ahead if you're still glad to be using the tool in October. Leave in April and you've paid $960 for about $400 of use.
+
+## Run a leaving test inside the trial
+
+Before you pay for the year, set up a small but real version of how you'd use the tool, and then try to get out.
+
+- Write the instructions for one real job in your own words, with your actual prices and service area.
+- Add a couple of dozen contacts, tagged the way you'd really tag them. Your own number and your staff's work fine for this.
+- Have it hold a few conversations, even if they're test messages you send from your own phone.
+- Then find the export and take out everything it will give you.
+
+Open every file. A download finishing isn't the test. Open each one in a spreadsheet or a text editor and look. Are your instructions there as plain text you could paste somewhere else? Do the contacts come out with their tags and notes, or just names and numbers? Do the conversations keep their dates and show who said what? Is there anything you built that has no export at all?
+
+Write down what came out and what didn't. That short list is the real price of the annual plan, and it's worth more than the discount line on the checkout page.
+
+## Never let the tool hold the only copy
+
+Some tools export almost nothing, and some exports are clumsy but usable. Either way, you can protect the work that matters most by never letting the tool be the only place it lives.
+
+Write the assistant's instructions and your answer sheet in a document you own, then paste them in. When something changes, change the document first and paste again. Keep your customer list's home where it already lives, and let the new tool hold a copy. It's a dull habit, and it turns leaving from a rebuild into an afternoon.
+
+## Get the answers in writing before you pay
+
+Email the company and ask what happens to your data the day you cancel, and how long you can still download it. Ask whether the plan renews on its own and how much warning you get. Ask whether any of a prepaid year comes back if you leave in month four. An email reply is something you can find again in June. A vague one is an answer too.
+
+The day you pay, put the renewal date in your calendar with a reminder a month ahead of it.
+
+## What to hand a chat assistant, and what not to
+
+A chat assistant is useful for the reading. Paste in the terms and ask it to pull out every passage about cancellation, renewal, refunds and what happens to your data, then read those passages yourself. Hand it the exported files alongside a list of what you set up, and it will spot what's missing, like a tag column that never made it out or conversations with no dates.
+
+It can't run the export for you, and it can't tell you how a company will behave when you ask for your data back. A tidy summary of the terms isn't a promise from the vendor. Nor can it tell you whether the tool will still fit your business in October. Only a few honest months of use answer that, which is why paying monthly for the first quarter, at the higher monthly price, is often the cheaper choice.
+
+## One download this week
+
+Pick the one tool you're closest to paying a year for. Log into the trial this week, find the export, download everything and open each file. If your own instructions and your contacts' tags aren't in there, pass on the annual price.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
