@@ -11,6 +11,61 @@
 
 export const posts = [
   {
+    slug: `gift-orders-post-purchase-emails`,
+    title: `Your Review Requests Are Going to People Who Gave the Gift Away`,
+    excerpt: `In December the person who paid is often not the person who opens the box, and every after-purchase email that forgets this is talking to the wrong one.`,
+    tags: `Follow-Up and Email, Gift Orders, Online Shop Owners`,
+    content: `For a lot of small shops, most of what ships in December is bought by one person and used by another, and the after-purchase emails were set up in a month when those were the same person. They still assume it. So between Christmas and New Year's, someone who bought a wool throw for her mother gets asked how she's sleeping under it, then asked for a star rating, then shown three more throws for her own living room.
+
+## Why this week is the one that matters
+
+The shops I set up usually send the first follow-up a fixed number of days after delivery, and the review request a little after that. Orders arriving this week reach that point around Christmas Day, when the gift has just been unwrapped in somebody else's house.
+
+The buyer can't tell you whether it fits or works. Most ignore the request. The few who answer write something like "haven't seen it used, it was a present, came on time," and that review sits on your product page beside the ones from people who own the thing.
+
+AI personalization makes it worse. A tool that writes each email from the order sees a name and a product, and it does what it was asked: a warm, specific line to the person it thinks is using it. The more specific it is, the stranger it reads to someone who wrapped the box and handed it over.
+
+Then comes January. Recommendation emails learn from what each person bought, so a December of gift orders teaches them that an uncle wants more toddler rain boots. Those picks go out next month to people who wanted none of it for themselves.
+
+## Mark the gift orders before they ship
+
+Your checkout already holds most of the clues:
+
+- a shipping name or address that differs from the billing one
+- a gift message filled in
+- gift wrap or a gift receipt chosen
+
+Any one of these is enough to tag the order \`gift order\`. If your shop system can apply the tag automatically, set that up today so every order from now to the end of the month is tagged as it comes in. For orders already placed, the last section has a quicker way to sort them.
+
+It won't catch the presents people ship to themselves to wrap at home. That's fine. The goal is to stop asking user questions on the orders that plainly weren't for the buyer.
+
+## Write the giver a different note
+
+Split the after-purchase sequence on the tag. Untagged orders carry on as they are. Gift orders get one short note, a few days after delivery, written to the person who gave it:
+
+- how the recipient can swap a size or color, and the last day to do it
+- whether the recipient needs the order number or the giver handles the swap
+- a line to reply to a real person if anything arrived damaged
+
+No star rating, no "how are you enjoying it," no "because you bought." If you want reviews from gift orders, ask once in February, in words that admit it was a present: has the person you gave it to had a chance to use it? Some givers will have heard how it went and will tell you. The rest won't answer, and silence costs you less than a three-star review of the wrapping.
+
+The recipient isn't yours to email. You got their address to deliver a parcel, not to start a list.
+
+## Keep December out of January's picks
+
+Before any recommendation email goes out next month, take the gift-tagged orders out of the data it draws from. If your tool can exclude a tag, use that. If it can't, send January's recommendations to untagged buyers only, and give gift buyers one plain note about what's new in the shop instead.
+
+## Let the machine sort, not guess
+
+Sorting the backlog is a job I'd hand to a chat assistant. Export December's orders with names, emails and street addresses removed. Keep the order number, the products, the gift fields and a yes/no column for whether shipping matched billing. Ask it to mark each order as gift, likely gift or no sign, with the reason for each, then check ten of its calls against your order screen before trusting the rest. It can also rewrite your current follow-up in the giver's voice in a minute.
+
+What it can't do is know. An order shipped to the buyer's own address with no note looks just like a self-purchase. A tool told to guess from the product ("nobody buys themselves a baby blanket") will be wrong about every expectant parent who did. Let it sort on what the order says, never on what it assumes about the person. And if a tool writes personal lines from order data, give it a standing rule: on gift-tagged orders, no sentence about the buyer using, wearing or enjoying the product.
+
+## Read the first line as the giver
+
+This week, open the first email in your after-purchase sequence and read it as someone who bought that product for her brother and mailed it across the country. If the first line asks how she's liking it, add the gift tag and the separate note before Christmas Day, while this month's deliveries are still on their way to the review step.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
