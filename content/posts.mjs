@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `ai-compliment-cold-email-opening-line`,
+    title: `The AI Compliment at the Top of Your Cold Email Gives It Away`,
+    excerpt: `A tool-written compliment about a prospect's latest post tells a busy owner your email went to hundreds of others, and one sentence you checked yourself does the opposite.`,
+    tags: `Follow-Up and Email, Cold Outreach, Freelance Marketers`,
+    content: `A lot of the cold emails a small business owner gets now open by praising something of theirs. "Loved your recent post about spring cleanups." "Great to see so many happy reviews on your page." The sender rarely wrote that line. A tool pulled something off the prospect's website or social page, wrapped a sentence of praise around it, and did the same for every other name on the list that morning.
+
+If you're a freelancer or a two-person shop trying to win local clients by email, that line is probably costing you replies. I've sat beside owners while they clear their inbox, and they spot it in about a second. To them it's proof the email was automated, so everything under it gets read as automated too.
+
+## Why the flattering opener backfires
+
+The owner has seen it too often. Once a few flattering first lines arrive from people who plainly never visited, every flattering first line starts to look like those.
+
+The detail is often wrong or out of date. The tool grabs whatever it finds first: a post from last spring, a review that names a technician who has since left, a service the business stopped offering. Praising someone for something they quit doing tells them you never looked.
+
+It also says nothing about why you're writing. A kind word about their post has no link to the work you want to do for them, so the owner has to dig through three more sentences to find out what you want. Most won't.
+
+## Replace it with one sentence you checked
+
+Delete the compliment. In its place, write one plain observation yourself, about something you actually looked at, that connects to the work you sell.
+
+- If you build websites: "I tried to book a cleaning on your site from my phone, and the form wouldn't go past the date field."
+- If you run ads: "When I search for emergency plumbing in your town, your ad opens a homepage that never mentions emergencies."
+- If you do email: "I joined your mailing list in October and haven't heard from you since."
+
+A line like that shows a person looked, and the owner can confirm it in a minute without taking your word for anything. It also hands you the next sentence for free, because the obvious question is what you'd do about it.
+
+It has to be true on the day you send it, so check it yourself that day. And if you can't find a real gap that your work fixes, that business probably isn't a fit. Better to learn that before you write the email than after.
+
+## What I still hand to AI
+
+I use AI on outreach every week, just not for that sentence.
+
+It's good at the parts around it. Give it your observation, one line on what you'd change, and the small first step you're offering, then ask for a short email in plain words. It's quick at cutting the throat-clearing and shortening sentences, and it can offer a subject line, as long as you tell it no tricks. It's also handy for the list itself: sorting a few hundred businesses by town and trade, or flagging which ones have no website at all.
+
+What it can't do is decide what's worth mentioning. It doesn't know which problems you fix well, which jobs you'd rather turn down, or whether that booking form still breaks this morning. Ask it for an observation and it will hand you a confident guess dressed as one. Any sentence in your email that says you noticed something should be something you noticed.
+
+## Fewer emails, each one checked
+
+This takes longer per email. Looking properly at a site, an ad or a signup flow is ten to fifteen minutes per business, so a list of two hundred a week is off the table.
+
+Do the math on your own last batch instead of trusting anyone's promised reply rate. If two hundred emails brought back two replies, and one of them was "take me off your list," that was a day of sending for a single maybe. Ten checked emails take about two hours. If even one becomes a real conversation, you've done better for the time, and the person replying is already thinking about the problem you named.
+
+## Read your own first lines
+
+Pull up the last ten outreach emails you sent and read only the opening sentence of each. If you could drop that sentence into an email to a different business by swapping the name and one noun, it goes. Then pick one prospect from this week's list, spend fifteen minutes looking at whatever part of their marketing your work would change, and write your one checked sentence before any tool touches the rest of the email.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
