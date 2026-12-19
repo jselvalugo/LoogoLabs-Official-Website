@@ -11,6 +11,56 @@
 
 export const posts = [
   {
+    slug: `sell-new-service-before-building-ads`,
+    title: `Sell Your New January Service Before You Build Its Ads`,
+    excerpt: `A past customer asking which date they can have tells you more about a new service than any page, ad or AI opinion that calls it a good idea.`,
+    tags: `Positioning & Messaging, New Offers, Service Business Owners`,
+    content: `A new service usually gets built in the wrong order. The idea arrives in December, the page goes up in early January, the ads start a week later, and by February the owner finds out whether anyone wanted it. By then the page, the photos and a month of clicks have already been paid for, just to get the answer.
+
+I see this most at year-end, because this is when owners plan. A pressure washing company decides to add gutter guards. A massage studio wants to sell a monthly membership. A dog trainer wants to run small group classes on Saturday mornings. Each idea is reasonable. None of them has been bought by anyone yet.
+
+There's a cheaper order. Sell it first, to people who already know you, and build the marketing only for what they say yes to.
+
+## The assistant already said it's a good idea
+
+A lot of owners now test an idea by describing it to a chat assistant and asking what customers will think. It's a fair instinct, and the answer usually comes back encouraging: the service fills a gap, customers value convenience, here are five ways to promote it.
+
+That answer isn't evidence. The assistant has never met your customers, doesn't know what they pay you now, and tends to go along with the framing it was handed. Ask it to play your ideal customer and it will usually play one who likes your offer, because that's the character you described. I've watched owners read that reply as a green light. It's their own hopes, written back to them in a confident tone.
+
+The assistant does have a job in this, and I'll get to it. It just isn't the job of being the customer.
+
+## Write the offer as if it were already for sale
+
+Before anything else, write the offer in one short paragraph a customer could say yes to. It needs four things:
+
+- What they get, in plain words
+- The price, as an actual number
+- When it starts, with real dates
+- How to say yes, in one reply
+
+"Saturday group classes for dogs under a year old, four weeks starting January 16, $180 for the four, six dogs per class. Reply YES and I'll hold a spot." That's an offer. "We're thinking about adding puppy classes in the new year, would you be interested?" is a survey, and people say yes to surveys because it costs them nothing.
+
+If you can't write the price or the start date yet, you aren't ready to advertise the service either. Better to learn that in December than in February.
+
+## Send it to people who'd plausibly buy
+
+Pick twenty to thirty past customers who fit the service. For the dog trainer, that's clients who brought in a young dog this year. For the massage studio, regulars who came in at least four times. Send the paragraph as a personal text or email from you, not a designed campaign with a banner. The week between Christmas and New Year's is quiet for a lot of service businesses, which makes it a decent time to send and a decent time for people to answer.
+
+Decide in advance what counts as a pass. A reply asking for a date, a held spot or a deposit counts. "Sounds great!" does not. Set the number before you send. For six spots, I'd want four real yeses out of twenty-five messages before spending anything on ads. If your own list fills the first class, the ads will be selling something already proven. If you get one yes, you've kept the cost of a page and a month of clicks in your pocket.
+
+The no's are worth almost as much. "Saturdays don't work for us" or "that's a lot for four weeks" tells you what to change before a stranger ever sees the offer.
+
+## What to hand the assistant once replies come in
+
+Once you have real answers, the assistant is good at the work around them. Give it an export of this year's customers with names and contact details stripped, describe who the service is for, and it can pull out the rows that fit. Check those by hand before you send anything. It can also tighten your offer paragraph, as long as you tell it the price, dates and terms are fixed. Paste in the replies and it can sort them into yes, no and maybe, and list each objection in the customer's own words.
+
+What it can't do is set your pass number, pick the price, or tell you what the customers who never replied were thinking. Those decisions stay with you, and they're the ones that decide whether January's ad money is well spent.
+
+## Your offer, sent before the year ends
+
+Write the one-paragraph offer for the service you're planning to launch, with a price and a start date, and send it to the customers you picked before December 31. On January 2, count the replies that ask for a date or a spot. That number, not the page or the assistant's opinion, decides whether the service gets an ad budget.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
