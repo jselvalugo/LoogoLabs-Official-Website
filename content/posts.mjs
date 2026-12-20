@@ -11,6 +11,47 @@
 
 export const posts = [
   {
+    slug: `january-promo-from-last-january`,
+    title: `Write January's Promo From Last January's Bookings`,
+    excerpt: `Your customers already told you why they book in January, in the first message each one sent you last winter, and it is almost never because the calendar changed.`,
+    tags: `Positioning & Messaging, January Promotions, Local Service Businesses`,
+    content: `Most of the January promotions I'm shown in late December open on the same idea: a fresh start. The AI tool wrote it in a few seconds, the owner trimmed a sentence, and it went into the schedule between two other jobs. Nothing in it is wrong. It's simply the line every other business in that customer's inbox is sending the same week, and for most service businesses it isn't why anyone books in January.
+
+## Why the tool writes about the calendar
+
+When you ask an AI tool for a January email, the only fact it has about your January is the date. So it writes about the date. Without something better to work from, it picks the most general idea that fits the month, and the most general idea about January is a new beginning.
+
+Your customers don't book because the year rolled over. They book because something in their own January made the job necessary, or finally possible. Picture a carpet cleaner whose January customer just had eleven people in the living room for four days. A dog groomer whose January customer has a dog nobody brushed while the house was full of relatives. A furnace company whose January customer heard a new noise during the first properly cold week. None of those people made a resolution, and each of them is easy to write to once you know which one is yours.
+
+## The reason is already written down
+
+You don't have to guess. Last January already happened, and it left a record.
+
+Open your booking list for last January and the first two weeks of February. For every new booking, find the first thing that customer said: the note on the form, the opening text, whatever got written down during the call. Copy those first lines into one document, word for word. For a small business that might be thirty or forty lines, which is one quiet afternoon.
+
+Then read them yourself, before any tool does. You're looking for the reason in the customer's own words, and two or three reasons usually keep coming back. "We hosted and the carpet took a beating." "Want it done before we list the house in spring." "Finally have a free week now the holidays are over."
+
+## Where AI helps with this, and where it can't
+
+Sorting is the part of this job an AI tool does well. Paste in the first lines with names and phone numbers removed, ask it to group them by the reason the customer gave, keep the customer's wording, and count each group. It's quick at this and it doesn't lose focus on line thirty-five.
+
+Check the groups against your document anyway. A tool asked to find themes will always find some, and it can easily fold "moving out" and "moving in" into one tidy group when those are two different customers with two different budgets. And a group with three messages in it is a hunch, not a pattern.
+
+What it can't do is choose which reason the promo should be built on. That's a decision about the work you want more of. If the biggest group is small one-off jobs and the second is the larger planned work you'd rather fill February with, you might lead with the second. That call is yours.
+
+## One reason, one brief
+
+Pick one reason. Then give the tool the facts it was missing the first time: who this customer is, what just happened in their January, what you're offering, the real price, and the real end date. Paste in five of the customers' first lines so it can hear how people describe the problem when nobody is selling to them.
+
+The draft that comes back will usually open on the customer's situation instead of the date. For the carpet cleaner, something like "The guests have gone home. The carpet is still recovering." That line does more for that business than any fresh-start opener, because the person reading it walked across that carpet this morning.
+
+Read the draft out loud before it goes anywhere. Cut anything the tool added that you didn't give it, like a deadline you never set or a result you can't promise. Then carry the same reason into the subject line, the text version and the ad, so the customer meets one idea several times instead of several ideas once.
+
+## Open last January's booking list
+
+Sometime this week, before you write a single line of January copy, pull last January's new bookings and copy out the first thing each customer said. If you only get through ten, that's still ten facts the tool didn't have when it wrote about a fresh start.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
