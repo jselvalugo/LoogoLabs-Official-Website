@@ -11,6 +11,55 @@
 
 export const posts = [
   {
+    slug: `product-update-email-customer-words`,
+    title: `Your Product Update Email Reads Like the Changelog It Came From`,
+    excerpt: `When AI drafts your monthly update from the release notes, every item describes what got built, and the customers who asked for it scroll right past.`,
+    tags: `AI Content Workflow, Product Update Emails, SaaS Marketers`,
+    content: `"Added bulk CSV/XLSX export to the Reports view" is a fine line in a changelog. It's a poor line in an email going to two thousand customers, and it's the line most small software companies send, because the email was drafted from the changelog.
+
+Here's how it usually goes. You're the one marketer, the monthly update is due, and engineering's release notes are sitting in a doc. You paste them into an AI tool and ask for a friendly product update. Two minutes later it comes back tidied up, with a warm intro and a header for each feature. It reads well. It even sounds excited.
+
+Then it goes out and almost nobody clicks, including the customers who asked for that export three times in support chat.
+
+## The draft can only be as customer-facing as its source
+
+None of this is the tool's fault. A changelog is written by the people who built the thing, for the people who will maintain it. It names the screen and the file format. It doesn't say who was stuck, or what they were trying to finish when they got stuck.
+
+Ask an AI to make that friendlier and you get friendlier engineering. "We're excited to introduce bulk export, now supporting both CSV and XLSX!" Same facts, one more exclamation mark. The customer still has to do the translation, and in an inbox nobody does.
+
+The customer who wanted the export didn't want "bulk export". They wanted to stop copying forty rows into a spreadsheet by hand before every monthly client meeting. If the email says that, they recognize themselves in one line. If it says "XLSX", they keep scrolling.
+
+## Feed it the requests, not the release notes
+
+The fix is to change what you hand the tool before you ask for a draft. For each change worth mentioning, go and find the customer words that led to it: support tickets, chat transcripts, sales call notes, the feedback board, or a reply someone sent to last month's email.
+
+You don't need many. Two or three messages per change is usually enough to show what the person was trying to do and what was getting in the way. Strip out names and account details, then paste them in next to the changelog line.
+
+Then the instruction changes. Not "make this friendly", but something like: "For each change, write two sentences. The first describes the moment the customer was stuck, using their words. The second says what they can do now and where to find it."
+
+This is the part where the tool is genuinely useful. Reading thirty tickets to find the shared complaint is slow work for a person and quick work for software, and it's good at noticing that eight differently worded messages are asking for the same thing. What it can't do is decide which changes deserve a place in the email. That call is yours, and it's the one that decides whether the email gets read.
+
+## Cut the list to what someone asked for
+
+A busy month can produce fifteen changelog lines. Most are fixes and small clean-ups nobody will notice. Send all fifteen and the two that matter get buried in the middle.
+
+The rule I give clients: an item makes the email only if you can point to a customer who asked for it, or a problem a customer actually hit. Everything else goes into one short "smaller fixes" line at the bottom, or stays in the public changelog for the people who read those. Most months that leaves two to four items, and the email gets shorter and better in the same move.
+
+If nothing you shipped this month traces back to a customer, that's worth knowing too. It's a product conversation, though, not an email problem.
+
+## Tell the people who asked, one at a time
+
+The bulk email is the smaller win. The bigger one is the list you just built by digging through support: the people whose request became a feature. They asked, and now it exists.
+
+Send each of them a short note from a real person: "You asked about exporting reports back in September. It's live now, under Reports, top right." No banner, no feature tour. If twelve people asked for the same change, that's twelve notes and maybe twenty minutes of your afternoon.
+
+AI can draft these as well, as long as each one names what that person actually asked for and roughly when. A note that could have gone to anyone defeats the point. These are the messages that get replies, and the replies tell you what to build next and what to write about next month.
+
+## One item to rework before the next send
+
+Take the top item in this month's draft and find one customer message that asked for it. If ten minutes of searching turns up nothing, ask whether it belongs at the top. If you find one, rewrite that item's first sentence in the customer's own words, and send that customer a two-line note before the main email goes out.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
