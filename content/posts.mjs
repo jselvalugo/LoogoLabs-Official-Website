@@ -11,6 +11,50 @@
 
 export const posts = [
   {
+    slug: `automated-messages-old-prices-january`,
+    title: `Your Automated Texts Will Quote Last Year's Prices in January`,
+    excerpt: `Raising your rates on January 1 changes the price you say out loud, not the one your automations have been typing for you since spring.`,
+    tags: `Lead Follow-Up, Price Changes, Service Businesses`,
+    content: `Your new rates are settled. You've done the math, told your regulars and reprinted the sheet by the register. What won't change on January 1 is the price your follow-up system has been typing out for you all year, because almost nobody remembers it's in there.
+
+When I open a client's account in late December, the old numbers are in the same places every time. The missed-call text that says most visits start at $89. The estimate follow-up on day seven offering $50 off if they book this week. The welcome email for new leads, written in March, listing three package prices. A win-back text with a 15% code. The answer sheet behind the website chat assistant. Each one was right when someone wrote it, and each one will be wrong on January 2.
+
+## The lost money is the small part
+
+Say your standard visit goes from $89 to $99 and the old text keeps running for six weeks. If it reaches 40 new callers and half of them book, that's 20 jobs where you either give up the $10 or explain why your own message had a different price in it. Two hundred dollars is an irritation.
+
+The explanation is what costs you. A new customer who was quoted a number in writing and charged another at the door doesn't think "they raised rates on the first." They think you say one thing and charge another, and that's the sentence that ends up in a review.
+
+With regulars it stings more. They read your careful letter about the increase, then two weeks later get a text from you with last year's price on it. Now neither message looks like you meant it.
+
+## Make AI do the finding, not the fixing
+
+Fixing the messages is quick. Finding them is the slow part, because they're scattered across a dozen automations with several steps each, some written by you and some by whoever set the system up. Reading forty messages for one stray number is the kind of job a person gets bored of halfway through, and it's the step where I actually want an AI tool helping.
+
+Here's the order I work in:
+
+- Copy the text of every automated message that's switched on into one document: texts, emails, chat assistant answers, booking confirmations, the voicemail script. Label each one with its automation and step.
+- Ask an AI tool to list every dollar figure, percentage, discount code, deadline, season and package name in that document, with the label beside each. Ask for a list only, no rewrites.
+- Go down the list yourself and mark each line keep, change or delete.
+- Make the changes in the system by hand, one message at a time, so you always know which automation you're inside.
+
+## What the scan can't see
+
+The tool will find "$89." It won't know that "basic tune-up" means something different now because you moved the filter change into the higher tier, so a line with no number in it can still be wrong. It only reads the text you pasted, so a price inside an image, a PDF price sheet attached to your estimate email, or a page the message links to never reaches it. You have to open those yourself.
+
+And it doesn't know which offers you meant to keep. Ask it to update everything and it will cheerfully "fix" the referral credit you never planned to change. That's why I keep it to the list and do the editing myself.
+
+## Decide what December quotes are worth
+
+Some people have your old price in writing for good reason: an estimate you sent on December 22 that's valid for thirty days. Edit the follow-up template on December 31 and the day-fourteen reminder on that estimate will quietly show the new price to someone who was promised the old one.
+
+Decide now. I'd honor anything quoted before the first, and say so in the follow-up steps that fire in January: "The price in your December estimate still stands until the date on it." Said plainly, that turns an awkward moment into a reason to book now.
+
+## Your job before the holiday break
+
+Before you close for the holidays, copy every switched-on automated message into one document and get that list of numbers back. If the list is empty, you've lost twenty minutes. If it isn't, you've found the price your customers would have quoted back to you in January.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
