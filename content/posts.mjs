@@ -11,6 +11,58 @@
 
 export const posts = [
   {
+    slug: `ai-competitor-report-ask-new-patients`,
+    title: `Your AI Competitor Report Can't See Why Patients Chose Them`,
+    excerpt: `An AI tool can list everything the practice down the road is promoting, but only your newest patients can tell you what they compared you with and what settled it.`,
+    tags: `Positioning & Offers, Competitor Research, Private Practices`,
+    content: `The practice across town posts four videos a week, runs a new-patient special and has a page for every treatment it offers. You know this because you asked an AI tool to study your competitors before planning the new year, and it gave you nine tidy pages about them. The last page recommends more video, a new-patient special and a page for every treatment.
+
+The research in a report like that can be perfectly decent. My problem is with the last page, because it's the other practice's plan with your logo on it.
+
+## What the report has no way to know
+
+The tool works from what a business shows in public. It can read their website, their posts, their reviews and sometimes their ads. It can't see their appointment book.
+
+So it can tell you that the other dentist advertises a $79 first visit. It can't tell you whether anyone who came in for $79 ever returned, or whether that dentist is quietly planning to drop the offer in February. Four videos a week might be filling their chairs. It might also be a nephew with a phone and some free time.
+
+A report like this records activity, then writes about it as if it were success. If you copy it, you're betting your first quarter on a guess about somebody else's books.
+
+## Your newest patients know more
+
+The people who can explain why someone picks one practice over another have just done it. They're on your schedule this month.
+
+Take your last ten new patients and ask each one two questions, at the front desk or on a quick call:
+
+- What else were you considering before you booked with us?
+- What settled it?
+
+Ask the first one exactly that way. "Which other practices did you look at?" assumes there were some. Some people will tell you they were deciding between you and putting it off for another six months, or between you and a stretching routine they found online. No competitor report will ever list those, because they don't have a website.
+
+Write the answers down word for word. "You were the only one who told me what the first visit would be like" is useful. "Liked our communication" is what's left once somebody tidies it up.
+
+## What the answers change
+
+Say you run a physical therapy practice, and six of your ten say they nearly didn't book anywhere because they weren't sure it was worth the trouble. The practice across town isn't your main problem. Your January message should speak to someone who's hesitating: what happens at the first visit, how long it takes, and how you'll tell them honestly if they don't need you.
+
+If instead six of ten had two other practices open on their phone, look at what settled it. If the answer keeps being "you could see me that week," that belongs in your ads and at the top of your site, for as long as it stays true.
+
+Ten people won't prove anything. They're enough to show you which question to work on first, and they're your patients, not somebody else's.
+
+## Keep the report, shrink its job
+
+I wouldn't throw it out. Use it as a list of what's already been said in your town. If every practice in the report leads with gentle care and modern equipment, you know those words won't help anyone choose.
+
+It's also good for a side-by-side check once you have your answers. Give the tool the reason that came up most, and ask which competitors already say the same thing on their sites, with the page where each one says it. Open those pages yourself, because these tools do sometimes describe a page that says something else.
+
+Keep patient names and anything about their health out of whatever you paste. The reason they chose you is all the tool needs.
+
+What it shouldn't do is choose your message. Ask and it will give you one, in the same confident tone as the rest of the report, without having heard from any of those ten people.
+
+## Two questions for the next new patient
+
+Before you approve a January plan built on that report, add both questions to your new-patient conversation and put them to the next person who books. Then find the biggest item in the plan and ask yourself which patient's answer supports it. If all you can point to is that the practice across town does it, hold that money until you've heard from all ten.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
