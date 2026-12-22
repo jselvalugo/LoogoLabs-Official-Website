@@ -11,6 +11,56 @@
 
 export const posts = [
   {
+    slug: `chat-assistant-january-project-planners`,
+    title: `Your Chat Assistant Gives Up on Anyone Planning for Spring`,
+    excerpt: `An assistant that only knows how to book will let next April's best project close the chat window without leaving so much as a first name.`,
+    tags: `AI Agents & Assistants, Lead Qualification, Home Project Businesses`,
+    content: `
+A visitor types "we're thinking about a deck, maybe for spring" into the chat box on your website. The assistant replies with a link to book an estimate. The visitor says they're not ready for that yet. The assistant says it understands, and offers the link again. The window closes, and nothing about that conversation reaches you.
+
+If you build decks, redo kitchens or plant yards, expect some of those visitors over the next few weeks. A family spends the holidays looking at the same tired patio, and somebody starts reading about replacing it. They aren't wasting your time. They're early.
+
+## It was told that only a booking counts
+
+Most assistants I look at were set up with one goal: get the appointment. That suits a burst pipe. It's a poor fit for a project somebody will discuss for two months before they let a stranger measure anything.
+
+The assistant isn't being stubborn. Nobody told it there was another acceptable way for a chat to finish, so it treats "not yet" as an objection and pushes. The visitor feels pushed, and your report shows a chat with no result.
+
+## Write it a second good ending
+
+Keep the booking as the first choice. Then add a second outcome for people who are planning, and spell out what it has to collect:
+
+- What the project is, in the visitor's own words
+- The month they'd like it finished
+- What they still need to settle first, such as budget, permits or a partner who isn't sure
+- A name, one way to reach them, and a clear yes to a single check-in, in a month they choose
+
+The finish month matters most, because you can count backward from it. Say a visitor wants the deck done by Memorial Day. If your build takes two weeks and your spring list usually runs six weeks deep, that's eight weeks before you allow for permits or rain. A visitor who hears that in January has a real reason to talk in February, and nobody had to invent a deadline.
+
+Give the assistant that arithmetic as a plain sentence, using your own lead times: "For a finish by late May, most people have their estimate done by early March." Change the sentence whenever your list gets longer or shorter.
+
+## Give the price range before you ask for a name
+
+The order decides whether any of this works. Someone who asks what a deck costs and gets a request for a phone number will often leave. Someone who gets a straight range, and a line about what moves it up or down, has a reason to keep typing.
+
+So the instruction I'd write is short. Answer the question from the approved information. Ask about the project and the month. Offer the check-in once. If they say no, thank them and stop.
+
+## What the assistant shouldn't handle
+
+An assistant does well at the collecting. It'll ask the same few questions at eleven at night without getting impatient, and it can hand you a tidy summary in the morning.
+
+It shouldn't decide who's serious. A visitor with a vague budget and a finish month may be worth more than one with a firm budget and no date, and you know your trade well enough to see the difference. It also shouldn't promise a start date, hold a place on your calendar or quote a firm price for a yard nobody has walked.
+
+The check-in should come from you, too. The visitor agreed to one message, so send one, in the month they chose, and mention what they told you: "You were waiting to hear back about the permit. Did that get settled?" Software can remind you on the right day. The question works because a person remembered it.
+
+Not every planner will turn into a job. Some will drop the idea, and some will hire a cousin. What you get is a list of projects with months beside them, which tells you more about your spring than a count of abandoned chats.
+
+## Play the planner tonight
+
+Open your own website on your phone and type: "We're thinking about a project for spring but we're not ready to book." Then turn down the first offer and see what happens. If you get the booking link a second time, write the second ending before the new year starts, and run the same test again.
+`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
