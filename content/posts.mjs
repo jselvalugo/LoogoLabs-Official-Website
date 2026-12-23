@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `december-ads-graded-too-early`,
+    title: `Don't Grade December's Ads Before December's Quotes Close`,
+    excerpt: `On December 31, a quote someone is still thinking about looks exactly like a lead your ads wasted money on.`,
+    tags: `Measurement & Tracking, Ad Budgets, Remodelers & Contractors`,
+    content: `Run a marketing report on December 31 and December can easily look like your worst month of the year. The ad money is all spent, the leads are all counted, and hardly any of them have become jobs. If you remodel, paint or roof, that's what you should expect, because the homeowner who wrote to you on the 16th is still talking it over with family.
+
+The report doesn't say "still talking it over." It shows a lead and no sale. Hand that table to an AI tool, ask where to trim next year, and it may well point at the ads that were running last.
+
+## The newest month starts out behind
+
+Here's a made-up example. You spend $2,000 on ads in September and get 20 quote requests. You spend $2,000 in December and get 20 more. At year end, September shows six signed jobs and December shows two. That's about $333 in ads per job against $1,000, and December looks three times as expensive.
+
+Now ask what September looked like on September 30. If it also had two signed jobs that day, the ads did the same work both times. September has simply had three more months for people to make up their minds.
+
+I like that question because all it needs is two dates per job, and it can turn a budget argument around. Compare two months at the same age, or don't compare them yet.
+
+## Find out how long your customers take
+
+Pull up your last ten signed jobs. Next to each, put the date the person first contacted you and the date they said yes. Count the days between, then sort the ten from shortest to longest.
+
+Look at the eighth number on the list. Eight of those ten customers had decided by then, so it's a fair marker for how old a month of leads should be before you judge it. If the number is 45, December's leads aren't ready for a verdict until the middle of February.
+
+Ten jobs is a small sample, so treat the number as a rule of thumb. If you sell both small repairs and full kitchens, make a list for each. A repair can be decided over breakfast and a kitchen can take a season, and averaging them describes neither.
+
+## Set January's budget on months that are finished
+
+With a 45-day wait, the last month you can grade on December 31 is October. So use August, September and October to decide what each campaign deserves in January. Write "too early" next to November and December, and leave their cost per job blank. An empty box is more honest than a bad number that everyone will remember.
+
+Some things about December you can judge today. How many people asked, whether they live where you work, and whether they wanted a job you do are all settled on the day the lead arrives. If half of December's requests came from towns you don't serve, fix that now. Just don't call the ads a failure because good leads haven't signed yet.
+
+## The counting is easy, the blanks aren't
+
+An AI tool can do the counting. Paste in three columns with no names in them: first contact date, signed date, and which campaign the lead came from. Ask it to count the days, sort them, and show how many jobs each month had signed by its own last day. Check three rows by hand, because one date read in the wrong format will throw off everything after it.
+
+What it can't read is a blank. An empty signed date might mean a homeowner who hired someone else in October, or one who's waiting for a brother-in-law to visit and look at the plans. The tool sees the same empty cell. Add a column of your own that says open or lost, filled in from what you know, before you ask it anything about December.
+
+I also wouldn't let it guess how many of the open ones will sign. It'll give you a number if you ask, and that number will end up in your budget looking just like the real ones.
+
+## Put December's grade on the calendar
+
+Do the ten-job list this week. Take the eighth number, count that many days forward from December 31, and put an appointment on that date called "grade December's ads." Until then, no campaign gets cut for what December's quotes haven't done yet.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
