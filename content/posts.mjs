@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `ai-assistant-holiday-closure-script`,
+    title: `Brief Your AI Assistant Before It Covers Your Holiday Closure`,
+    excerpt: `An AI assistant left on its everyday script over the holidays spends the closed week making promises, and every one of them comes due the morning you reopen.`,
+    tags: `AI Agents & Assistants, Holiday Closure, Appointment Businesses`,
+    content: `For the last week of December, the only one working at a lot of small businesses will be the assistant on the website chat or the phone line. It will be polite and quick, and unless somebody changes its instructions, it will spend the whole closure telling people things that stopped being true the afternoon you locked the door.
+
+The everyday script is what does it. Most assistants I get asked to look at end a conversation with some version of "Thanks, someone from the team will be in touch shortly." On a Tuesday in March that's a fair promise. On December 28, with nobody reading messages for another week, it's a promise the assistant makes to every person who writes in, and breaks for every one of them.
+
+## The bill arrives on reopening day
+
+Nothing looks wrong while you're away. The cost shows up on the morning you come back.
+
+Picture a dog groomer who closes from Christmas Eve until Monday, January 4. Say the chat assistant handles thirty conversations in that stretch. Some are regulars after their usual January slot. Some are new people who were told they'd hear back soon, waited three days, and booked with someone else. Two of them grabbed the open slots on January 4 because the calendar was still taking bookings, on the day the owner had kept free to catch up.
+
+Then the owner opens the inbox, sees thirty threads sorted by date, and starts at the top. By the time the newest ones get an answer, it's Thursday.
+
+The assistant didn't fail. It did what it was told. It was told the wrong things for that week.
+
+## A greeting is not a closed-week script
+
+Owners who think about this usually add one line: "We're closed for the holidays, see you in the new year!" That handles the greeting and nothing else. The assistant still needs to know what to promise, what to ask, what to refuse and what to do with an emergency. Before a closure, I give it something like this:
+
+- **The day you're back, by name and number.** "We're back Monday, January 4, and we answer messages in the order they arrived." Never "after the holidays."
+- **A reply time you'd bet on.** Swap "shortly" for "by the end of Tuesday, January 5." Pick the day you're confident of, then add one.
+- **The details you need before you can call back.** For the groomer, that's the dog's name and breed, the last visit, the service wanted and a few days that work. A message you can act on in one reply saves a round of back-and-forth in your busiest week.
+- **The things it must not do.** No bookings into your first two days back. No prices it hasn't been given. No "we'll squeeze you in" for anyone.
+- **The one exception, decided in advance.** If your line of work has real emergencies, choose now who takes them and which number the assistant hands out. If the honest answer is nobody, it should say that plainly and point people somewhere that can help.
+
+Then test it. Open your own chat window, or call your own line, and play four customers: a regular, a stranger with a vague question, someone who wants December 30, and someone who says it's urgent. Read each answer as if you were the person asking.
+
+## What the assistant is good for that week, and what it isn't
+
+It's well suited to the closure. It answers at eleven at night on December 26, it never gets short with anyone, and if you tell it to, it asks for the same details every time, which is more than most front desks manage in a rush.
+
+It's useful on reopening morning, too. Hand it the week's conversations and ask for one list grouped by what each person needs: a regular rebooking, a new customer with a clear request, a new customer still deciding, anything that reads like a complaint. That takes a minute and saves an hour of scrolling.
+
+What it can't do is decide who gets the first scarce January slots. That's a call about your regulars, your new customers and your own energy after a break, and it's yours to make. It also can't tell which "no rush, whenever" message comes from someone who will quietly go elsewhere by Wednesday. Read the new-customer pile yourself, and read it first.
+
+## Plan the first hour back now
+
+Block the first hour of your first day for the inbox, before any appointments. Answer new people before regulars, because a regular will forgive an extra day and a stranger usually won't. Use what the assistant collected in your reply, so nobody has to explain their request twice.
+
+## One sentence to find this week
+
+Before Friday, read the last thing your assistant says to a customer before the conversation ends. If it promises a reply "shortly," "soon" or "within the hour," write the closed-week version underneath it with your real reopening date, and put two reminders in your calendar: one to switch it on the afternoon you close, and one to switch it back the morning you return.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
