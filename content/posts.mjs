@@ -11,6 +11,65 @@
 
 export const posts = [
   {
+    slug: `prefilled-lead-form-one-typed-question`,
+    title: `They Tapped Submit on Your Ad. Make Them Type One Thing.`,
+    excerpt: `When an ad's built-in form fills itself in, people can become your lead without noticing, and one question they have to answer by hand changes the call that follows.`,
+    tags: `AI for Paid Ads, Lead Forms, Local Service Businesses`,
+    content: `"I never filled anything out." If you run social ads with the app's built-in lead form, you may have heard that sentence from someone whose name, number and email are sitting right there on your screen.
+
+They aren't lying to you. The app already knew their details and put them in the boxes. They tapped the ad, tapped submit, and went back to a video of somebody's dog. By the time you called, the whole thing was a few seconds they had no reason to remember.
+
+## The form did the work, so nobody made a decision
+
+Those forms are built to remove effort, and they're good at it. The trouble is that effort was telling you something. A person who types "back fence is leaning, need it fixed before the dog gets out" has thought about their fence. A person who tapped twice may have thought about nothing.
+
+In your ad account the two look identical. Each one is a lead, each one cost about the same, and the bidding goes looking for more people like both of them.
+
+So the owner decides social ads bring junk, or that whoever makes the calls is bad at it. Sometimes that's true. I'd still look at the form before I blamed the ads or the person on the phone, because it's the cheapest of the three to change.
+
+## Ask for the one thing the app can't know
+
+Add a single question that has to be answered in the person's own words. Make it required, and leave it as an open box. A row of buttons is just one more tap.
+
+The best question is the one you'd ask first on the phone anyway:
+
+- For a fence company: "What's going on with your fence?"
+- For a house cleaner: "Which rooms bother you most right now?"
+- For a dog trainer: "What does your dog do that you'd like to stop?"
+
+Stop at one. Three open boxes on a phone will chase off people who were ready to hire you, and you'd be trading one problem for another.
+
+Skip "Tell us about your project," too. It sounds like homework, and the answers come back as "fence."
+
+## Then open with their answer
+
+The question only pays off if you use it. Here's a first text that ignores it:
+
+> Hi Dana, thanks for your interest in our services! When is a good time to talk?
+
+And one that doesn't:
+
+> Hi Dana, it's Marcus from the fence company. You saw our ad this morning and said the back fence is leaning. Is it one section or the whole run?
+
+The second one reminds her where she met you and shows that her answer was read. She can reply to it while standing in the yard.
+
+I'd hand this part to AI. Give it the typed answer and the name of the ad, and have it draft that first message with one short follow-up question. Tell it to stay with what she wrote and add no prices, dates or diagnoses. It can also sort a month of answers into groups, so you can see what people keep asking for and write the next ad around it.
+
+An empty form is beyond its help. With only a name and a number to go on, it will write something friendly and vague, and Dana will wonder who you are.
+
+## Your lead count will probably drop
+
+Fewer people will finish the form, and the cost per lead in your ad account will likely go up. That's uncomfortable to watch, so decide beforehand what you'll judge it on.
+
+Say you spend $600 and get 40 leads at $15 each, and 4 of them book a visit. That's $150 a visit. With the question added, the same $600 brings 24 leads at $25 each, and 6 book. The report says leads got more expensive. Your calendar says a visit now costs $100.
+
+Those numbers are made up to show the arithmetic, and yours could go the other way. If booked visits fall along with the leads, the question is putting off good customers. Reword it, or take it out. Give it enough leads to judge fairly before you do either.
+
+## Fill in your own form tonight
+
+Open your ad's form preview on your phone and count what you'd have to type before you could submit. If the answer is nothing, write the question you always ask first on a call, add it as a required open box, and change your first text so it opens with the reply.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
