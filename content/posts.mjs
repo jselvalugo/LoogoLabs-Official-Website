@@ -11,6 +11,49 @@
 
 export const posts = [
   {
+    slug: `ai-town-pages-only-where-you-work`,
+    title: `Forty AI-Written Town Pages Won't Make You Local in Forty Towns`,
+    excerpt: `A page that only swaps in a new town name tells a search engine and an AI assistant nothing new, so forty of them read as one page you paid for forty times.`,
+    tags: `Marketing Myths, Town Pages, Home Service Owners`,
+    content: `The proposal usually lands in the first half of December. Forty new pages for next year, one for every town inside a thirty-mile circle, written by AI and live by the middle of January. Sometimes an agency sends it along with next year's retainer. Sometimes the owner gets the idea alone, opens an AI tool and has twelve drafts by lunch. Either way, the pages come back looking the same, because they are the same.
+
+## Read two of them side by side
+
+Ask for two sample pages before you agree to anything, and put them next to each other. In most batches I've been shown, the difference between one town's page and the next is the town name, a county name and maybe a line about the weather. The paragraph about your experience is identical, and so is everything below it, down to the photo.
+
+A search engine reads those pages and finds one page, repeated. An AI assistant asked who does roof repair in the second town finds nothing there it couldn't have written itself. Neither has learned anything new about you, and that is the only thing a page has to offer either of them.
+
+I won't tell you swapped-name pages never show up for anything. Some do, for a while, in towns where nobody else bothered. What I can tell you is that I haven't yet seen a batch of them bring in calls worth what they cost, and I have watched owners spend half a year waiting for one to.
+
+## What earns a town its own page
+
+A town page earns its place when it holds something only you could know about working there. That means jobs. If you replaced eleven roofs in one town this year, you know things about it a stranger doesn't: the neighborhood where most houses went up in the same decade and are failing the same way now, the street where the truck can't park, the permit office that wants drawings handed over in person.
+
+Write those down and you have a page. Leave them out and you have a template with a town name in it.
+
+So the test for each town on the list is short. Can you name at least three real jobs you did there, and one thing about the place that changed how you did them? If yes, that town gets its own page. If no, it doesn't, at least not yet.
+
+Run that test honestly and a list of forty usually shrinks to a handful. That's fine. A handful is the number of places where you're actually known.
+
+## Where the other towns go
+
+The towns that don't pass still matter, because you do drive there. Put them on one service-area page that says plainly which towns you cover, roughly how far each one is from your shop, and whether any of them come with a trip charge or a longer wait. One honest page with real distances does more for the customer in a far town than a page pretending you're the business down the street.
+
+It also gives an AI assistant something it can repeat correctly. When someone asks whether you come out to a town twenty-five miles away, a clear list is a better answer than forty pages that all claim to be local.
+
+## The part AI can write, and the part it can't
+
+AI is good at the writing once you've supplied the substance. Give it your job notes from one town, a few reviews from customers there, and a short list of what was different about the work, then ask it to turn that into a page in your voice. That saves you an hour of drafting, and it will usually do a decent job.
+
+What it can't do is supply the jobs. Ask it for a page about a town you've never worked in and it will fill the gaps with detail that sounds right, like a landmark it half-remembers or a guess about how old the houses are. Some of that will be wrong, and none of it will be yours. That is exactly how you end up with forty pages that read like one.
+
+So if there's a forty-page proposal on your desk, ask the person who sent it a different question. Not how fast they can publish, but where the job details for each town will come from. If the answer is that the AI will handle it, you already know what the pages will say.
+
+## Sort this year's jobs by town
+
+Before you sign anything for next year, export every job you finished this year and sort the list by town. Circle each town with three jobs or more. That short list is your town-page plan, and this week you can start the first page from the notes on those jobs.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
