@@ -11,6 +11,57 @@
 
 export const posts = [
   {
+    slug: `ai-lead-score-ranks-clicks-not-buyers`,
+    title: `Your AI Lead Score Ranks the Browsers Above the Buyers`,
+    excerpt: `If you call leads in the order an AI score puts them, the person who had already decided to hire you may be waiting at the bottom of the list.`,
+    tags: `Evaluating AI Tools, Lead Scoring, Local Service Businesses`,
+    content: `A lead with a score of 12 is easy to leave until tomorrow. Say it's a woman whose neighbor gave her your name. She opened your site once, typed "need the back fence replaced, can you come look" and closed the tab. Above her sits an 86 who has read nine pages, opened four emails and never said what he wants.
+
+It's natural to call the 86 first, because the number says so. I'd call her.
+
+## What the number is made of
+
+Lead scores differ from tool to tool, and some won't show you the full recipe. Many of them count activity, though: pages viewed, emails opened, links clicked, return visits. That's the part software can see.
+
+For a company with a long sale and a big list, that can be a fair clue. For a fence builder or a plumber it often points the wrong way. Somebody who arrives on a recommendation has little to research. They fill in the short form, or they phone, and they leave almost no trail for a tool to add up.
+
+The person comparing six companies leaves a long one. They may still hire you, but their clicks tell you they're undecided, and the score can present that as eagerness.
+
+## Grade the score on jobs you already won
+
+You don't have to guess whether yours works. Take your last fifteen customers who came in as new leads and look up the score each had on the day they first got in touch. Then do the same for fifteen leads who never booked.
+
+Use the first-day score, not today's. A customer's number usually climbs after they hire you, since they open the confirmation, the invoice and everything else you send. If your tool only shows the current score, start writing down the first one for each new lead and run this check in a month or so.
+
+Now put the two columns side by side. If the winners mostly scored higher, keep using the number. If the columns look alike, it isn't helping you choose who to call. If the winners scored lower, it has probably been sending you to the wrong people first.
+
+Thirty leads won't prove anything to a statistician. It's still a better reason to trust or ignore the score than the fact that it came with the software.
+
+## Three facts that beat it
+
+When the score fails, I'd sort new leads by things the customer told you:
+
+- Is it work you do and want more of?
+- Is it in a town you serve?
+- Did they describe a specific job, or give a date?
+
+Anyone with three yeses gets the first call. Among those, call in the order they arrived, because the one who wrote first has been waiting longest. Everyone else still hears from you the same day. They just don't go ahead of someone with a broken fence and a dog.
+
+If your form doesn't collect those facts, fix the form before you fix the ranking. No score can recover a town nobody asked for.
+
+## Give the AI the reading, keep the ranking simple
+
+AI is useful here for a different job. It can read a rambling message and pull out the type of work, the town and the date, so you see them at a glance. Tell it to write "not stated" when something is missing, and spot-check its answers against the original messages for the first week.
+
+I wouldn't ask it how likely someone is to buy. It'll give you a confident number either way, and it can't know that the neighbor's recommendation settled the matter before the form was ever opened. If the person says who sent them, put that note where whoever makes the calls will see it.
+
+I'd also check what else the score controls. In some setups a low number quietly means a slower reply, or a string of automated emails where a call should have been. That does more damage than a badly sorted list, because nobody sees the lead who was skipped.
+
+## Look at the bottom of the list first
+
+Pull up every lead that came in since December 10 and sort them by score, lowest first. Read the actual messages from the bottom ten. If any of them names a real job in a town you serve and hasn't had a call from a person, make that call before you touch the top of the list.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
