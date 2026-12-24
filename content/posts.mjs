@@ -11,6 +11,65 @@
 
 export const posts = [
   {
+    slug: `holiday-ad-sales-before-returns`,
+    title: `Your Holiday Ad Report Still Counts the Gifts That Came Back`,
+    excerpt: `Ad accounts count a holiday sale when it happens and rarely hear about the refund, so the gift products returned most can look like January winners.`,
+    tags: `Measurement & Tracking, Returns, Online Shop Owners`,
+    content: `Every order a holiday ad brings in gets counted the moment it's placed. The return that comes back on January 6 doesn't get counted anywhere the ad account can see. In most small shop accounts I open, nobody sends refunds back to the ad side, so the account keeps crediting the full sale long after the money has left.
+
+For most of the year that gap is small enough to live with. December is different. Gift buyers guess at sizes, colors and taste, and the recipient settles the question after the holidays. The products that sell best as gifts are often the ones that come back most.
+
+So the report you'll read in mid-January, when you decide where next month's ad money goes, is the most flattering one of your year. And it flatters some campaigns far more than others.
+
+## How the ranking flips
+
+Here's an invented example with round numbers. Two campaigns each spent $1,000 between Thanksgiving and Christmas.
+
+- The sweater campaign reports $4,000 in sales. Refunds on those orders come to $1,200, so you kept $2,800.
+- The candle campaign reports $3,000 in sales. Refunds come to $150, so you kept $2,850.
+
+On the report, sweaters look a third better and get January's budget. On your bank statement, candles did slightly better, and they did it without a stack of return labels, restocking time and refund fees that never show up in either number.
+
+Your real figures will be different, and that's the point. You don't know which way your own ranking goes until you join the two lists.
+
+## Join the refunds to the orders
+
+You need two exports from your shop: every order from the sale period with its source, and every refund issued since. The source is whatever your shop records about where the order came from, usually the campaign name carried in the link from the ad. If your ads were tagged, that column will be there. If they weren't, you can still do the product half of this, and you've learned what to fix before next November.
+
+Then build one sheet with a row per campaign, and later one per product:
+
+- Sales as the ad account reported them
+- Sales as your shop recorded them from that source
+- Money refunded on those same orders
+- What you kept, which is the second number minus the third
+
+Rank by the last column. That's the list your January budget should come from.
+
+Do it in the third week of January, not the first. Gift returns trickle in for weeks, and a count taken on January 3 will still flatter whatever sold most in the last days before Christmas.
+
+## Hand the matching to a machine
+
+Matching two exports line by line is tedious, and it suits an AI tool well. Give it the two exports with customer names, emails and addresses removed, and ask it to match refunds to orders by order number and total them by campaign and by product. Ask it to show its working on five matched orders, then check those five against your shop's own records. If one is wrong, the totals are wrong.
+
+It's also good at the refund notes. If customers typed a reason, ask it to sort those into a handful of plain groups, such as wrong size, not as pictured, arrived late, changed mind. A product whose returns are mostly "not as pictured" has a photo problem you can fix this month.
+
+What it can't do is tell you why a return happened when nobody wrote a reason, or whether a returned sweater still brought in a customer who'll buy again in March. It will offer a reason if you ask. Treat that as a guess, and don't move budget on it.
+
+## What changes for January
+
+When I sit down with an owner and this list, it rarely stops at moving budget around.
+
+Budget does move toward the campaigns and products that held onto their sales. That part is obvious.
+
+Product pages on the most-returned items get looked at before they're advertised again. If the returns cluster on sizing, the page needs the measurements a gift buyer can't ask the recipient for.
+
+And you'll probably decide whether to start sending refunds back to the ad account, so its own numbers stop flattering you. Some accounts let you upload adjustments or connect your shop so returns flow through. Whether that's worth setting up depends on how much comes back to you, and you'll know that number for the first time.
+
+## One check before the returns arrive
+
+This week, export last month's orders from your shop and look for the column that says where each order came from. If it's there and filled in for your ad traffic, you're ready for January. If it's blank, or every row says the same thing, fix the tagging on your ads now, while there are still two weeks of holiday orders left to record properly.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
