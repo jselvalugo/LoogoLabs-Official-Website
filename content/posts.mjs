@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `ai-content-calendar-missing-material`,
+    title: `Your AI Content Calendar Has 52 Topics and Nothing to Film`,
+    excerpt: `A calendar can tell you what to post on March 9, but it can't tell you which coworker has the photo.`,
+    tags: `AI Content Workflow, Content Planning, Solo Marketers`,
+    content: `Plenty of content calendars for next year will get made in the next few quiet days, and an AI tool will fill one in while you watch. Fifty-two rows, a topic in each, a tidy column for the format. It looks finished. Then the second Tuesday of January arrives, the row says "behind-the-scenes look at our process," and you're at your desk with no footage, no photo and nobody free to explain the process to you.
+
+If you do the marketing alone at a company of ten or twenty people, the ideas were probably never what held you up. What you post about happens to other people. The installer sees the strange job. The person on the phones hears the worried question. You hear about it a week later, if at all, and by then the wall is closed up and nobody took a picture.
+
+## Add a column the tool left out
+
+Open the calendar and add one column called "What I need, and who has it." Fill it in for January only.
+
+Be fussy about what counts. "Something from the install team" is a wish. "Three phone photos of the crawl space on the Miller Street job, from Dana" is material. (Dana and Miller Street are made up. Yours shouldn't be.) A row passes when you can name the thing and the person who can hand it to you.
+
+Then delete every January row that doesn't pass. I'd expect to lose a good part of the month, and that's fine. A row with nothing behind it gets written anyway, late on a Monday, by asking the AI to come up with something. That's the post that could have come from any company in your trade.
+
+If four rows survive, you have a post a week for January, and each one has something in it only your company could show.
+
+## Book the people before their January fills up
+
+Material doesn't arrive because you asked for it in the group chat. It arrives because you were standing next to someone with your phone recording.
+
+So put four fifteen-minute slots on the January calendar now, one a week, each with one coworker who deals with customers or does the work. Go to them. Pick a time that suits their day, even if it's 7 a.m. beside a van.
+
+Bring one request and one question. The request is to scroll through the photos on their phone from the past two weeks and send you anything with a story behind it. The question I'd ask is, "What did you have to explain to a customer this week?" Record the answer, with their permission, and let them ramble.
+
+Before anything goes out, check that the customer is fine with their home or their name being shown. Then let the coworker read the post first. People stop talking to the marketer who got them wrong in public.
+
+## Now the AI has a job
+
+Once you have a recording and some photos, hand over the transcript. Ask for the two or three moments that would make sense to an outsider, a caption that stays inside what was said, and a list of anything unclear that you should go back and ask about. That last one is worth the most, because it tells you what to bring to next week's slot.
+
+AI can also turn one good answer into an email and a short video script, and tell you when two of your rows cover the same ground.
+
+It can't tell you that something interesting happened on Thursday. It wasn't there, and if you leave a gap it may fill it with a detail that sounds right and never happened. When a transcript is thin, go back to the person.
+
+## What to do with February through December
+
+Keep the rows as a list of ideas and take the dates off. Leave a date only where something real is attached to it, such as a trade show, a product launch or your busy season.
+
+Your boss may prefer the full grid, because a full grid looks like a plan. Show them January instead, with a name beside every post, and say you'll fill in February the same way once January's posts are out. I'd trust that over eleven months of guesses.
+
+## Send one invite this week
+
+Pick the coworker who tells the best stories at lunch. Send them a fifteen-minute invite for the first full week of January, titled "Show me your phone photos." Then find the calendar row their answer is most likely to feed, and write their name in it.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
