@@ -11,6 +11,53 @@
 
 export const posts = [
   {
+    slug: `marketing-goal-more-leads-or-more-quotes`,
+    title: `Next Year's Goal Says More Leads. You May Need More Quotes.`,
+    excerpt: `Before you pay for more inquiries next year, count how many of this year's never got a price from you.`,
+    tags: `Measurement & Tracking, Marketing Goals, Home Service Owners`,
+    content: `"Increase leads by 50 percent" is the goal an AI tool will happily write for a painting company that wants to grow next year. It looks like a target, it fits on a slide, and it has already made an expensive decision for you. It assumes the thing standing between you and more work is a shortage of people asking.
+
+Sometimes it is. But I'd want to see three counts before I put ad money behind it, and a chat assistant asked for next year's goals can hand them over without mentioning any of the three.
+
+## Three ways to get to six jobs
+
+Take a made-up painter. In a normal month 24 people get in touch, 12 of them get a quote, and 4 sign. The painter wants 6 jobs a month next year.
+
+- **More inquiries.** If nothing else changes, 6 jobs takes 36 inquiries. That's 12 more people a month to find, and probably to pay for.
+- **More quotes.** Keep the 24 inquiries, but get a price to 18 of them instead of 12. One in three still signs, and that's 6 jobs.
+- **More yeses.** Keep the 24 inquiries and the 12 quotes, and have half of them sign instead of a third. Also 6 jobs.
+
+"Increase leads by 50 percent" is the first route. It's the only one of the three likely to need a bigger ad budget, and the painter never chose it. The tool did, most likely because "leads" is the word that turns up in marketing goals.
+
+## Get your own three counts
+
+Pick two ordinary months from this year, old enough that nearly every quote has had its answer. September and October work for a lot of trades. Skip December, because too much of it is still undecided.
+
+For each month, write down how many people asked about work, how many got a price from you, and how many signed. Your texts, call log, email and quoting software will get you close. Close is fine for this.
+
+Then look at the people who asked and never got a price. Next to each name, put the reason: wrong kind of work, too far away, you never called back, visit never got booked, quote never got written. The first two are people you were right to pass on. The rest had a job you could have done, and you'd already found them.
+
+## Aim at the step that's leaking
+
+If a lot of good inquiries never got a price, your goal is about quotes: "Every inquiry we can serve hears a price or has a visit on the calendar within two working days." You can check that on a Friday afternoon, and it costs attention instead of ad spend.
+
+If the quotes go out and people don't sign, more inquiries will mostly buy you more unsigned quotes. Work on what the quote says, how you explain the price, and who follows up.
+
+If nearly everyone you can serve gets a price and a healthy share of them sign, then you do need more people asking. Write the leads goal and fund it, because now you know the money has somewhere to land.
+
+One caution. With counts this small, a couple of jobs either way changes the picture, so don't argue over a few points. You're looking for the step that's obviously weak in both months.
+
+## Where the AI fits, and its blind spot
+
+With the counts in hand, a chat assistant is a good helper. It can run each route to your target from your three numbers. It can sort the reasons into piles, once you've taken out names and addresses. It can draft the follow-up message for quotes that went quiet.
+
+It can't tell you about the inquiry that was never written down. If a voicemail in September went nowhere and nobody logged it, the tool will report a tidier business than the one you run. It also doesn't know whether your crew can take on two more jobs a month, and it may not mention that unless you do.
+
+## Start with October
+
+This week, while the phone is quiet, list everyone who asked you for work in October and mark who got a price. If you find even three good jobs that never got one, make your first goal of the year a quoting goal, and start it by calling those three people to ask whether the work still needs doing.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
