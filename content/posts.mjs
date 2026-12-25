@@ -11,6 +11,60 @@
 
 export const posts = [
   {
+    slug: `ai-captions-wrong-name-town-price`,
+    title: `AI Captions Get Your Name, Town and Price Wrong`,
+    excerpt: `Automatic captions handle ordinary speech well and stumble on the handful of words a customer would need to find you and hire you.`,
+    tags: `AI Content Workflow, Short-Form Video, Service Business Owners`,
+    content: `"One fifteen" and "one fifty" sound nearly the same when you say them quickly, and the caption under your video has to pick one. You said $115. If the tool wrote $150, everyone watching with the sound off just read a price you don't charge.
+
+You probably didn't notice, because you know what you said. When I watch my own videos back, I hear the words and barely look at the text. A customer on mute does the opposite.
+
+## The errors aren't spread evenly
+
+Automatic captions are good now, and I use them. On a two-minute clip of somebody talking clearly, most lines need nothing.
+
+The mistakes tend to gather in one kind of word: the kind that only matters around you. Your last name. The town with the odd spelling. The brand of boiler you install. The treatment, the model number, the street you're standing on. A caption tool guesses at the likeliest match for a sound, and your business name is rarely the likeliest match for anything.
+
+So a video can come out nearly perfect and still be wrong in the three places that would have brought you a call. Picture a septic company owner named Pruitt whose clip tells people to "call Prove It Septic." Every other word is right. Somebody who wants to look the company up later has the wrong name to type.
+
+## Write the list once
+
+The fix is a single page you keep next to wherever you edit. Put these on it, spelled the way you want customers to see them:
+
+- Your business name and the name of anyone who appears on camera
+- Every town and neighborhood you mention when you talk
+- Your services, in the words you say out loud, plus the brands and trade terms that come with them
+- Your prices, phone number and web address
+
+For most owners that's twenty or thirty entries. If your caption tool lets you save custom words, load the list there as well. That should cut down on the errors. It won't end them, so keep the page.
+
+## Watch it once with the sound off
+
+Before you post, mute the video and read it the way a stranger would. You're not proofreading every line. You're looking for words from your list, and for numbers.
+
+Stop on every number. "Fifteen" and "fifty" trade places easily. So do "can" and "can't," which won't be on your list but deserve the same care. "We can't start without a permit" becomes the opposite advice if the caption drops the end of one word.
+
+Do this before you export. Once captions are burned into the picture, fixing a typo means making the file again and, on many apps, putting up a new post and losing the comments on the old one.
+
+## Don't leave the important part to the captions
+
+If a clip depends on a price or a town, type it on the screen yourself as a title. Then the detail that matters most was written by you, and the caption underneath is only a backup.
+
+It helps to record with this in mind too. Say the name of your business a little slower than feels natural, with a short pause on each side. Say "one hundred fifteen dollars" instead of "one fifteen." It feels stiff while you're filming and usually sounds normal when you play it back.
+
+## Where AI can check AI
+
+Give an AI tool the caption text along with your word list, and have it flag whatever looks like a garbled version of a word on the list. It's a decent second reader, and it has a good chance of catching "Prove It" when "Pruitt" is on the page.
+
+It can't catch a wrong number that reads fine. A caption saying a visit costs $150 looks completely reasonable to a tool that only has the text and never heard you say $115. Only somebody who knows your prices will see it, so that check stays with you or a person who works for you.
+
+I'd also tell it to list the problems and leave the text alone. Ask for corrected captions and it may tidy your grammar along the way, and then the words on the screen stop matching the words coming out of your mouth.
+
+## Start with your pinned video
+
+Open the video at the top of your profile, the one new visitors are most likely to see first, and play it on mute. Read your name, your town and every number. If one of them is wrong, fix that video this week, and use whatever you found as the first line of your list.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
