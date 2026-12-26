@@ -11,6 +11,58 @@
 
 export const posts = [
   {
+    slug: `gift-return-chat-no-order-number`,
+    title: `The Gift Recipient Doesn't Have the Order Number Your Chat Wants`,
+    excerpt: `Somebody's sister just met your shop through a sweater in the wrong size, and your chat assistant is treating her like a stranger with no receipt.`,
+    tags: `AI Agents & Assistants, Gift Returns, Online Shop Owners`,
+    content: `"Hi, I got one of your sweaters for Christmas and it's too small. Can I swap it?" Your chat assistant answers in two seconds, politely, and asks for the order number and the email address on the order. She has neither. Her brother placed the order, and to get those details she'd have to tell him the present didn't fit.
+
+So she closes the chat and the sweater goes in a drawer. Your returns report looks fine, because nothing was returned.
+
+I think that's one of the more expensive chats a small online shop can have this week. She already likes the sweater enough to want another one. You didn't pay for an ad to reach her. All she needed was a medium.
+
+## The script was written for the buyer
+
+Most return instructions assume that the person asking is the person who paid. For most of the year that's close enough. After Christmas it isn't, and an assistant following those instructions will keep asking for something the recipient can't give.
+
+Even when she does get through, the usual path can go wrong. A refund normally goes back to the card that paid, so the money lands with her brother and she ends up with nothing. He may also get an automatic email telling him about it. If the assistant offers "refund" as the first option, it's offering her the one outcome she didn't come for.
+
+## Give gifts their own path
+
+Add one question ahead of everything else: "Was this a gift, or did you order it yourself?" Anyone who ordered it themselves goes down your normal path, unchanged. Don't make their refund harder to find.
+
+For a gift, have the assistant ask for what a recipient can actually see:
+
+- What the item is, plus a photo of it and the tag
+- Any number printed on the packing slip, if she still has it
+- Who gave it to her, and the zip code it was shipped to
+- What would make it right: another size, another color, something else
+
+That's usually enough for you to find the order yourself. Have the assistant say plainly what comes next: a person will look it up, reply by a time you can keep, and won't contact the giver.
+
+Then check that the last part is true. If your store emails the buyer whenever an order changes, find out how to stop that for a gift exchange before the assistant promises it.
+
+## What the assistant shouldn't do
+
+It shouldn't look up the order and read it back. Someone who types a name and a zip code hasn't proved who they are, and the order holds the buyer's address and what he spent. The assistant collects the details, and a human matches them to an order.
+
+It also shouldn't decide exceptions. The sweater with no tag, the item that's sold out in every other size, the gift from a shop that turns out not to be yours: those need a person, and the handoff should include the whole chat so she doesn't have to explain it twice.
+
+Inside those limits, AI is good at this job. It's awake at 11 p.m. on December 27, it asks the same four things every time, and it can turn a rambling message into a tidy note for you to act on in the morning.
+
+## What an exchange is worth
+
+Say thirty gift recipients write to you by mid-January about items averaging $50. If ten of those items get swapped when they would otherwise have come back for a refund, you've kept $500 in sales, less the extra shipping. Use your own numbers, because shipping on a heavy item can eat most of that.
+
+The part I care about more is that ten people now have something from you that they chose. When you send the swap, put a short note in the box with your shop's name and an address she can write to. Invite her to join your email list, and only add her if she says yes. She wrote to you about a sweater, which isn't the same as signing up for emails.
+
+Keep the reasons, too. In mid-January, strip out the names and addresses and ask an AI tool to sort them by product. If six people say the same sweater runs small, that belongs on the product page. Read the originals before you change anything, since "too small" and "too short" call for different fixes.
+
+## Ask for a swap with no order number
+
+Open your own shop's chat today and type: "I got this as a gift and it doesn't fit." Don't give it an order number, because she won't have one. If it can't get you to an exchange, or to a person who can arrange one, within a few messages, add the gift question tonight, and scroll back through every chat since Christmas morning for anyone who got stuck in the same place. Write to the ones who left a way to reach them.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
