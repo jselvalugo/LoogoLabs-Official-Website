@@ -11,6 +11,58 @@
 
 export const posts = [
   {
+    slug: `pick-one-service-to-lead-january-marketing`,
+    title: `You Sell Fourteen Services. Pick One to Lead January.`,
+    excerpt: `An AI tool will market everything you do with equal enthusiasm, so someone has to tell it which job deserves the front of the line.`,
+    tags: `Positioning & Offers, Marketing Planning, Home Service Owners`,
+    content: `Give an AI tool your list of fourteen services and ask for a homepage, and it will be scrupulously fair. Every service gets a card, every card gets two sentences, and the job that carried your year sits between two you'd be happy never to do again. The tool wasn't told which was which, so it treated them as equals. January's ads and posts will come out the same way if they start from the same list.
+
+## What an even list costs you
+
+Say you run a small electrical company. This is an invented one, but the shape is common. The website offers panel upgrades, car charger installs, ceiling fans, outdoor lighting, troubleshooting and nine other things. You have $900 for ads in January.
+
+Split that across six services and each gets $150 for the month, about $5 a day. That's rarely enough to learn anything about any of them. Your posts wander the same way, a fan on Monday and a panel on Thursday, and nobody who follows you could say what you're the person to call for.
+
+You can still do all fourteen. I'm only asking which one goes first.
+
+## Let the finished jobs vote
+
+This is a good week to decide, because 2026 is nearly closed and you can look at a whole year of work instead of whatever you did last Tuesday. Export your completed jobs, or go through the invoices, and group them by type. For the five or six types you did most, write down:
+
+- What was left after materials, labor and subcontractors, per day of work
+- How often the quote became a job
+- Whether it led to more work, from the same customer or someone they sent
+- Whether you'd be glad to see ten more on the calendar
+
+The first line is the one most likely to surprise you. A $4,000 job that ties up two people for four days can leave less per day than a $1,200 job finished before lunch. Total sales will hide that from you.
+
+The last line is a real criterion. If your crew dreads a job, winning more of it is a strange thing to spend money on.
+
+## Then check that January wants it
+
+The winner on paper can still be wrong for the season. Outdoor lighting may be your best work of the year and a hard sell while the ground is frozen. Look at when people first asked about each type of job, not when you did it. If your strongest job gets its first calls in March, lead with the runner-up now and switch in late February.
+
+Check capacity too. A job only one person on your crew can do may fill up quickly, and after that the ads are buying you a waiting list.
+
+## Lead with it until the end of March
+
+Pick one and give it the first screen of your homepage, most of the ad budget and roughly every other post. The remaining services keep their pages and stay in the menu. Someone who needs a ceiling fan will still find ceiling fans.
+
+Three months is my rule of thumb, not a law. It's long enough for a small budget to show you something, and short enough that a wrong pick won't cost you the year.
+
+## Good at the sorting, blind to the choice
+
+Totaling a year of jobs is good work for an AI assistant. Take out customer names and addresses, paste in the job list, and have it group the types and total each one. Check a few of those totals by hand, because a job filed under the wrong type can change the order.
+
+Once you've chosen, it becomes a much better writer too. "Write a homepage for an electrician" gets you the fourteen cards again. "Panel upgrades come first, for owners of older houses, and here are three we finished this fall" gives it something to work with.
+
+Don't let it choose, though. It can't see that your best installer is leaving in February, or that you're tired of crawling through attics. If you ask, it'll pick one anyway and sound sure about it.
+
+## The sentence to finish before January 1
+
+Finish this one on paper: "Through March, we want to be the first call for..." One job, no "and". Then read the first screen of your homepage. If that job isn't on it, that's the first thing to change, before you write a single January ad.`,
+  },
+  {
     slug: `ai-ad-tool-client-account-access`,
     title: `The AI Ad Tool You're Trialing Can Edit Every Client's Account`,
     excerpt: `A free trial connected to your clients' ad accounts with full control is spending their trust, and when something changes, they will ask you, not the tool.`,
