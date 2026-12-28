@@ -11,6 +11,63 @@
 
 export const posts = [
   {
+    slug: `ai-marketing-test-plan-too-few-leads`,
+    title: `Your AI Test Plan Needs More Leads Than You Get`,
+    excerpt: `A plan with twelve marketing tests looks disciplined, but at twenty inquiries a month most of those tests will finish without telling you anything.`,
+    tags: `Measurement & Tracking, Marketing Tests, Local Service Businesses`,
+    content: `Version B of your ad brought in twelve inquiries last month and version A brought in eight, so B won. Except that if you flip a coin twenty times, you'll get a split of twelve to eight or wider about half the time. The coin has no opinion about your headline. For a business that gets twenty inquiries a month, a good share of the "winners" in next year's test plan will be that coin.
+
+## Where the twelve tests came from
+
+This is the week people ask a chat assistant to plan their marketing for the new year, and those plans tend to come back with a testing schedule. January, two headlines. February, two button colors. March, a photo against a video. It looks like something a serious company would do.
+
+It is, if the company gets thousands of inquiries. The assistant knows what testing looks like in general. It doesn't know you had nineteen form fills in November unless you say so, and it may not stop to ask.
+
+What bothers me is what happens after the test. You keep the "winner", build the next test on top of it, and by summer you have a page shaped by six coin flips and real confidence in every one of them.
+
+## What twenty inquiries can show you
+
+Suppose two versions are equally good and each inquiry is as likely to come from one as the other. Here's how often luck alone gives you a gap that size or bigger, in either direction:
+
+- **12 to 8:** about one time in two
+- **14 to 6:** about one time in nine
+- **15 to 5:** about one time in twenty-four
+
+So with twenty inquiries, a small gap means almost nothing, and a lopsided one is worth taking seriously. Waiting helps, but slowly. Collect sixty and get 36 to 24, the same proportion as 12 to 8, and luck still does that about one time in six.
+
+You can't make a button color matter three times as much. You can choose to test something that might.
+
+## Test things a customer would notice
+
+My rule for a small account is that the two versions should differ in a way a customer could describe to a friend. "One said they'd give me a price over the phone, the other wanted to come out first." Nobody has ever told a friend about a green button.
+
+That points you at bigger questions. A price range on the page or no price. A free visit, or a paid one that comes off the job. Leading with emergency work or with planned work. These can move inquiries a lot, in either direction, and the answer is useful well beyond the one ad.
+
+For the small stuff, use your judgment and move on. Pick the clearer headline. Two decent photos are two decent photos.
+
+## Two tests, with the decision written first
+
+I'd plan two tests for the first half of the year and leave the other slots empty. Before each one starts, write three lines:
+
+- What's different between the two versions
+- What you'll count, and how many you need before you look
+- What you'll do if A wins, if B wins, and if it's close
+
+The third line matters most, because at your volume "close" is the likeliest ending and it's the one people forget to plan for. Decide now that close means you keep whichever version is cheaper or easier to run. Otherwise a near tie turns into a debate, and the debate gets settled by whoever wrote version B.
+
+Run both versions over the same weeks. January against February mostly compares January with February. If it's an ad, look for the account's own even-split experiment setting, because left alone the system may push most of the budget toward an early favorite.
+
+## What to hand the AI
+
+The arithmetic, with one check. Give it your real monthly count and ask how often luck alone would produce the gap you're looking at. Ask it about 12 to 8 first, and if it doesn't say about half the time, don't trust its next answer. Have it draft version B once you've decided what B is supposed to say. It can also go through the plan and flag every test that needs more inquiries than you'll have.
+
+It can't tell you which question matters most to your business this year. And if you hand it a 12 to 8 result and ask why B won, expect a sensible-sounding reason, whether or not there is one.
+
+## Put your own number on the plan
+
+Count the inquiries you got in September, October and November, and divide by three. Write that number at the top of next year's test plan, then cross out every test where the two versions wouldn't sound different to a customer. If two are left, that's a full schedule through June.`,
+  },
+  {
     slug: `pick-one-service-to-lead-january-marketing`,
     title: `You Sell Fourteen Services. Pick One to Lead January.`,
     excerpt: `An AI tool will market everything you do with equal enthusiasm, so someone has to tell it which job deserves the front of the line.`,
