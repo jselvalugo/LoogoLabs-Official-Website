@@ -11,6 +11,59 @@
 
 export const posts = [
   {
+    slug: `ai-polished-client-testimonials`,
+    title: `AI Took the Best Part Out of Your Client Testimonials`,
+    excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
+    tags: `AI Content Workflow, Client Testimonials, Solo Professionals`,
+    content: `The best line in your client testimonials may have been deleted for being badly written. Take this email from a client to their bookkeeper. I made it up, but you've probably received one like it:
+
+> Sorry this is rambling. I hadn't opened my bank statements since about March and I nearly cancelled our first call because I was embarrassed. You didn't make a thing of it. By the second week I knew what I owed, which was less than I'd been lying awake over.
+
+And here is what goes on the website after an AI tool has been asked to clean it up:
+
+> Professional, responsive and a pleasure to work with. They brought clarity to my finances and gave me peace of mind. Highly recommended!
+
+The second one has better grammar. It could also be about a dentist, once you swap out the word finances.
+
+## What the cleanup threw away
+
+Someone who is months behind on their books probably isn't comparing bookkeepers on responsiveness. They're wondering whether you'll judge them. The first version answers that, in the words of a person who had the same worry and called anyway. The second never mentions it.
+
+The tool did what it was asked. "Make this sound professional" tells it to remove the rambling, and in a client's email the rambling is where the doubt, the month and the embarrassment live. If you sell your own expertise, as a bookkeeper, a tutor or a consultant, that's most of your proof gone, because you have no finished kitchen to photograph.
+
+There's a plainer problem too. Your client never said "peace of mind". Their name is sitting under a sentence a tool wrote, and if a prospect who knows them ever brings it up, you'll both have some explaining to do.
+
+## You can cut, but you can't add
+
+The rule I'd use for client quotes is short: take words out, never put words in. Every word of the quote should appear in the original message, in the same order. Fix a typo if it distracts. Where you've dropped something from the middle, show the gap with three dots, and make sure the cut hasn't changed what they meant.
+
+That bookkeeping email trims down nicely:
+
+> I hadn't opened my bank statements since about March and I nearly cancelled our first call because I was embarrassed. You didn't make a thing of it.
+
+Two sentences, all theirs. Then send the trimmed version back and ask whether you can use it, and whether they'd like their full name, a first name or just their line of work beside it. An honest quote can expose more than a bland one, so that question matters more here. Some people will be glad to help and still not want the bank statements next to their surname. If they say no, leave it out.
+
+## Where AI does help
+
+Paste in the full message, with names and account details removed, and ask the tool to point to the sentences where the client describes a worry, a moment or a change, copied exactly. Ask it not to rewrite anything. It's a quick way to find the useful line in a long email.
+
+Check what comes back by searching for each sentence in the original. These tools can tidy a phrase even when told not to, and a changed quote looks just like a real one until you compare the two.
+
+It can't tell you which worry matters most to the people you want to hire you. You've been on those first calls, so that choice is yours.
+
+## Ask a question that gets a real answer
+
+"Would you mind writing me a testimonial?" puts a client on the spot, and some of them will hand the job to an AI tool themselves. Then you get the bland version straight from the source.
+
+Ask something they can answer from memory instead: "What nearly stopped you from getting in touch, and what happened once you did?" Send it as an ordinary message, soon after something went well, and tell them two rough lines is plenty. If they apologize for how it's written, you're probably holding a good one.
+
+Leave those rough edges in when you publish it. A row of quotes that all share one tidy voice makes a careful reader wonder who wrote them.
+
+## Put one original back
+
+Pick the most polished testimonial on your site and search your inbox for the message it came from. Read the two side by side. If the original has a worry or a detail that the website version lost, trim it by the rule above, get the client's okay, and swap it in this week. If you can't find an original at all, take that quote down until you can ask the client for a new one.`,
+  },
+  {
     slug: `ai-marketing-test-plan-too-few-leads`,
     title: `Your AI Test Plan Needs More Leads Than You Get`,
     excerpt: `A plan with twelve marketing tests looks disciplined, but at twenty inquiries a month most of those tests will finish without telling you anything.`,
