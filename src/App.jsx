@@ -27,6 +27,7 @@ import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import '@fontsource/yellowtail/400.css';
 import SkillsTopBar from './components/navigation/SkillsTopBar';
+import FloridaTcgTopBar from './components/navigation/FloridaTcgTopBar';
 // Loaded with the app, not lazily: a lazy chunk left the page empty for a beat
 // and the footer jumped to the top of the screen while it loaded.
 import Marketplace from './pages/Marketplace';
@@ -212,7 +213,8 @@ function AppRoutes({ initialPath }) {
 
   return (
     <div className="ll-shell">
-      {page !== 'Marketplace' && page !== 'MarketplaceThankYou' && <SkillsTopBar es={es} onNavigate={navigate} />}
+      {page === 'Home' && <FloridaTcgTopBar es={es} />}
+      {page !== 'Home' && page !== 'Marketplace' && page !== 'MarketplaceThankYou' && <SkillsTopBar es={es} onNavigate={navigate} />}
       <NavBar items={nav} active={categorySlugFromPage(page) ? 'LoogoNews' : page} onNavigate={navigate} overHero={false} home={page === 'Home'}
         feature={{ page: 'LoogoNews', label: es ? 'Últimas noticias' : 'Latest News' }}
         cta={<Button size="sm" variant="primary" iconRight={<span>→</span>} onClick={openBooking}>{es ? 'Agenda una llamada' : 'Book a call'}</Button>}
