@@ -3,7 +3,7 @@ import Button from '../components/core/Button';
 import SectionHeading from '../components/surfaces/SectionHeading';
 import { openBooking } from '../lib/booking';
 import { SITE, pathForPage } from '../lib/seo';
-import { REFERENCES, CLIENT_LOGOS, CLIENT_WORDMARKS } from '../lib/references';
+import { REFERENCES, CLIENT_LOGOS, CLIENT_WORDMARKS, HOME_BELT_LOGOS } from '../lib/references';
 import { useHref, useLang } from '../lib/i18n';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from 'motion/react';
 import { Reveal, Stagger, Item, Words, Parallax, Magnetic, MotionPace, EASE, useMounted } from '../lib/motion';
@@ -143,6 +143,7 @@ function References() {
   const es = useLang() === 'es';
   const items = [
     ...REFERENCES.map((name) => ({ name, ...CLIENT_LOGOS[name], ...CLIENT_LOGOS[name]?.ticker })),
+    ...HOME_BELT_LOGOS,
     ...CLIENT_WORDMARKS.map((name) => ({ name, wordmark: name.split(' - ')[0] })),
   ];
   // WCAG 2.2.2: anything that moves on its own for more than 5s needs a pause control.

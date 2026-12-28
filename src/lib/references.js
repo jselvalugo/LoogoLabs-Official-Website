@@ -23,5 +23,10 @@ export const CLIENT_LOGOS = {
     ticker: T('geros-studio.png', 447, 59, 20) },
 };
 
+// Shown only on the homepage logo belt, not on the consulting or offer pages.
+export const HOME_BELT_LOGOS = [
+  { name: 'Florida TCG Shows', ...T('florida-tcg-shows.png', 572, 40, 14) },
+];
+
 // Clients shown as gold script text instead of a logo. "Name - Subtitle" splits into two lines.
 export const CLIENT_WORDMARKS = ['Dalitzandra Padial - Women Mentorship'];
