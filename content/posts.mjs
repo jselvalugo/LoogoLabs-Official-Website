@@ -11,6 +11,61 @@
 
 export const posts = [
   {
+    slug: `minimum-job-size-on-website`,
+    title: `Put Your Minimum Job Size Where Customers Can See It`,
+    excerpt: `If your website never says which jobs are too small, you end up saying it in person, after the drive.`,
+    tags: `Positioning & Offers, Minimum Job Size, Painters & Remodelers`,
+    content: `You drove twenty-five minutes on a Thursday evening to look at one bathroom ceiling. The homeowner was lovely. You both knew within a minute that the job was too small for a two-person crew, so you either quoted high and hoped they'd say no, or quoted low and regretted it. Nothing on your website had warned either of you.
+
+Painters and remodelers tell me about these evenings as if they were bad luck. I think they're a copywriting problem. The website says "projects of all sizes", the form asks for a name and a phone number, and the first honest conversation about size happens in somebody's hallway.
+
+## What the polite version costs
+
+Say you made forty visits like that this year, at ninety minutes each once you count the driving. That's sixty hours, or seven and a half working days, spent looking at work you didn't want.
+
+The homeowner paid too. They took time off, tidied up, waited for a quote, and got a number that made no sense to them. Hearing "we start at $1,500" up front would have been kinder.
+
+## Why AI copy makes it worse
+
+Ask an AI tool to write your services page and it will lean toward welcoming. "No project is too big or too small" is just the sort of line it reaches for, because it sounds friendly and nobody told it otherwise. It has never priced a day of your crew's time.
+
+So settle the number yourself first. The tool can help with the wording once it has something true to say.
+
+## Find the number in this year's jobs
+
+The year is nearly closed, so the evidence is all there. List your finished jobs with the price, the crew days and what was left after labor and materials. Sort them from smallest to largest and read up from the bottom.
+
+Somewhere on that list, the jobs stop being a nuisance and start being worth the setup, the drive and the day you couldn't sell to anyone else. That's your minimum. Let an AI tool sort the list and work out what was left per crew day. Strip out the customer names first, and check a few rows by hand.
+
+It can't pick the line. It will see a $600 job that barely paid, not the same customer hiring you for the whole exterior in August. Look for those before you settle. If small first jobs often led to big ones, your minimum may belong on new customers only, or it may need to be lower than you'd like.
+
+## Say it like a person, in both dollars and rooms
+
+A bare dollar figure confuses people who have no idea what their job costs. Plenty of homeowners can't tell you whether a hallway is $400 or $2,000. So give them the number and a picture of it:
+
+> "Our projects start at $1,500. For most homes that's two average bedrooms, walls and ceilings. If yours is smaller, call us anyway if you can add a second room, or ask us for the name of a good handyman."
+
+Use your own figures there, not mine. The last line matters most. Someone with a small job today may own a whole house that needs painting in three years, and they'll remember who pointed them somewhere useful. Ask the handyman first, of course.
+
+Then put the same sentence everywhere a stranger might start:
+
+- Near the top of the services page, not in the footer.
+- Beside the contact form, with one added question: "Which rooms, and roughly how big?"
+- In your chat assistant's instructions, along with who to suggest for smaller work.
+
+The assistant is good at this part. It will give the same courteous answer at ten at night that you'd struggle to give for the third time in a day. Tell it to pass along anyone who's close to the line, or who says they've hired you before, instead of turning them away. Then try it yourself with a job just under your number.
+
+## Expect fewer inquiries
+
+Your form will probably get quieter, and that will feel like a mistake in the first slow week of January. Don't judge it by the inquiry count. Count the visits you made and the jobs you'd be glad to do again.
+
+There's a real risk here, and it's setting the number too high. If good-sized jobs dry up along with the small ones, or your crew is sitting idle, lower it. It's one sentence on a page. You can change it in five minutes, and in a thin month you should.
+
+## Look at your last ten visits
+
+Open your calendar and find the last ten estimates you drove to. Mark each one you'd have skipped if you'd known the size beforehand. If there are three or more, write your minimum in one sentence tonight and put it beside your contact form before the January inquiries start.`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
