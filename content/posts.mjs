@@ -11,6 +11,64 @@
 
 export const posts = [
   {
+    slug: `comparison-page-admit-where-competitor-wins`,
+    title: `Your Comparison Page Wins Every Row, So Buyers Don't Believe It`,
+    excerpt: `A buyer choosing between you and one competitor already knows that competitor does something better, and your page is pretending otherwise.`,
+    tags: `Positioning & Offers, Comparison Pages, Solo SaaS Marketers`,
+    content: `
+Eleven rows, eleven green checks in your column, four in theirs. If you're the only marketer at a small software company and an AI tool drafted your "us or them" page, that's probably close to what came back. The person reading it has a trial of the other product open in the next tab. They can see it does some things better than yours does, and your page doesn't admit to a single one.
+
+Once they've caught that, they have to wonder about every other row too.
+
+## The tool did what you asked
+
+Ask for a page comparing your product with a competitor and you've asked for a sales page with a table in it. The AI has your website, which is flattering, and whatever it can find or recall about the other company, which may be a year out of date. It picks the rows from your feature list, so of course you win them. Nobody told it about the deal you lost in October or why.
+
+That causes two problems. The page reads as rigged, and some of the rows about the competitor may be wrong. A prospect who catches one wrong row has no reason to trust the rest, and the competitor has a fair complaint.
+
+## Go back to your last ten close calls
+
+Find the last ten people who seriously weighed you against that competitor. Include the ones who picked you, the ones who picked them, and anyone who switched in either direction. Go through the call notes and emails and write one line for each: what tipped it?
+
+You'll likely end up with something shorter and odder than a feature list. Say you sell scheduling software to small clinics. This is an invented example, but the lines might look like this:
+
+- Chose us because the front desk learned it in an afternoon
+- Chose them because they have four locations and needed one shared calendar
+- Switched from them to us because every change to a form meant a support ticket
+- Chose them because their accountant already used it
+
+Those are your rows. If nobody in ten deals mentioned dark mode, dark mode doesn't need a row.
+
+If you can't find ten, use the five you have. If the notes don't give a reason, email the person and ask what decided it. Someone who turned you down will sometimes tell you more than someone who bought.
+
+## Write the paragraph that sends people away
+
+Now write the part the AI draft skipped: who should buy the other one. Put it near the top, in plain words.
+
+> If you run more than two locations and need them on a single calendar, they're the better choice today. We don't do that well yet.
+
+Your founder may hate this. My answer is that the four-location clinic was going to find out anyway, either during the trial or three months in, while asking for a refund. That was never a sale you'd have kept.
+
+The person you're writing for runs a single clinic, and they've just watched you say something true that could cost you money. When the next paragraph says your product is easier for a front desk to learn, they have a reason to believe it.
+
+One limit: the weakness has to be real. "They're better if you enjoy complicated software" is a joke at the competitor's expense, and readers can tell.
+
+## AI can sort your notes. It can't vouch for the other product.
+
+AI is useful once you have the deal notes. Take out names and contact details, paste in the lines, then have it sort them into reasons and total each one. Check its sorting against your notes. Next, get it to draft the page from those groups only, with an instruction to leave a blank wherever your notes don't cover something.
+
+I'd also ask it to read the finished draft as someone who prefers the competitor and list every line they'd call unfair. It won't know your market, but it can be good at spotting a loaded word.
+
+Don't let it supply facts about the other product. Prices, limits and features change, and it can state an old one with complete confidence. Check each claim on the competitor's own site, on the day you publish, and put that date on the page. Set a reminder to check again every quarter. If you can't confirm a row, delete it.
+
+There's a side benefit. Buyers also put the "which one should I pick" question to AI assistants. I can't promise yours will be the page an assistant draws on. But a sentence saying who each product suits gives it something usable to repeat, and a column of green checks doesn't.
+
+## Ask one person who said no
+
+Pick the most recent buyer who chose that competitor over you and send them two lines this week: you're not trying to reopen the sale, and you'd like to know what decided it. If the reason is something they really do better, add it to your comparison page, without the buyer's name, as the first row you lose.
+`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
