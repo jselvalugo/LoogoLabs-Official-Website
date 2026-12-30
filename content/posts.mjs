@@ -11,6 +11,47 @@
 
 export const posts = [
   {
+    slug: `ai-avatar-videos-home-service-owners`,
+    title: `Your AI Avatar Can't Show Customers Who's Coming Over`,
+    excerpt: `If you hate being filmed, an AI copy of you looks like the way out, but there's an easier one that doesn't need your face at all.`,
+    tags: `AI Content Workflow, Short-Form Video, Home Service Owners`,
+    content: `Plenty of good tradespeople freeze the second a phone is pointed at them. They film eleven takes, hate all eleven, and post nothing until spring. So an AI avatar sounds like a rescue: record yourself once, type a script whenever you need a video, and a digital you reads it out without stumbling.
+
+I understand the appeal. For a home service business, though, I'd leave it alone. The avatar takes over the one part of the video that had to be you.
+
+## What the homeowner is watching for
+
+Say a homeowner has a water heater leaking into the garage and three plumbers' pages open. She probably can't judge anyone's soldering. What she can judge is whether this seems like somebody she'd let in while she's home alone with the kids.
+
+A slightly awkward video of you helps her decide that. She hears how you explain things. She sees whether you put something down before you kneel on a customer's floor. If you hire people, she sees one of them too, and recognizes him when he gets out of the van.
+
+An avatar gives her a tidy speech about water heaters. She could have read that. And if she suspects the person on screen isn't quite real, she's now wondering about you, which is a worse place to start than no video.
+
+It can also backfire at the door. The avatar never says "um" and always looks rested. You'll turn up at 4:40 on a Thursday after two other jobs. That's fine if she's already met the real you, and a small letdown if she hasn't.
+
+## You can skip your face
+
+My guess is you don't hate video so much as one part of it: looking into the lens and talking. So don't do that. Point the phone at the work and talk while you do it.
+
+Here's an invented example. A plumber props the phone on a shelf, facing an old water heater, and says: "See the water coming out from under here? That's the tank itself, so I can't patch it. If it was coming from this valve up here, that'd be a much smaller job." His hands are in the shot and his face never is. It runs half a minute, and a homeowner now knows how he talks, what he checks and that he'll tell her when the smaller job is enough.
+
+If you can't talk and work at once, have a coworker stand behind the phone and ask what you're looking at. Answering a person is easier than addressing a lens. Get the customer's okay before you film in their home, and keep mail, family photos and the house number out of the frame.
+
+One take is enough. If you trip over a word, leave it in.
+
+## Where I'd still use AI
+
+There's useful work for a tool here, on either side of the filming. Beforehand, give it a customer's question and your rough answer, and ask which part a homeowner wouldn't follow. Afterward, let it draft the caption or cut the dead air, then watch the result before it goes up.
+
+What it can't supply is evidence. It wasn't in the garage, and it doesn't know why you looked at the valve first.
+
+There are jobs an avatar could do without much harm, such as a walkthrough of how to fill in your booking form. Nobody is choosing a plumber on the strength of that one. If you use it, say on screen that it's AI-generated, and check whether the app you post to requires its own label. I'd never have it describe a job, tell a customer's story or say "I" about something you didn't do.
+
+## Film the next thing you'd point at
+
+On your next job, wait for the moment you'd normally call the customer over and say "take a look at this." Ask if you can film it, point the phone where your finger is pointing, and say what you'd have said anyway. Post that one this week. Then decide whether you still need the avatar.`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
