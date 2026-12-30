@@ -11,6 +11,58 @@
 
 export const posts = [
   {
+    slug: `chat-assistant-asks-phone-number-first`,
+    title: `Your Chat Assistant Wants a Phone Number Before It Will Help`,
+    excerpt: `Put the phone number request ahead of the answer and your chat report will show the few who agreed, never the ones who left to ask another clinic.`,
+    tags: `AI Agents & Assistants, Website Chat, Med Spas`,
+    content: `At ten at night, a visitor asks your med spa's website whether a treatment hurts and how long she'll be red. The AI chat assistant replies, "I'd love to help! What's your name and best phone number?" She hasn't decided anything yet, and she has two more clinics open in other tabs. She shuts the chat and asks one of them.
+
+## The report counts it as a win
+
+A chat assistant usually gets set up to collect leads, and it's easy to take that too literally. The contact form moves into a chat bubble and ends up standing in front of the answers.
+
+You won't spot the damage in the monthly summary. Say sixty people open the chat in January, fifteen leave a number and forty-five leave at the question. The summary says "15 new leads," which sounds healthy. Nobody mentions the forty-five, because they never became a record.
+
+Some of them were only looking, and no wording would have changed that. But a few had a real question about a treatment you sell, and you don't know which few.
+
+## Why she won't hand it over
+
+A phone number costs the visitor something. She expects calls, then texts, then a run of offers, all before she knows whether you even do the treatment she wants. If the question is about her face or her body, she may not want a stranger ringing about it while she's at work.
+
+January makes this worse. People who put off a treatment until after the holidays start comparing clinics now, and comparing means asking several places the same thing. The clinic that answers has a head start on the clinic that asks for a form.
+
+## Answer first, then ask with a reason
+
+I'd change the order. The assistant answers the first question fully, in two or three sentences, from a page you wrote and checked. It answers the second one too. Then it asks once, and it says what the number is for.
+
+Compare these two:
+
+- **Before:** "Please share your phone number so a team member can assist you."
+- **After:** "Whether it suits your skin is a question for our nurse. Want her to text you tomorrow morning? If so, what's a good number?"
+
+The second one gives the visitor something for her number: a named kind of person, a time and a topic. It only works if it's true. If nobody will text tomorrow morning, have it say when somebody will.
+
+Let her choose email if she prefers it. If she says no, the assistant should keep answering. A visitor who got a straight answer and left without giving a number can still come back and book. One who got stonewalled has little reason to.
+
+## What it should answer, and what it shouldn't
+
+An AI assistant is good at the general questions, provided you've given it the answers: what a treatment starts at, how long the visit takes, what most people can expect afterward, whether the consultation is free. It can do that at ten at night in the visitor's own phrasing, which a page of small print can't.
+
+It shouldn't decide whether a treatment is right for a particular person. Medication, pregnancy, a skin condition or a bad reaction last time all go to a licensed person on your team. That's also the most honest moment to ask for a number, because now there's a reason a human has to call.
+
+The assistant can't tell you where to draw that line. Sit down with whoever does the treatments, write the list together, and give it to the assistant as a rule.
+
+## Count the chats that ended at the question
+
+Expect the lead count to wobble when you make this change. Some people who used to give a number just to get an answer won't need to anymore, and some of them were never going to pick up when you called.
+
+So track two other numbers beside it: chats where the visitor got an answer, and consultations booked by people who chatted first. If booked consultations hold or rise while raw leads dip, keep the new order. If bookings are down after two months, look at the wording of the ask before you put the gate back.
+
+## Open your own chat this week
+
+Use your phone, in a private window, so the site treats you as new. Ask about your most popular treatment the way a nervous first-timer would, and count how many messages go by before you get a real answer. If the assistant wants your number first, move that request below the answer before the new year's visitors arrive.`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
