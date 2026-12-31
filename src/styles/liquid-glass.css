@@ -43,7 +43,7 @@ body::before {
 /* Panels that used to be dark green. Their text and buttons are written with the ink and
    paper tokens, so swapping the tokens inside them turns the whole panel light. */
 :root :is(.ll-forest, .ll-glass--dark, .ll-band, .ll-card--inverse, .ll-feature-panel, .lp-card--forest, .lp-stat:first-child, .tl-band, .tl-card--forest, .tl-stat--hero, .rl-audit, .cs-results, .cs-ads, .cs-refs, .no-card,
-  .cfl-service:nth-child(1), .cfl-step:last-child, .bd-plan--featured, .lb-inline-cta, .mk-stack__card--2, .ll-menu, .ll-footer, .ll-topbar, .ll-voicebot, .ms-storebar, .cfl-rail, .cfl-feed__row--hl, .av-step:nth-child(4), .ms-doorcard--skills, .do-stack__total):not(.lb-page--event *, .ll-staple-hero-panel, .ll-staple-collapse, .gp .lp-card--forest) {
+  .cfl-service:nth-child(1), .cfl-step:last-child, .bd-plan--featured, .lb-inline-cta, .mk-stack__card--2, .ll-menu, .ll-footer, .ll-topbar, .ll-voicebot, .ms-storebar, .cfl-rail, .ln-tools, .lb-fcard:not(.lb-fcard--event, .lb-fcard--latest, .lb-fcard--partner, [style*='background']), .cfl-feed__row--hl, .av-step:nth-child(4), .ms-doorcard--skills, .do-stack__total):not(.lb-page--event *, .ll-staple-hero-panel, .ll-staple-collapse, .gp .lp-card--forest) {
   --paper-000: #1B2A12; --paper-100: #1B2A12; --paper-200: #2C4120; --tan-300: #765832;
   --ink-900: #FBF9F3; --ink-800: #FBF9F3; --ink-100: #4F5546; --ink-200: #4F5546; --ink-300: #5C614F;
   --border-hair-inverse: rgba(27,42,18,.14); --text-on-inverse: #1B2A12; --text-on-inverse-secondary: #4F5546;
