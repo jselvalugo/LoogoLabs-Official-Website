@@ -17,7 +17,7 @@ const LABELS_ES = {
   'Industry LoogoBlog': 'LoogoBlog de la industria',
   'Central Florida': 'Centro de Florida',
   'Quizzes': 'Cuestionarios',
-  'Free Tools': 'Herramientas gratis',
+  'Tools': 'Herramientas',
   'Privacy Policy': 'Política de privacidad',
   'Terms of Service': 'Términos del servicio',
   'Accessibility': 'Accesibilidad',
@@ -33,7 +33,7 @@ const pageMap = {
   'Industry LoogoBlog': 'LoogoNews',
   'Central Florida': 'GrowCFL',
   'Quizzes': 'Quizzes',
-  'Free Tools': 'Tools',
+  'Tools': 'Tools',
   'Privacy Policy': 'Privacy',
   'Terms of Service': 'Terms',
   'Accessibility': 'Accessibility',
@@ -68,7 +68,7 @@ function Footer({ columns = [], note, wordmark = 'Loogo Labs', strap, copyright 
         <div className="ll-footer__top">
           <div className="ll-footer__brand">
             <a href={toHref('/')} className="ll-footer__wordmark" onClick={e => go(e, 'Home')}>
-              <img src="/logo-horizontal-cream.svg" alt="Loogo Labs" width="172" height="44" />
+              <img src="/logo-horizontal.svg" alt="Loogo Labs" width="172" height="44" />
             </a>
             {note ? <p className="ll-footer__note">{note}</p> : null}
             <div className="ll-footer__social">

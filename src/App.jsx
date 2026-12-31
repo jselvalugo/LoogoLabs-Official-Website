@@ -26,6 +26,8 @@ import './styles/pages/prompter.css';
 import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import '@fontsource/yellowtail/400.css';
+// Last, so the glass surfaces win over the page stylesheets above.
+import './styles/liquid-glass.css';
 import SkillsTopBar from './components/navigation/SkillsTopBar';
 import FloridaTcgTopBar from './components/navigation/FloridaTcgTopBar';
 // Loaded with the app, not lazily: a lazy chunk left the page empty for a beat
@@ -233,7 +235,7 @@ function AppRoutes({ initialPath }) {
       <Footer
         columns={[
           { title: es ? 'Empresa' : 'Company', links: ['Mission', 'Who we serve', 'About', 'Industry LoogoBlog', 'Prompter for Creators', 'Book a Call'] },
-          { title: es ? 'Negocios locales' : 'Local businesses', links: ['AI Voice', 'Central Florida', 'Free Tools'] },
+          { title: es ? 'Negocios locales' : 'Local businesses', links: ['AI Voice', 'Central Florida', 'Tools'] },
           { title: 'Legal', links: ['Privacy Policy', 'Terms of Service', 'Accessibility', 'Cookie Preferences'] },
           { title: es ? 'Síguenos' : 'Follow', links: ['Facebook', 'Instagram', 'LinkedIn'] },
         ]}

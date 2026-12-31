@@ -27,7 +27,7 @@ export const BookBtn = ({ size = 'md', label, variant = 'light' }) => {
   return (
   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackSchedule()}
     className={`cfl-btn cfl-btn--${variant === 'light' ? 'light' : 'dark'}${size === 'lg' ? ' cfl-btn--lg' : ''}`}>
-    <span>{label || (es ? 'Agenda una llamada de estrategia gratis' : 'Book a free strategy call')}</span>
+    <span>{label || (es ? 'Agenda una llamada de estrategia' : 'Book a strategy call')}</span>
     <span className="cfl-btn__icon" aria-hidden="true"><ArrowRight size={size === 'lg' ? 18 : 16} weight="bold" /></span>
   </a>
   );
@@ -49,8 +49,8 @@ export const TopBanner = ({ crumb }) => {
       <LangToggle />
       <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackSchedule()} className="cfl-btn cfl-btn--light">
         {es
-          ? <span>Agenda <span className="cfl-nav__long">una llamada </span>gratis</span>
-          : <span>Book a free <span className="cfl-nav__long">strategy </span>call</span>}
+          ? <span>Agenda<span className="cfl-nav__long"> una llamada</span></span>
+          : <span>Book a <span className="cfl-nav__long">strategy </span>call</span>}
         <span className="cfl-btn__icon" aria-hidden="true"><ArrowRight size={16} weight="bold" /></span>
       </a>
     </div>
@@ -80,7 +80,7 @@ export const CityRail = ({ active }) => {
       ))}
     </ul>
     <a className="cfl-rail__cta" href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackSchedule()}>
-      {es ? 'Llamada de estrategia gratis' : 'Free strategy call'}
+      {es ? 'Llamada de estrategia gratis' : 'Strategy call'}
     </a>
   </nav>
   );
@@ -267,10 +267,10 @@ export const CtaPanel = ({ eyebrow, title, body, fine }) => {
   return (
   <section className="cfl-wrap">
     <div className="cfl-panel ll-forest cfl-panel--center" style={{ paddingTop: 'clamp(56px,8vw,104px)', paddingBottom: 'clamp(56px,8vw,104px)' }}>
-      <Eyebrow>{eyebrow || (es ? 'Gratis · 30 minutos · Sin compromiso' : 'Free · 30 minutes · No obligation')}</Eyebrow>
+      <Eyebrow>{eyebrow || (es ? '30 minutos · Sin compromiso' : '30 minutes · No obligation')}</Eyebrow>
       <H2>{title}</H2>
       <p className="cfl-lede">{body}</p>
-      <div className="cfl-actions"><BookBtn size="lg" label={es ? 'Agendar mi llamada de estrategia gratis' : 'Book my free strategy call'} /></div>
+      <div className="cfl-actions"><BookBtn size="lg" label={es ? 'Agendar mi llamada de estrategia' : 'Book my strategy call'} /></div>
       {fine && <div className="cfl-fine">{fine}</div>}
     </div>
   </section>

@@ -46,7 +46,7 @@ function GrowCity({ slug }) {
             <div>
               <h1 className="cfl-h1" style={{ fontSize: 'clamp(34px, 4.6vw, 56px)' }}>{c.headline}</h1>
               <p className="cfl-lede">{tidy(c.intro)}</p>
-              <div className="cfl-actions"><BookBtn label={es ? `Auditoría local gratis en ${c.name}` : `Free ${c.name} local audit`} /></div>
+              <div className="cfl-actions"><BookBtn label={es ? `Auditoría local en ${c.name}` : `Get my ${c.name} local audit`} /></div>
             </div>
             <CflMap active={c.slug} />
           </div>

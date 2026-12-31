@@ -170,10 +170,10 @@ export default function BrandingFunnel() {
         <div className="lp-center"><Badge tone="ok">You're a fit</Badge></div>
         <h2 className="lp-h2">Let's build a brand that looks as good as your work.</h2>
         <p className="lp-lede">
-          Book a free brand strategy call. We'll look at where your brand is today, talk through what you need,
+          Book a brand strategy call. We'll look at where your brand is today, talk through what you need,
           and give you a clear scope and price before you commit to anything.
         </p>
-        <ContinueRow onNext={trackBook} label="Book My Free Brand Call" variant="primary" />
+        <ContinueRow onNext={trackBook} label="Book My Brand Call" variant="primary" />
       </Card>
     );
   } else if (step === CONTACT_STEP) {

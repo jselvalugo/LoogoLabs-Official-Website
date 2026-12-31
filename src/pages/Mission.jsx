@@ -89,7 +89,7 @@ function Mission({ onNavigate }) {
               </p>
               )}
               <div className="ll-staple-actions">
-                <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>{es ? 'Agenda una llamada de estrategia gratis' : 'Book a free strategy call'}</Button>
+                <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>{es ? 'Agenda una llamada de estrategia' : 'Book a strategy call'}</Button>
               </div>
             </div>
             <div className="ll-staple-collapse ll-glass--dark" aria-label={es ? 'Muchos proveedores reemplazados por un solo equipo' : 'Many vendors replaced by one team'}>
@@ -169,7 +169,7 @@ function Mission({ onNavigate }) {
             </p>
             )}
             <div className="ll-staple-actions">
-              <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>{es ? 'Agenda una llamada de estrategia gratis' : 'Book a free strategy call'}</Button>
+              <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>{es ? 'Agenda una llamada de estrategia' : 'Book a strategy call'}</Button>
               <button type="button" className="ll-staple-textlink" onClick={() => onNavigate('Home')}>{es ? 'Volver al inicio' : 'Back to home'} <ArrowRight size={16} /></button>
             </div>
           </div>
