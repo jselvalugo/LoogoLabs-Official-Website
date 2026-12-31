@@ -11,6 +11,55 @@
 
 export const posts = [
   {
+    slug: `inquiry-form-thank-you-page-wedding-vendors`,
+    title: `The Page After Your Inquiry Form Sends Couples Back to Shopping`,
+    excerpt: `A couple just gave you their wedding date, and the page they landed on told them nothing about what happens next.`,
+    tags: `Lead Follow-Up, Inquiry Forms, Wedding Vendors`,
+    content: `
+A couple fills in your inquiry form on a Sunday night. Date, venue, guest count, a paragraph about the barn. They press send, and your website answers: "Thanks! We'll be in touch soon."
+
+So they go back to their list and write to the next photographer. You haven't lost them yet, but you've given them no reason to pause.
+
+If you shoot weddings, arrange the flowers or plan the day, look at that page before the new year's inquiries arrive. It's usually the least considered page on the site, and everyone who reads it has just told you they're getting married.
+
+## "Soon" could mean anything
+
+You know what "soon" means. It means Tuesday, because Monday is your day off after a weekend of weddings. The couple doesn't know that. By Monday lunch, silence looks like a no, or like someone too busy to want the job.
+
+Swap it for a time you'd bet money on. The page reads the same whichever day they write, so the wording has to cover the whole week: "Write to me Tuesday to Thursday and you'll hear back by 6 the next evening. Friday to Monday, it's Tuesday at 6." That's slower than an instant reply, but it's something a couple can plan around. Choose the times from your worst week in June, not from a quiet one in January.
+
+## Tell them what the reply will contain
+
+A couple who knows which answer is coming, and when, has a reason to leave your name on the list while they wait.
+
+Here's a version for an invented photographer. Yours should sound like you:
+
+> Got it, thank you. I check every date against my calendar myself. Write Tuesday to Thursday and you'll have an answer by 6 the next evening; Friday to Monday, by Tuesday at 6. If I'm free, I'll send the full price for your hours and two times to talk. If I'm booked, I'll say so straight away so you can keep looking. Full-day coverage starts at $3,200. If that's well past your budget, no hard feelings.
+
+The figure is made up, but printing one is deliberate. Some couples will rule themselves out right there, and you've both been spared a phone call. If your starting price is already beside the form, use the space for whatever people ask you next.
+
+## Give them one thing to look at
+
+Most thank-you pages that try harder end up trying too hard: four social buttons, a newsletter box and a blog feed. Pick one item, and make it the one that helps this couple decide.
+
+For a photographer that might be a whole wedding from start to finish, including the dim reception, because anybody can show twelve good frames. A florist could show one real budget and what it bought. A planner could describe the first month of working together.
+
+If the form can send people to different pages, a couple asking about a small weekday ceremony should see a small weekday ceremony. If it can't, use the kind of wedding you most want to book.
+
+## What I'd let AI write, and what I'd check twice
+
+Paste in your last ten first replies, with names and contact details removed, and ask the AI which facts you typed in nearly all of them. That's a good use of it. Whatever you keep retyping probably belongs on this page.
+
+It can also cut your draft down to something readable on a phone. Then check every promise in it. Ask for a warm confirmation message and you may well get "within 24 hours" back, because that's how such messages tend to go. The tool has no idea you're on a ladder hanging greenery all Saturday. The reply time, the price and what happens when you're booked have to come from you.
+
+And the page can't rescue a missed deadline. If you say Tuesday at 6 and write on Thursday, you've done worse than "soon" would have. Put a reminder on your own calendar before the new wording goes up.
+
+## Send yourself an inquiry tonight
+
+Fill in your own form on your phone, as a couple would, and stop at the page that comes up. Without using anything you already know, try to say when you'll hear back and what you'll be told. If you can't, rewrite the first two sentences this week: the first says when you'll reply, whatever day they wrote, and the second says what the reply will include.
+`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
