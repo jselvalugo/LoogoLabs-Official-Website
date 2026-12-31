@@ -127,7 +127,7 @@ export default function BlogPost({ slug, onNavigate }) {
       >
         {event
           ? <><span className="lb-cta__long">{es ? 'Consigue tus boletos en Eventbrite' : 'Get tickets on Eventbrite'}</span><span className="lb-cta__short">{es ? 'Boletos' : 'Get tickets'}</span></>
-          : (es ? 'Agenda una llamada de estrategia gratis' : 'Book a free strategy call')}
+          : (es ? 'Agenda una llamada de estrategia' : 'Book a strategy call')}
         <span className="lb-go__icon"><ArrowRight size={14} weight="bold" aria-hidden="true" /></span>
       </a>
     </div>

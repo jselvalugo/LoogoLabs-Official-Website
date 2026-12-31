@@ -68,7 +68,7 @@ function Company({ onNavigate }) {
         </div>
         <div className="ll-staple-actions" style={{ marginTop: 0 }}>
           <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>
-            {es ? 'Agenda una llamada de estrategia gratis' : 'Book a free strategy call'}
+            {es ? 'Agenda una llamada de estrategia' : 'Book a strategy call'}
           </Button>
           <button type="button" className="ll-staple-textlink" onClick={() => onNavigate('About')}>
             {es ? 'Conoce al fundador' : 'Meet the founder'} <ArrowRight size={16} />

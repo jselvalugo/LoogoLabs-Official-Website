@@ -234,7 +234,7 @@ export default function AIVoice() {
                 in your brand's voice, around the clock, without a single missed call.
               </>}</p>
               <div className="av-hero__actions">
-                <Button variant="inverse" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} onClick={trackBook}>{es ? 'Agenda una llamada demo gratis' : 'Book a free demo call'}</Button>
+                <Button variant="inverse" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} onClick={trackBook}>{es ? 'Agenda una llamada demo' : 'Book a demo call'}</Button>
                 <Button variant="secondary" size="lg" iconRight={<ArrowDown size={16} weight="bold" />} onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>
                   {es ? 'Mira cómo funciona' : 'See how it works'}
                 </Button>
@@ -501,13 +501,13 @@ export default function AIVoice() {
         <div className="av-cta ll-forest">
           <span className="av-cta__badge ll-glass--dark"><span className="ll-live-dot" aria-hidden="true" />{es ? 'Aceptando clientes nuevos' : 'Accepting new clients'}</span>
           <h2>{es ? <>Deja de perder llamadas <em>en el buzón de voz.</em></> : <>Stop losing calls <em>to voicemail.</em></>}</h2>
-          <p>{es ? 'Agenda una llamada de estrategia gratis de 30 minutos. Auditamos tu flujo de llamadas actual, te mostramos cómo se vería un agente de voz para tu negocio y te damos una idea clara del retorno de inversión antes de que te comprometas a nada.' : <>
-            Book a free 30-minute strategy call. We'll audit your current call flow, show you what a
+          <p>{es ? 'Agenda una llamada de estrategia de 30 minutos. Auditamos tu flujo de llamadas actual, te mostramos cómo se vería un agente de voz para tu negocio y te damos una idea clara del retorno de inversión antes de que te comprometas a nada.' : <>
+            Book a 30-minute strategy call. We'll audit your current call flow, show you what a
             voice agent would look like for your specific business, and give you a clear picture of ROI
             before you commit to anything.
           </>}</p>
           <div style={{ marginTop: 28 }}>
-            <Button variant="primary" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} onClick={trackBook}>{es ? 'Agendar mi llamada de estrategia gratis' : 'Book my free strategy call'}</Button>
+            <Button variant="primary" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} onClick={trackBook}>{es ? 'Agendar mi llamada de estrategia' : 'Book my strategy call'}</Button>
           </div>
           <ul className="av-cta__trust">
             {T.trustPoints.map((txt) => (

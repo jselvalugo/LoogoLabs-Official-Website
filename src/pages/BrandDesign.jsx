@@ -24,7 +24,7 @@ const content = {
     },
   },
   scarcity: 'We take on only 2 new clients a month in Central Florida.',
-  stickyLabel: 'Get my free brand call',
+  stickyLabel: 'Get my brand call',
   hooks: {
     problems: 'Customers size you up before they read a word.',
     checklist: 'Quick gut check.',
@@ -87,11 +87,11 @@ const content = {
   ],
   signup: {
     title: "Let's build a brand that looks as good as your work.",
-    lede: 'Tell us where to reach you, then book your free 20-minute brand call. No obligation.',
-    button: 'Get My Free Brand Call',
+    lede: 'Tell us where to reach you, then book your 20-minute brand call. No obligation.',
+    button: 'Get My Brand Call',
     doneTitle: "You're in. Pick a time for your brand call.",
     doneLede: "Choose a 20-minute slot and we'll come prepared with ideas for your business.",
-    bookLabel: 'Book My Free Brand Call',
+    bookLabel: 'Book My Brand Call',
   },
 };
 

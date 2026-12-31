@@ -211,10 +211,10 @@ export default function ReputationAutopilot() {
         <div className="lp-center"><Badge tone="ok">{es ? 'Calificas' : 'You qualify'}</Badge></div>
         <h2 className="lp-h2">{es ? 'Justo para esto se creó Reputation Autopilot.' : 'This is exactly what Reputation Autopilot was built for.'}</h2>
         <p className="lp-lede">
-          {es ? 'Agenda una llamada gratis de 20 minutos. Te mostramos exactamente cómo se vería una solicitud de reseña para tu negocio, y cuántas reseñas probablemente estás dejando pasar ahora mismo.' : <>Book a free 20-minute fit call. We'll show you exactly what a review request would look like for your
+          {es ? 'Agenda una llamada de 20 minutos. Te mostramos exactamente cómo se vería una solicitud de reseña para tu negocio, y cuántas reseñas probablemente estás dejando pasar ahora mismo.' : <>Book a 20-minute fit call. We'll show you exactly what a review request would look like for your
           business, and how many reviews you're likely missing right now.</>}
         </p>
-        <ContinueRow onNext={trackBook} label={es ? 'Agendar mi llamada gratis' : 'Book My Free Fit Call'} variant="primary" />
+        <ContinueRow onNext={trackBook} label={es ? 'Agendar mi llamada' : 'Book My Fit Call'} variant="primary" />
       </Card>
     );
   } else if (isContactStep) {

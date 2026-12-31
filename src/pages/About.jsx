@@ -112,7 +112,7 @@ function About({ onNavigate }) {
             </p>
             )}
             <div className="ll-staple-actions">
-              <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>{es ? 'Agenda una llamada de estrategia gratis' : 'Book a free strategy call'}</Button>
+              <Button variant="primary" iconRight={<ArrowRight size={16} weight="bold" />} onClick={openBooking}>{es ? 'Agenda una llamada de estrategia' : 'Book a strategy call'}</Button>
               <button type="button" className="ll-staple-textlink" onClick={() => onNavigate('Mission')}>{es ? 'Lee nuestra misión' : 'Read our mission'} <ArrowRight size={16} /></button>
             </div>
           </div>

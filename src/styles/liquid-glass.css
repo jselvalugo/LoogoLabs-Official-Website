@@ -1,0 +1,180 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Liquid glass — the 2027 look, on every page.
+   Loaded last (see App.jsx). It re-skins the shared surfaces: a light cream page with
+   soft colour behind it, and frosted glass for the menu, cards, panels and footer.
+   Branded pages keep their own look: Prompter, Lanza Tu Ebook, Park Supply, event posts, the CRM.
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --font-label: var(--font-body);
+  --radius-1: 10px; --radius-2: 16px; --radius-3: 26px; --radius-4: 32px;
+  --ink-500: #4F5546; --ink-400: #5C614F;
+  --hg-dark: linear-gradient(180deg, #34482A, #1B2A12);
+  --hg-dark-edge: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.14), 0 14px 28px -14px rgba(27,42,18,.7);
+  --hg-fill: linear-gradient(140deg, rgba(255,255,255,.68), rgba(255,255,255,.3) 60%, rgba(255,255,255,.46));
+  --hg-edge: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255,255,255,.8), inset -1px -1px 0 rgba(255,255,255,.5), inset 0 0 26px rgba(255,255,255,.45), inset 0 -10px 22px -16px rgba(27,42,18,.2), 0 22px 50px -26px rgba(27,42,18,.34);
+  --hg-blur: blur(20px) saturate(1.8);
+  --ls-label: 0; --ls-micro: 0;
+}
+html { background: #F6F3EC; }
+body, body:has(main.cs) { background: transparent; }
+body::before {
+  content: ''; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 34vmax at 82% 22%, #CFDCBD 0, transparent 70%), radial-gradient(34vmax 34vmax at 12% 74%, #E6D5B8 0, transparent 70%),
+    radial-gradient(30vmax 26vmax at 62% 92%, #C3D6C4 0, transparent 70%), radial-gradient(26vmax 24vmax at 20% 12%, #fff 0, transparent 70%), #F6F3EC;
+}
+.ll-shell { background: transparent; }
+
+/* The glass itself */
+.hg-glass, :root :is(
+  .ll-forest, .ll-glass--dark, .ll-glass, .ll-card, .ll-band, .ll-sage, .ll-feature-panel, .lp-card, .tl-card, .tl-band, .tl-tips, .tl-faq details, .rl-audit, .rl-fixes, .rl-next, .rl-option,
+  .cs-phase, .cs-quote, .cs-step, .cs-fit__col, .cs-result, .cfl-tile, .cfl-panel, .cfl-service, .cfl-step, .av-paper, .av-problem, .av-step, .av-ccard, .av-compare, .av-faq__item,
+  .gp-phase, .no-card, .do-stack, .bd-plan, .nl--footer, .lp-cap, .lp-stat, .lp-compare, .lp-option, .qz-card, .ln-tools, .lb-inline-cta, .mk-stack__card, .nf-card
+):not(.lb-page--event *, .prompter *) {
+  position: relative; border: 0; border-radius: var(--radius-3); color: var(--ink-900);
+  background: var(--hg-fill); box-shadow: var(--hg-edge);
+  -webkit-backdrop-filter: var(--hg-blur); backdrop-filter: var(--hg-blur);
+}
+/* Glass inside glass doesn't blur twice: it is a lighter pane on the same sheet. */
+:root :is(.ll-forest, .ll-band, .ll-sage, .cfl-panel, .lp-card, .tl-band, .av-paper, .hg-glass, .ll-glass--dark, .ll-card) :is(.ll-glass--dark, .ll-glass, .ll-card, .cfl-tile, .cfl-service, .cfl-step, .av-step, .av-problem, .lp-option, .lp-stat, .lp-cap) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.75);
+}
+
+/* Panels that used to be dark green. Their text and buttons are written with the ink and
+   paper tokens, so swapping the tokens inside them turns the whole panel light. */
+:root :is(.ll-forest, .ll-glass--dark, .ll-band, .ll-card--inverse, .ll-feature-panel, .lp-card--forest, .lp-stat:first-child, .tl-band, .tl-card--forest, .tl-stat--hero, .rl-audit, .cs-results, .cs-ads, .cs-refs, .no-card,
+  .cfl-service:nth-child(1), .cfl-step:last-child, .bd-plan--featured, .lb-inline-cta, .mk-stack__card--2, .ll-menu, .ll-footer, .ll-topbar, .ll-voicebot, .ms-storebar, .cfl-rail, .cfl-feed__row--hl, .av-step:nth-child(4), .ms-doorcard--skills, .do-stack__total):not(.lb-page--event *, .ll-staple-hero-panel, .ll-staple-collapse, .gp .lp-card--forest) {
+  --paper-000: #1B2A12; --paper-100: #1B2A12; --paper-200: #2C4120; --tan-300: #765832;
+  --ink-900: #FBF9F3; --ink-800: #FBF9F3; --ink-100: #4F5546; --ink-200: #4F5546; --ink-300: #5C614F;
+  --border-hair-inverse: rgba(27,42,18,.14); --text-on-inverse: #1B2A12; --text-on-inverse-secondary: #4F5546;
+  color: #1B2A12;
+}
+/* Light cards sitting inside those panels go back to the normal tokens. */
+:root .cs-adcard, :root .nl--footer, :root .lp-fields {
+  --paper-000: #FAF8F4; --paper-100: #F4F0E9; --paper-200: #E8E3DC; --tan-300: #D9CDB7;
+  --ink-900: #1B2A12; --ink-800: #22331A; --ink-300: #A3AF96; --ink-200: #C9D0BD; --ink-100: #E4E8DB; color: #1B2A12;
+}
+:root :is(.cs-results, .cs-ads, .cs-refs, .cs-program, .cs-light, .cs-loop, .cs-form, .cs-footer, .cs, .bd.ll-shell, .do, .no, .gp, .rl, .lp) { background: transparent; }
+:root .cs-ads::before, :root .cs-ads::after, :root .cs-refs::before, :root .cs-refs::after { opacity: .25; }
+
+/* Pieces that carried their own dark fill */
+:root :is(.cfl-rail, .cfl-feed__row--hl, .do-stack__total) { background: rgba(255,255,255,.72); border: 0; box-shadow: var(--hg-edge); }
+:root .cfl-rail { -webkit-backdrop-filter: var(--hg-blur); backdrop-filter: var(--hg-blur); }
+:root .cfl-rail__link[aria-current="page"] { background: #2F4423; color: #FBF9F3; }
+:root .av-step:nth-child(4) { background: rgba(255,255,255,.8); }
+:root .av-step:nth-child(4) .av-step__time { background: rgba(27,42,18,.08); color: #1B2A12; }
+:root :is(.av-call__wave, .av-phone__wave, .av-bubble--agent) { background: rgba(27,42,18,.07); border-color: transparent; }
+:root .av-bubble--caller { background: rgba(255,255,255,.8); }
+:root .av-wave i { background: #2F4423; }
+:root .ll-staple-collapse, :root .ll-staple-collapse-one { border-radius: var(--radius-2); }
+:root .ll-staple-hero-panel { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-inline: 0; }
+:root .ll-staple-founder img, :root .ll-staple-cta > img { border-radius: var(--radius-3); }
+:root .mk.ms, :root .do-section--alt { background: transparent; }
+:root .ms-doorcard { border-radius: var(--radius-3); border: 0; box-shadow: var(--hg-edge); }
+:root .ms-doorcard--skills { background: linear-gradient(150deg, rgba(255,255,255,.8), rgba(205,220,187,.75)); }
+:root .ms-doorcard :is(.ms-doorcard__go) { background: var(--hg-dark); color: #FBF9F3; border-radius: 99px; font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; }
+
+/* Buttons: one pill, sentence case. */
+.ll-btn, .lb-cta__btn { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-weight: 500; border-radius: 99px; }
+.ll-btn--sm { font-size: 15px; min-height: 44px; padding: 10px 20px; }
+.ll-btn--md { font-size: 16px; min-height: 48px; }
+.ll-btn--lg { font-size: 16px; min-height: 52px; }
+.ll-btn { transition: transform .25s, background .2s, color .2s; }
+.ll-btn:active { transform: scale(.97); }
+@media (hover: hover) { .ll-btn--primary:hover, .ll-btn--secondary:hover { transform: translateY(-2px); } }
+:root :is(.ll-btn--primary, .ll-btn--inverse, .cs-btn:not(.cs-btn--ghost), .cs-pill, .nl__btn, .tl-btn:not(.tl-btn--ghost), .cfl-btn--dark, .cfl-btn--light, .gp-news__form button, .bd-nav__cta, .ll-pricing__btn, .ll-skip) {
+  background: var(--hg-dark) !important; color: #FBF9F3 !important; border-color: transparent !important; border-radius: 99px; box-shadow: var(--hg-dark-edge);
+}
+:root .ll-btn--secondary, :root .cs-btn--ghost, :root .tl-btn--ghost, :root .cfl-btn--ghost { color: #1B2A12 !important; background: rgba(255,255,255,.6) !important; border-color: rgba(255,255,255,.9) !important; border-radius: 99px; box-shadow: inset 0 1px 0 #fff, 0 10px 24px -16px rgba(27,42,18,.6); }
+.ll-btn--ghost { border-radius: 0; min-height: 44px; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; background: none; color: #1B2A12 !important; }
+
+/* Small labels: no tracked capitals. */
+.ll-label, .ll-eyebrow, .ll-sh__eyebrow, .ll-staple-kicker, .ll-ticker-label, .ll-feature-cell__k, .ll-staple-meta, .ll-footer__bottom, .ll-footer__col > .ll-eyebrow, .ll-staple-node, .nl__kicker, .nl--footer .nl__tag, .ll-nav__link, .ll-topbar__inner, .ll-menu__meta, .ll-menu__num, .ll-lang__opt, .ll-lang-dd__btn, .lp-eyebrow {
+  letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; font-family: var(--font-body) !important;
+}
+h1 em, h2 em, h3 em { font-style: normal; }
+
+/* Fields */
+:root :is(.nl__input, .lp-card input, .lp-card select, .lp-card textarea, .tl-input, .cfl-panel input) { border-radius: 16px; min-height: 48px; font-size: 16px; }
+
+/* ── Announcement bar, menu, footer ── */
+.ll-topbar, .ll-topbar:hover, .ll-topbar:focus-visible, .ll-topbar:visited { background: rgba(255,255,255,.5); border-bottom: 0; color: #1B2A12; }
+.ll-topbar__tag { color: #765832; font-weight: 500; }
+.ll-nav { top: 12px; padding: 12px max(12px, calc((100vw - 1200px) / 2)) 0; }
+:root .ll-nav .ll-nav__bar, :root .ll-nav--floating .ll-nav__bar {
+  height: 62px; padding: 0 9px 0 22px; border: 0; border-radius: 99px; background: var(--hg-fill); box-shadow: var(--hg-edge);
+  -webkit-backdrop-filter: var(--hg-blur); backdrop-filter: var(--hg-blur); max-width: none;
+}
+:root .ll-nav .ll-nav__logo img { height: 36px; }
+.ll-nav__link { font-size: 15px !important; opacity: .9; padding: 10px 14px; }
+.ll-nav__pill { inset: 2px 0; height: auto; border-radius: 99px; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6)); box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(27,42,18,.45); }
+.ll-nav__right { border-left: 0; gap: 14px; padding-left: 0; }
+.ll-nav__phone { font-size: 15px; letter-spacing: 0; }
+.ll-lang__opt { min-width: 40px; height: 40px; border-radius: 99px; text-decoration: none !important; }
+.ll-lang__opt.on { background: rgba(255,255,255,.75); box-shadow: inset 0 1px 0 #fff, 0 3px 10px -4px rgba(27,42,18,.4); }
+.ll-nav .ll-lang__opt { justify-content: center; }
+
+.ll-menu { background: rgba(246,243,236,.86); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
+:root .ll-nav--open .ll-nav__bar { color: #1B2A12; }
+.ll-nav--open .ll-nav__logo img { filter: none; }
+.ll-menu__num { display: none; }
+.ll-menu :is(.ll-lang__opt, .ll-lang__opt.on) { color: #1B2A12 !important; }
+
+:root .ll-footer { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.62)); border-top: 1px solid rgba(255,255,255,.9); color: #1B2A12; }
+:root .ll-footer :is(.ll-footer__link, .ll-footer__address, .ll-footer__license, .ll-footer__meta, .ll-footer__admin) { color: #4F5546; font-size: 15px; }
+:root .ll-footer :is(.ll-footer__link, .ll-footer__license a):hover { color: #1B2A12; }
+:root .ll-footer__license, :root .ll-footer__meta, :root .ll-footer__admin { font-size: 14px; }
+:root .ll-footer__license a { color: #1B2A12; }
+:root .ll-footer__social a { color: #1B2A12; border-color: rgba(27,42,18,.2); }
+:root .ll-footer .nl--footer { margin-top: 0; }
+:root .nl--footer::before, :root .nl--footer::after { display: none; }
+:root .ll-footer a:focus-visible, :root .ll-footer button:focus-visible { outline-color: #765832; }
+
+/* Cookie notice */
+[aria-label="Cookie notice"], [aria-label="Aviso de cookies"] { background: linear-gradient(140deg, rgba(255,255,255,.94), rgba(255,255,255,.8)) !important; -webkit-backdrop-filter: var(--hg-blur); backdrop-filter: var(--hg-blur); box-shadow: var(--hg-edge) !important; border: 0 !important; }
+:is([aria-label="Cookie notice"], [aria-label="Aviso de cookies"]) button { border-radius: 99px !important; min-height: 44px; }
+
+/* ── Phones ── */
+@media (max-width: 900px) {
+  .ll-nav { top: 8px; padding: 8px 10px 0; }
+  :root .ll-nav .ll-nav__bar, :root .ll-nav--floating .ll-nav__bar { height: 58px; padding: 0 6px 0 16px; }
+  :root .ll-nav .ll-nav__logo img { height: 32px; }
+  /* More opaque on phones, so text sliding under the bar never competes with it. */
+  :root .ll-nav .ll-nav__bar { height: 58px !important; margin: 0 !important; padding: 0 6px 0 16px !important; transform: none !important; border: 0 !important; border-radius: 99px !important; background: linear-gradient(140deg, rgba(255,255,255,.93), rgba(250,248,242,.86)) !important; }
+  .hg-home .hg-dock, .hg-pop { background: linear-gradient(140deg, #fff, rgba(250,248,242,.96)); }
+}
+@media (max-width: 767px) {
+  /* Live blur on every card makes phones stutter while scrolling. Cards become a
+     brighter solid pane; only the menu, docked button and popup keep real blur. */
+  .hg-glass:not(.hg-dock, .hg-pop), :root :is(.ll-forest, .ll-glass--dark, .ll-glass, .ll-card, .ll-band, .ll-sage, .ll-feature-panel, .lp-card, .tl-card, .tl-band, .tl-tips, .tl-faq details, .rl-audit, .rl-fixes, .rl-next, .rl-option, .cs-phase, .cs-quote, .cs-step, .cs-fit__col, .cs-result, .cfl-tile, .cfl-panel, .cfl-service, .cfl-step, .av-paper, .av-problem, .av-step, .av-ccard, .av-compare, .av-faq__item, .gp-phase, .no-card, .do-stack, .bd-plan, .nl--footer, .nl--footer .nl__action, .lp-cap, .lp-stat, .lp-compare, .lp-option, .qz-card):not(.lb-page--event *) {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root { --hg-fill: linear-gradient(140deg, rgba(255,255,255,.8), rgba(255,255,255,.46) 60%, rgba(255,255,255,.62)); --radius-3: 22px; --radius-4: 24px; --hg-blur: blur(14px) saturate(1.7); }
+  .ll-topbar__inner { font-size: 13px !important; padding: 8px 12px; }
+  :root .ll-footer__link { min-height: 40px; }
+  :root .ll-footer .nl--footer { padding: 24px 18px; gap: 18px; }
+  :root .nl--footer .nl__action { padding: 16px; }
+}
+/* Details */
+:root .ll-staple-hero-panel { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root .av-step:nth-child(4) :is(h3, p) { color: #1B2A12; }
+:root .ll-staple-stats { padding: 26px 30px; }
+:root .ll-staple-quote.ll-glass { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root .gp-check { display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+:root .gp-check input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; }
+:root .lp-card .ll-btn { letter-spacing: 0; }
+/* Founder photo on /about: a small portrait beside the quote. */
+:root .ll-staple-quote-hero { grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: center; }
+:root .ll-staple-founder { min-height: 0; width: 220px; aspect-ratio: 1; display: block; overflow: visible; border: 0; margin-bottom: 84px; }
+:root .ll-staple-founder img { border-radius: 50%; border: 6px solid rgba(255,255,255,.8); box-shadow: 0 18px 40px -20px rgba(27,42,18,.5); object-position: 50% 20%; }
+:root .ll-staple-founder-tag.ll-glass { position: absolute; top: 100%; padding: 14px 0 0; text-align: center; background: none !important; border: 0; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (max-width: 767px) {
+  :root .ll-staple-stats { padding: 18px 14px; }
+  :root .ll-staple-quote-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  :root .ll-staple-founder { width: 84px; margin-bottom: 0; }
+  :root .ll-staple-founder img { border-width: 3px; }
+  :root .ll-staple-founder-tag.ll-glass { top: 14px; left: 100px; width: calc(100vw - 150px); padding: 0; text-align: left; }
+  :root .ll-staple-quote.ll-glass { padding: 0; }
+  .ll-topbar__inner { font-size: 12.5px !important; gap: 8px; }
+}
+@media print { body::before { display: none; } }

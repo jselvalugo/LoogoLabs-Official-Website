@@ -1,5 +1,7 @@
 # Loogo Labs — website design system (November 2026 redesign)
 
+> **2027 update: liquid glass.** `src/styles/liquid-glass.css` loads last and re-skins every page: light cream page with soft colour behind it, frosted glass menu, cards and footer, pill buttons, sentence-case labels, no dark green panels. Where it conflicts with the notes below (no glass, no shadows, small radii), the glass layer wins. Homepage: `src/pages/Home.jsx`, `src/styles/pages/home.css`, `src/components/brand/LiquidMonogram.jsx`. Prompter, Lanza Tu Ebook, Park Supply, event posts and the CRM keep their own look.
+
 This supersedes the visual sections of `BRAND-GUIDE.md` for the website. The wordmark rules, voice and tone, and "what not to do" still apply.
 
 ## The message

@@ -213,10 +213,10 @@ export default function AIReceptionist() {
         <div className="lp-center"><Badge tone="ok">{es ? 'Calificas' : 'You qualify'}</Badge></div>
         <h2 className="lp-h2">{es ? 'Justo para esto creamos el AI Receptionist.' : 'This is exactly what we built the AI Receptionist for.'}</h2>
         <p className="lp-lede">
-          {es ? 'Agenda una llamada gratis de 20 minutos. Te mostramos exactamente qué diría tu recepcionista con IA en una llamada real de tu negocio, y cuánto te está costando seguir perdiendo llamadas.' : <>Book a free 20-minute fit call. We'll show you exactly what your AI receptionist would say on a real call
+          {es ? 'Agenda una llamada de 20 minutos. Te mostramos exactamente qué diría tu recepcionista con IA en una llamada real de tu negocio, y cuánto te está costando seguir perdiendo llamadas.' : <>Book a 20-minute fit call. We'll show you exactly what your AI receptionist would say on a real call
           from your business, and what it's costing you to keep missing calls instead.</>}
         </p>
-        <ContinueRow onNext={trackBook} label={es ? 'Agendar mi llamada gratis' : 'Book My Free Fit Call'} variant="primary" />
+        <ContinueRow onNext={trackBook} label={es ? 'Agendar mi llamada' : 'Book My Fit Call'} variant="primary" />
       </Card>
     );
   } else if (isContactStep) {

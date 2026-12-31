@@ -61,7 +61,7 @@ function GrowCFL() {
                   : 'We put Central Florida businesses at the top of Google Maps in the cities they serve, then make sure every call, form, and message gets an instant reply, a follow-up, and a review request. Built locally, for this market only.'}
               </p>
               <div className="cfl-actions">
-                <BookBtn label={es ? 'Quiero mi auditoría local gratis' : 'Get my free local audit'} />
+                <BookBtn label={es ? 'Quiero mi auditoría local' : 'Get my local audit'} />
                 <a href="#cities" className="cfl-btn cfl-btn--ghost"
                   onClick={(e) => { e.preventDefault(); document.getElementById('cities')?.scrollIntoView({ behavior: 'smooth' }); }}>
                   {es ? 'Encuentra tu ciudad ↓' : 'Find your city ↓'}

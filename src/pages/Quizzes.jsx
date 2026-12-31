@@ -70,7 +70,7 @@ function Quizzes({ onNavigate }) {
               onClick={(e) => { e.preventDefault(); onNavigate(q.page); }}
               className={`qz-card ${i === 0 ? 'qz-card--forest ll-forest ll-bezel--dark' : i === 1 ? 'qz-card--sage ll-sage ll-bezel' : 'll-glass'}`}>
               <div className="qz-card__body">
-                <span className="qz-card__meta"><Timer size={14} weight="bold" aria-hidden="true" />{es ? '60 segundos · Gratis' : <>{q.time} · Free</>}</span>
+                <span className="qz-card__meta"><Timer size={14} weight="bold" aria-hidden="true" />{es ? '60 segundos' : q.time}</span>
                 <h2 className="qz-card__title">{es ? QUIZZES_ES[q.page].title : q.title}</h2>
                 <p className="qz-card__desc">{es ? QUIZZES_ES[q.page].description : q.description}</p>
               </div>

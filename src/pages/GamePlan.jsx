@@ -105,7 +105,7 @@ function TailorForm({ token, onBook }) {
     if (ask && (!form.fullName.trim() || !EMAIL_RE.test(form.email.trim()))) { setError('Enter your name and a valid email.'); return; }
     if (!form.company.trim() || !form.challenge) { setError('Tell us your business name and your biggest challenge.'); return; }
     setError(''); setBusy(true);
-    const notes = ['Free Marketing Game Plan request',
+    const notes = ['Marketing Game Plan request',
       `Biggest challenge: ${form.challenge}`,
       form.website.trim() && `Website / social: ${form.website.trim()}`,
       form.goal.trim() && `A win in 90 days: ${form.goal.trim()}`].filter(Boolean).join('\n');
@@ -133,9 +133,9 @@ function TailorForm({ token, onBook }) {
       <div className="lp-card lp-card--forest lp-card--wide gp-done">
         <span className="gp-done__icon"><Check size={22} weight="bold" /></span>
         <h2 className="lp-h2">You’re in. Now pick a time.</h2>
-        <p className="lp-lede">Book your free 20-minute strategy call. We’ll walk you through your 90-day plan, built from what you just told us.</p>
+        <p className="lp-lede">Book your 30-minute strategy call. We’ll walk you through your 90-day plan, built from what you just told us.</p>
         <div className="bd-cta">
-          <Button variant="primary" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} onClick={onBook} fullWidth>Book my free strategy call</Button>
+          <Button variant="primary" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} onClick={onBook} fullWidth>Book my strategy call</Button>
         </div>
       </div>
     );
@@ -143,9 +143,9 @@ function TailorForm({ token, onBook }) {
 
   return (
     <form className="lp-card lp-card--forest lp-card--wide" onSubmit={submit} noValidate>
-      <div className="lp-eyebrow">Free · tailored to you</div>
+      <div className="lp-eyebrow">Tailored to you</div>
       <h2 className="lp-h2">Get this game plan built for your business</h2>
-      <p className="lp-lede">Tell us a little about your business. On a free strategy call we turn this framework into your plan: your customer, your offer, your channel and your first 30 days.</p>
+      <p className="lp-lede">Tell us a little about your business. On a strategy call we turn this framework into your plan: your customer, your offer, your channel and your first 30 days.</p>
       {known && !ask && <p className="gp-known">Welcome from the Letter. We already have your email, so this takes 30 seconds.</p>}
       <div className="lp-fields bd-fields">
         {ask && <Input label="Full name" value={form.fullName} onChange={set('fullName')} placeholder="Jane Smith" />}
@@ -171,7 +171,7 @@ function TailorForm({ token, onBook }) {
       <div className="bd-cta">
         <Button type="submit" variant="primary" size="lg" iconRight={<ArrowRight size={16} weight="bold" />} fullWidth disabled={busy}>{busy ? 'Sending…' : 'Get my tailored plan'}</Button>
       </div>
-      <p className="lp-fine">Free, no obligation. We use your details only to prepare your plan{ask ? ' and, if you ticked the box, to send the Letter' : ''}.</p>
+      <p className="lp-fine">No obligation. We use your details only to prepare your plan{ask ? ' and, if you ticked the box, to send the Letter' : ''}.</p>
     </form>
   );
 }
@@ -243,7 +243,7 @@ export default function GamePlan() {
 
       <section className="cs-hero gp-hero">
         <h1>Stop guessing at marketing. <em>Run a 90-day game plan.</em></h1>
-        <p className="cs-lede">Posting more and boosting more rarely fixes it. A plan does. This is the framework we use with clients, free. Work through it below, then get it built for your business.</p>
+        <p className="cs-lede">Posting more and boosting more rarely fixes it. A plan does. This is the framework we use with clients. Work through it below, then get it built for your business.</p>
         <div className="gp-hero__ctas">
           <Button variant="primary" size="lg" iconRight={<ArrowDown size={16} weight="bold" />} onClick={go('plan')}>Read the plan</Button>
           <button type="button" className="cs-textcta" onClick={go('get-started')}>Get it tailored to me <ArrowRight size={18} weight="bold" /></button>

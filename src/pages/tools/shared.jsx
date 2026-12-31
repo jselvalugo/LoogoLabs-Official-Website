@@ -218,7 +218,7 @@ export function ServiceBand({ title, text, servicePage, serviceLabel }) {
         </div>
         <div className="tl-btns" style={{ justifyContent: 'flex-start' }}>
           {servicePage && <a className="tl-btn" href={toHref(pathForPage(servicePage))}>{serviceLabel} <ArrowRight size={16} weight="bold" aria-hidden="true" /></a>}
-          <button type="button" className="tl-btn tl-btn--ghost" onClick={openBooking}>{es ? 'Agenda una llamada gratis' : 'Book a free call'}</button>
+          <button type="button" className="tl-btn tl-btn--ghost" onClick={openBooking}>{es ? 'Agenda una llamada' : 'Book a call'}</button>
         </div>
       </div>
     </section>

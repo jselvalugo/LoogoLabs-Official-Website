@@ -129,10 +129,10 @@ export default function NicheQuiz({ page }) {
         <div className="lp-center"><Badge tone="ok">{es ? 'Calificas' : 'You qualify'}</Badge></div>
         <h2 className="lp-h2">{es ? `${t.product} es ideal para negocios como el tuyo.` : `${quiz.product} is built for businesses like yours.`}</h2>
         <p className="lp-lede">
-          {es ? `${t.result} Agenda una llamada gratis de 20 minutos y te mostramos exactamente cómo funcionaría para ti.`
-            : `${quiz.result} Book a free 20-minute fit call and we'll show you exactly how it would work for you.`}
+          {es ? `${t.result} Agenda una llamada de 20 minutos y te mostramos exactamente cómo funcionaría para ti.`
+            : `${quiz.result} Book a 20-minute fit call and we'll show you exactly how it would work for you.`}
         </p>
-        <ContinueRow onNext={trackBook} label={es ? 'Agendar mi llamada gratis' : 'Book My Free Fit Call'} variant="primary" />
+        <ContinueRow onNext={trackBook} label={es ? 'Agendar mi llamada' : 'Book My Fit Call'} variant="primary" />
       </Card>
     );
   } else if (step === CONTACT) {
