@@ -11,6 +11,61 @@
 
 export const posts = [
   {
+    slug: `change-year-in-title-cost-guide`,
+    title: `Changing 2026 to 2027 Won't Make Your Cost Guide Current`,
+    excerpt: `A new year in the title is a promise that somebody checked the prices, and customers will hold you to it when the quote arrives.`,
+    tags: `Marketing Myths, Cost Guides, Home Service Owners`,
+    content: `Sometime in the next few days, a lot of cost guides will get one edit. The title that said "What a New Fence Costs in 2026" will say 2027, and every number underneath it will stay where it was. It takes ten seconds and feels like upkeep. It also tells every homeowner who reads the page that somebody checked those prices, when nobody did.
+
+The advice behind that edit has been around for years: put the current year in the title, because people would rather click something recent. Fair enough, most of us would. That's exactly why the edit causes trouble when the page underneath is old.
+
+## The estimate is where it catches up with you
+
+Say you run a fence company. These numbers are made up, so swap in your own. Your guide says a wood fence runs $40 to $50 a foot, which puts 150 feet at $6,000 to $7,500. Your fall invoices came in between $48 and $58 a foot. The same yard is now $7,200 to $8,700.
+
+A homeowner reads the page in January, sees 2027 at the top, and sets aside $7,000. Your estimator hands them a quote for $8,200. The quote is fair, and it still looks like a bait and switch, because your own website said otherwise and put this year's date on it.
+
+With 2026 in the title, they might have allowed for prices going up. The new date took that doubt away and left you to explain the gap in their driveway.
+
+An AI assistant can carry the same mistake further. If it draws on your page when someone asks what a fence costs near them, nothing on the page shows it that only the title changed.
+
+## Asking AI to refresh the page can make it worse
+
+The quicker version of this shortcut is to hand an AI tool the whole guide and have it update the page for 2027. You'll get back smoother sentences, a new introduction and the right year throughout.
+
+What you won't get is your prices, because the tool hasn't seen your invoices. It may keep the old figures, or it may adjust them to something that sounds reasonable. The second is harder to catch, since a believable number is one you'll skim past.
+
+I'd rather see a clumsy page with the right price on it.
+
+## Change the facts, then the date
+
+Pull your last ten invoices for the job the guide describes. Work out the price per foot, per square or per visit, whichever way your customers think about it. Write down the lowest, the highest, and what made the expensive ones expensive.
+
+Now read the guide with that sheet beside it. Fix the range first. Then look for the quieter things that went stale: a material you stopped using, a permit step that changed, a lead time from a slower year.
+
+If something moved, say so on the page. "Our wood fence jobs cost more this fall than last, mostly because of lumber" is worth more to a reader than any year in a title, provided it's true for you.
+
+Then put the date on. "Prices checked against our own jobs, January 2027" is a line you can defend, and a competitor who only changed the title can't honestly write it.
+
+## Most pages don't need a year at all
+
+A guide to choosing between wood and vinyl doesn't go out of date every winter. Neither does a page on what to ask before you hire someone. Take the year out of those titles for good and you've cancelled a chore you were only going to fake.
+
+Leave the web address alone when you do it, even if it has an old year in it. Other sites and old emails may point there, and a changed address without a redirect sends those people to an error page.
+
+Keep the year for pages where the answer really does change, like prices, rebates and deadlines. For most small companies that's two or three pages, which is few enough to check properly.
+
+## Give AI the checking, keep the numbers
+
+Use AI as the proofreader. Give it the page and ask for a list of every price, date, material, timeframe and promise, with the exact sentence each one came from. That turns a long article into a short checklist, and it'll likely catch a figure buried in a paragraph you'd have skipped.
+
+If you want help with the invoices, remove customer names and addresses, let it total them, and check two by hand. Which jobs count as typical is your call. It can't tell that the $58 job was on a hillside.
+
+## Start with the page that quotes a price
+
+Search your own website for "2026" and write down every page that comes up. Pick the one with a price on it and compare that price with your last ten invoices before you touch the title. If the range still holds, change the year and add the line saying you checked. If it doesn't, leave 2026 where it is until the numbers are right.`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
