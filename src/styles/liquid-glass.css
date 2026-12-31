@@ -156,6 +156,8 @@ h1 em, h2 em, h3 em { font-style: normal; }
   :root .nl--footer .nl__action { padding: 16px; }
 }
 /* Details */
+:root .lb-tag--accent { background: rgba(118,88,50,.14); color: #5E4527; }
+:root .lb-fcard:not(.lb-fcard--event, .lb-fcard--partner) .lb-fcard__kicker { color: #765832; }
 :root .ll-staple-hero-panel { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root .av-step:nth-child(4) :is(h3, p) { color: #1B2A12; }
 :root .ll-staple-stats { padding: 26px 30px; }
