@@ -11,6 +11,59 @@
 
 export const posts = [
   {
+    slug: `valentines-sunday-restaurant-weekend-offers`,
+    title: `Valentine's Day Is a Sunday. Sell Three Nights, Not One.`,
+    excerpt: `A promo that only says February 14 leaves your guests to pick the night, and too many of them will pick the same table at the same hour.`,
+    tags: `Positioning & Offers, Valentine's Day, Restaurants`,
+    content: `Valentine's Day lands on a Sunday this year, and plenty of couples have to be at work on Monday morning. Some will want Saturday night instead. Some will go out Friday and be done with it. Others will insist on the day itself, but early. If you own a restaurant and your promo just says "Join us for Valentine's Day", it's selling one night to people who are choosing between three.
+
+## Last year's plan was built for a Saturday
+
+In 2026 the fourteenth was a Saturday, so for most restaurants the holiday and the busiest night of the week were the same night. One menu and one email could carry it.
+
+That makes last year's email a poor starting point. Hand it to an AI tool, ask for a 2027 version, and you'll get the same single-night pitch with a new date on it. The tool can work out that the fourteenth is a Sunday if you ask. It probably won't bring up what a Sunday does to your bookings unless you do.
+
+Monday the fifteenth is also Presidents' Day. Some of your guests have it off and some don't, and that depends on who lives and works near you. You have a better feel for that than any tool does.
+
+## Everybody wants Saturday at seven
+
+Say you have 18 tables for two, and 30 couples ask for Saturday at seven. Twelve of them hear no. If the host has nothing else to offer, most of those twelve will try the next restaurant, while you may still have tables open on Friday and on Sunday afternoon.
+
+A discount is the usual patch for the quiet slots, and I'd leave it alone. I doubt many couples are hunting for the cheapest dinner that weekend. They need a reason why Friday or Sunday at four is a good choice, so it doesn't feel like the leftover one.
+
+## Ask the couples who came last year
+
+Before you write any offer, message the people who booked with you last Valentine's weekend and agreed to hear from you. Keep it to a couple of lines:
+
+> Valentine's Day is a Sunday this year. We're planning the weekend now and you get first pick of the tables. Would you rather come Friday, Saturday or Sunday?
+
+Send it under your own name and have a person read the answers. They'll show you which night your guests lean toward while you can still change the plan, and a few may book on the spot. Twenty replies won't forecast the weekend for you. They'll still beat a guess.
+
+## Give each night its own reason
+
+Now write three short offers. These are examples, so swap in what your kitchen can really do:
+
+- **Friday:** the quiet one. More time at the table, with no second seating waiting behind you.
+- **Saturday:** the big night. Full menu, two seatings, both times printed in the promo.
+- **Sunday:** the day itself, served early. A late lunch or a four o'clock dinner, home in time for a normal bedtime.
+
+Only promise what you'll stand behind on the night. If you plan to turn the tables on Friday, don't sell Friday as unhurried.
+
+Then give whoever answers the phone one sentence for when Saturday fills: "Saturday at seven is gone, but Friday you'd have the table all evening." The same line belongs on your booking page, and in your chat assistant's instructions if you use one.
+
+## Where AI fits
+
+Once the three offers exist, let the tool do the typing. Give it one night at a time, with the hours, the menu, the price and the reason, and ask for an email, a text and two captions. Done together, the three nights tend to blur back into one romantic paragraph.
+
+Check every draft for things you never said. Candlelight, live music and a free glass of something bubbly have a way of turning up in Valentine's copy, and a guest who read it will expect it.
+
+Don't ask it which night to push hardest. That depends on your replies, your staff and how your Sundays usually run.
+
+## Look at your bookings for the thirteenth
+
+Open your reservation book today and count what you already have for February 12, 13 and 14. If Saturday is ahead, stop promoting the weekend as one thing and put your next post behind Friday or Sunday. Then send last year's couples that question by January 8, while the menu can still change.`,
+  },
+  {
     slug: `ai-polished-client-testimonials`,
     title: `AI Took the Best Part Out of Your Client Testimonials`,
     excerpt: `The clumsy sentence your client apologized for is often the one a nervous prospect needed to read.`,
