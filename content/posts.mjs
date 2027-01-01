@@ -11,6 +11,51 @@
 
 export const posts = [
   {
+    slug: `therapist-bios-who-each-one-helps`,
+    title: `Your Therapist Bios All Describe the Same Kind Person`,
+    excerpt: `A parent choosing a counselor at eleven at night needs to know who works well with teenagers, and four kind, interchangeable bios won't say.`,
+    tags: `Positioning & Messaging, Team Bios, Counseling Practices`,
+    content: `Warm, supportive and free of judgment: on a lot of counseling practice websites, that describes every therapist on the team page. If you own the practice, the cost is easy to miss. A parent looking for help with a fourteen-year-old reads four of your bios late at night, can't tell them apart, and closes the page without calling.
+
+AI tools make this worse. Paste in a résumé, ask for a friendly bio, and you get smooth paragraphs listing degrees, methods and kindness. Do that for four people and you have four versions of one person.
+
+## Your front desk already knows the difference
+
+Think about what happens when that same parent phones instead. Whoever answers listens for a minute and says something like, "For a teenager who doesn't want to be here, I'd start with Dana. She doesn't push them to talk in the first session." I made up Dana and the line, but I'd bet somebody at your practice has said a version of it this month.
+
+That sentence does the job the bio was supposed to do. It names who the therapist is a good match for, and it gives a reason a worried person can picture. And it probably isn't written down anywhere.
+
+So start there. Ask whoever takes your new-client calls, even if that's you, to describe each therapist as they would to a caller, and write down what they say, word for word. Then ask each therapist two things: who do you do your best work with, and who do you usually refer to a colleague?
+
+## Put the match above the degrees
+
+The first two sentences of the bio should let a reader decide whether to keep reading. Here's an invented pair:
+
+> **Before:** Dana is a compassionate, licensed counselor who uses an integrative approach to help clients of all ages thrive.
+
+> **After:** Dana works mostly with teenagers, including the ones who were told to come. First sessions are short on questions, and parents join for the last ten minutes.
+
+After that, answer what the reader would otherwise have to call about: which days Dana sees people, in person or by video, how payment works, and whether she's taking new clients. Degrees, license and training still belong on the page. They just go below the part that helps someone choose.
+
+"Clients of all ages" is the phrase your therapists may want to keep, because narrowing can feel like turning people away. I'd still cut it. A bio that says "mostly teenagers" doesn't stop an adult from asking. It does give the parent of a teenager a reason to pick up the phone.
+
+Specific bios may also help when somebody asks an AI assistant to find a counselor nearby who's good with teens. I can't promise it will name you, and nobody else can either. But if your site never says who sees teenagers, the assistant has to find that somewhere else, if it finds it at all.
+
+## The notes go in, client details don't
+
+Once you have those notes, AI is useful. Give it the front desk's description, the therapist's two answers and the practical facts, and ask for 120 words using only what's there. Then paste in all the finished bios with the names removed and ask which sentences could belong to more than one person. It's good at spotting repetition, and each sentence it finds is a candidate to cut.
+
+Watch for upgrades. "Has taken training in" can come back as "specializes in" or "is an expert in", and in a licensed field those words can matter. Each therapist should read their own bio against their actual credentials and approve it before it goes live.
+
+Keep client information out of it completely. No session notes, no intake forms, no "anonymous" story about someone you helped. You don't need any of that to say who a therapist works well with.
+
+And the AI can't tell you who that is. If you ask, it may well guess from the job title, and that's how bios end up matching in the first place.
+
+## Try the no-names test on Monday
+
+Print your team bios with the names and photos covered and hand them to whoever answers your phone, or to a colleague if that's you. Ask them to say who's who. Start with the first bio they get wrong, and replace its opening two sentences with the way they'd describe that therapist to a caller.`,
+  },
+  {
     slug: `valentines-sunday-restaurant-weekend-offers`,
     title: `Valentine's Day Is a Sunday. Sell Three Nights, Not One.`,
     excerpt: `A promo that only says February 14 leaves your guests to pick the night, and too many of them will pick the same table at the same hour.`,
