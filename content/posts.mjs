@@ -11,6 +11,58 @@
 
 export const posts = [
   {
+    slug: `home-show-booth-leads-prize-drawing`,
+    title: `Your Home Show Prize Drawing Collects People Who Want a Grill`,
+    excerpt: `A fishbowl full of names feels like a good weekend until you have to work out which of them own a bathroom they can't stand.`,
+    tags: `Lead Follow-Up, Home Shows, Remodelers`,
+    content: `Put a free grill at the front of your home show booth and you'll go home with a few hundred names, most of them belonging to people who'd like a free grill. Somewhere in that stack are the couples who want their bathroom redone by summer. They filled out the same card as everybody else, so on Monday you can't tell who they are.
+
+Winter and spring are home show season in a lot of towns. If you remodel kitchens or bathrooms and you've paid for a booth, the card on the table deserves more thought than the banner behind it.
+
+## What a full bowl costs you
+
+Say you collect 240 cards and 18 of those people have a real project. Those figures are only for the arithmetic; your bowl will differ. Calling all 240 at four minutes each is sixteen hours on the phone. Nobody does that, so the whole stack gets one email: great meeting you, here's 10% off, book today.
+
+AI has made that email quicker to write and no better aimed. Ask a tool to follow up with your show leads and it'll give you something warm and tidy that fits all 240, because a name and an email address are all it has to go on. The couple who stood there for ten minutes describing their leaking shower gets the same note as the man who dropped his card in without breaking stride.
+
+## Swap the entry form for a project card
+
+I'd drop the drawing. If the show expects one, or you just like having it, give it a separate slip and keep those slips out of your lead list.
+
+Then make a second card for anyone who stops to talk, with room for a name and four questions:
+
+- What room or project is on your mind?
+- When would you like it finished?
+- What town is the house in?
+- May we call or text you about it, and at what number?
+
+The last line matters. Somebody who entered to win a grill didn't ask to hear about your tile work, and a surprise text is a poor way to introduce yourself. Ask plainly, and leave alone the people who skip it.
+
+You'll collect far fewer of these. A short stack you can call by Tuesday is worth more than a bowl you'll still be meaning to get to in March.
+
+## Write on the back before the next person walks up
+
+The most useful thing you'll learn all weekend is what somebody says while pointing at your sample door. Mom is moving in and can't step over a tub wall. Last fall's quote scared them off. Forty conversations later, you won't remember who said which.
+
+So whoever is working the booth turns the card over and writes one line, in the visitor's words, before talking to anyone else. If two people are on the booth, one can write while the other says goodbye. Photograph the cards before you pack up, front and back, in case a stack goes missing with the tablecloth.
+
+## Write Monday's messages before the show
+
+You'll be tired on Monday, and behind on the jobs you left to stand in a hall. Decide now what each kind of card gets:
+
+- **Wants it done within six months:** you call them on Monday or Tuesday and open with the line on the back.
+- **Later this year:** a short personal message that mentions their project, plus a date on your calendar to check in again.
+- **Just looking:** one thank-you text with something useful in it, such as how long a bathroom usually takes you from first visit to last coat of paint. Then stop, unless they write back.
+
+This is where I'd bring in AI. It can type up the photographed cards, sort them by the date people gave, and draft the second group's messages from the notes. Check the phone numbers against the cards, because handwriting trips it up. Read every draft too, since it can turn "thinking about a walk-in shower" into a decision nobody made.
+
+Don't hand it the first group. Those people met you in person, and I'd rather they hear from someone they remember than get one more bulk email.
+
+## Try the card on a neighbor
+
+Before you order anything for the booth, write the four questions on an index card and give it to a neighbor who's been grumbling about their kitchen. Watch them fill it in. If they stop to ask what a question means, reword it. Then read their answers and see whether you'd know what to say when you called. Once you would, print a hundred.`,
+  },
+  {
     slug: `therapist-bios-who-each-one-helps`,
     title: `Your Therapist Bios All Describe the Same Kind Person`,
     excerpt: `A parent choosing a counselor at eleven at night needs to know who works well with teenagers, and four kind, interchangeable bios won't say.`,
