@@ -138,10 +138,12 @@ export async function importSubscribers(inst, { text: raw, tags }) {
 }
 
 // Public sign-up (website forms), into the instance that receives website leads.
-export async function publicSubscribe({ email, name, tag: t, source }) {
+export async function publicSubscribe({ email, name, tag: t, tags: extra, source }) {
   const [inst] = await q(`SELECT id FROM crm_instances WHERE receives_website_leads AND status = 'active'`);
   if (!inst) throw new CrmError('Sign-ups are closed', 503);
-  await upsertSubscriber(inst.id, { email, name, tags: t ? [t] : [], source: source || 'website' }, { resubscribe: true });
+  // Public forms may add a few tags at once (e.g. the skill slug plus "newsletter").
+  const tags = [...(t ? [t] : []), ...(Array.isArray(extra) ? extra.slice(0, 5) : [])];
+  await upsertSubscriber(inst.id, { email, name, tags, source: source || 'website' }, { resubscribe: true });
   return { ok: true };
 }
 
